@@ -1385,6 +1385,8 @@
 
 <!-- ═══════ SCRIPTS ═══════ -->
 <script>
+// 门店显示简称：去「济南」前缀与「店」后缀；「济南市南全福店」→「南全福」（L 2026-11-30 指正）
+function shortNm(nm){ var s=String(nm||'').replace('济南','').replace('店',''); return s.charAt(0)==='市' ? s.slice(1) : s; }
 var currentPeriod = 'day';
 var currentArea = 'all';
 var allData = {};
@@ -1952,7 +1954,7 @@ function renderAreaChart(d) {
       legend: { data:['本期'], bottom:0, textStyle:{fontSize:11} },
       xAxis: {
         type:'category',
-        data: areaStores.map(function(s){ return s.name.replace('济南','').replace('店',''); }),
+        data: areaStores.map(function(s){ return shortNm(s.name); }),
         axisLabel:{fontSize:9,color:CC.text,rotate:30}, axisTick:{show:false}
       },
       yAxis: {
@@ -3044,7 +3046,7 @@ function renderRechargeRing(d) {
     legend: { data:['本期到账','上期到账'], bottom:0, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10 },
     xAxis: {
       type:'category',
-      data: chartStores.map(function(s){ return s.store.replace('济南','').replace('店',''); }),
+      data: chartStores.map(function(s){ return shortNm(s.store); }),
       axisLabel:{fontSize:9,rotate:30}
     },
     yAxis: { type:'value', axisLabel:{formatter:function(v){return (v/10000).toFixed(1)+'万';},fontSize:10} },
@@ -3175,7 +3177,7 @@ function dtRender() {
     byArea[a].forEach(function(st) {
       var v = 'store:' + st.name;
       html += '<option value="' + v + '"' + (_dtKey === v ? ' selected' : '') + '>'
-        + st.name.replace('济南','') + '</option>';
+        + shortNm(st.name) + '</option>';
     });
     html += '</optgroup>';
   });
@@ -3553,7 +3555,7 @@ function renderPareto(d) {
     var lift = curDaily > 0 ? (need / curDaily - 1) * 100 : null;
     var w = maxPct > 0 ? pct / maxPct * 100 : 0;
     html += '<tr><td>' + (i + 1) + '</td>'
-      + '<td><b>' + s.name.replace('济南', '') + '</b></td>'
+      + '<td><b>' + shortNm(s.name) + '</b></td>'
       + '<td style="color:var(--text-muted)">' + (s.area || '') + '</td>'
       + '<td class="r" style="color:#dc2626;font-weight:700">−¥' + money(g) + '</td>'
       + '<td><div class="pf-bar"><i style="width:' + w.toFixed(1) + '%"></i></div>'
@@ -3575,7 +3577,7 @@ function renderPareto(d) {
     + '共 <b>' + rows.length + '</b> 家门店存在缺口，其中前 <b>' + top.length + '</b> 家合计 <b>−¥' + money(-topSum) + '</b>，'
     + '占总缺口 <b>' + share.toFixed(1) + '%</b> —— <b>抓这 ' + top.length + ' 家即可消化掉 '
     + Math.round(share) + '% 的缺口</b>，不需要平均用力。'
-    + '<br>剩余 <b>' + days + '</b> 天，榜首 <b>' + s0.name.replace('济南', '') + '</b> 需把日均从 ¥'
+    + '<br>剩余 <b>' + days + '</b> 天，榜首 <b>' + shortNm(s0.name) + '</b> 需把日均从 ¥'
     + money(cur0) + ' 提到 ¥' + money(need0)
     + (cur0 > 0 ? '（需提升 <b>' + ((need0 / cur0 - 1) * 100).toFixed(0) + '%</b>）' : '')
     + '。<br><span style="color:var(--text-muted);font-size:11.5px">'
@@ -3595,7 +3597,7 @@ function renderWaterfall(d) {
   panel.style.display = 'block';
 
   var arr = stores.map(function(s) {
-    return { name: s.name.replace('济南', '').replace('店', ''),
+    return { name: shortNm(s.name),
              delta: (s.sales || 0) - (s.last_sales || 0),
              area: s.area || '' };
   });
@@ -3744,7 +3746,7 @@ function renderBulk(d) {
     + '<th class="r">日常客单</th><th class="r">倍数</th><th class="r">超出日常部分</th>'
     + '</tr></thead><tbody>';
   b.slice(0, 10).forEach(function(x) {
-    html += '<tr><td><b>' + x.store.replace('济南', '') + '</b></td><td>' + x.date + '</td>'
+    html += '<tr><td><b>' + shortNm(x.store) + '</b></td><td>' + x.date + '</td>'
       + '<td class="r">¥' + money(x.revenue) + '</td><td class="r">' + x.orders + '</td>'
       + '<td class="r fx-up" style="font-weight:700">¥' + money(x.avg_bill) + '</td>'
       + '<td class="r" style="color:var(--text-muted)">¥' + money(x.med_bill) + '</td>'
