@@ -517,6 +517,42 @@
   .profit-table .pr-pos { color:var(--green); font-weight:600; }
   .profit-table .pr-info { font-size:10px; color:var(--text-muted); }
 
+  /* ── 三级类别明细 ── */
+  .l3-toolbar { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:11px; flex-wrap:wrap; }
+  .l3-tabs { display:flex; gap:6px; flex-wrap:wrap; flex:1; min-width:280px; }
+  .l3-tab { font-size:11.5px; padding:4px 10px; border-radius:14px; border:1px solid var(--border);
+    background:transparent; color:var(--text-secondary); cursor:pointer; transition:.15s; white-space:nowrap; }
+  .l3-tab:hover { border-color:var(--blue); color:var(--blue); }
+  .l3-tab.active { background:var(--blue-light); border-color:var(--blue); color:var(--blue-dark); font-weight:700; }
+  .l3-tab .n { opacity:.62; margin-left:4px; font-size:10px; }
+  .l3-sort { display:flex; gap:5px; flex-shrink:0; }
+  .l3-sbtn { font-size:11.5px; padding:4px 9px; border-radius:7px; border:1px solid var(--border);
+    background:transparent; color:var(--text-secondary); cursor:pointer; white-space:nowrap; }
+  .l3-sbtn:hover { border-color:var(--blue); color:var(--blue); }
+  .l3-sbtn.active { background:var(--chip-bg); color:var(--blue-dark); border-color:var(--blue); font-weight:700; }
+  .l3-table-wrap { max-height:540px; overflow:auto; border-radius:9px; border:1px solid var(--hairline); }
+  .l3-table { width:100%; border-collapse:separate; border-spacing:0; }
+  .l3-table thead th { position:sticky; top:0; z-index:2; background:var(--thead-bg);
+    backdrop-filter:blur(8px); font-size:11px; color:var(--text-muted); font-weight:600;
+    padding:9px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .l3-table thead th.right { text-align:right; }
+  .l3-table td { font-size:12.5px; padding:7px 10px; border-bottom:1px solid var(--hairline); white-space:nowrap; }
+  .l3-table td.right { text-align:right; }
+  .l3-table tbody tr:hover td { background:var(--hover-bg); }
+  .l3-table tbody tr:last-child td { border-bottom:none; }
+  .l3-rank { color:var(--text-muted); font-size:11px; text-align:right; }
+  .l3-nm { font-weight:600; color:var(--text-primary); }
+  .l3-parent { font-size:10.5px; color:var(--text-muted); background:var(--chip-bg);
+    padding:2px 7px; border-radius:9px; }
+  .l3-bar-cell { min-width:104px; }
+  .l3-share { font-size:10.5px; color:var(--text-secondary); text-align:right; }
+  .l3-mini { height:5px; border-radius:3px; background:var(--track); overflow:hidden; margin-top:4px; }
+  .l3-mini i { display:block; height:100%; border-radius:3px; background:linear-gradient(90deg,#22d3ee,#a78bfa); }
+  .l3-table .up   { color:var(--green); font-weight:600; }
+  .l3-table .down { color:var(--red);   font-weight:600; }
+  .l3-table .flat { color:var(--text-muted); }
+  .l3-table .l3-new { color:var(--amber); font-weight:600; font-size:11px; }
+
   /* ── Recharge Ring Panel ── */
   .recharge-ring-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .recharge-ring-left { display:flex; flex-direction:column; gap:12px; }
@@ -1286,6 +1322,41 @@
         </table>
       </div>
       <div class="suggest-box" id="suggestProfit" style="display:none;margin-top:12px"></div>
+    </div>
+
+    <!-- Row 3.75: 三级类别明细 -->
+    <div class="panel full" style="margin-bottom:18px;display:none" id="l3Panel">
+      <div class="panel-header">
+        <span class="panel-title">🧩 三级类别明细</span>
+        <span class="panel-sub" id="l3Sub">--</span>
+      </div>
+      <div class="l3-toolbar">
+        <div class="l3-tabs" id="l3ParentTabs"></div>
+        <div class="l3-sort">
+          <button class="l3-sbtn active" data-sort="revenue" onclick="l3PickSort('revenue')">按实收</button>
+          <button class="l3-sbtn" data-sort="growth" onclick="l3PickSort('growth')">按环比</button>
+          <button class="l3-sbtn" data-sort="margin" onclick="l3PickSort('margin')">按毛利率</button>
+          <button class="l3-sbtn" data-sort="profit_chg" onclick="l3PickSort('profit_chg')">按毛利变化</button>
+        </div>
+      </div>
+      <div class="l3-table-wrap">
+        <table class="l3-table">
+          <thead><tr>
+            <th style="width:38px" class="right">#</th>
+            <th>三级类别</th>
+            <th style="width:104px">所属二级</th>
+            <th class="right" style="width:104px">实收金额</th>
+            <th style="width:104px">占比</th>
+            <th class="right" style="width:86px">环比</th>
+            <th class="right" style="width:76px">毛利率</th>
+            <th class="right" style="width:92px">毛利率变化</th>
+            <th class="right" style="width:96px">毛利额</th>
+            <th class="right" style="width:96px">毛利变化</th>
+          </tr></thead>
+          <tbody id="l3Body"></tbody>
+        </table>
+      </div>
+      <div class="suggest-box" id="suggestL3" style="display:none;margin-top:12px"></div>
     </div>
 
     <!-- Row 3.8: Recharge Ring Analysis -->
@@ -2968,6 +3039,137 @@ function renderAreaCompletion(d) {
   }
 }
 
+// ══════════════ 三级类别明细 ══════════════
+var _l3Parent = 'all';
+var _l3Sort   = 'revenue';
+
+function l3PickParent(p) { _l3Parent = p; renderL3(allData[currentPeriod]); }
+function l3PickSort(sd)  { _l3Sort = sd;  renderL3(allData[currentPeriod]); }
+
+function l3Money(v) {
+  v = v || 0;
+  var a = Math.abs(v).toLocaleString('zh-CN', { maximumFractionDigits: 0 });
+  return (v < 0 ? '-¥' : '¥') + a;
+}
+function l3Cls(v) { return (v === null || v === undefined) ? 'flat' : (v > 0 ? 'up' : (v < 0 ? 'down' : 'flat')); }
+function l3Sgn(v, dec, unit) {
+  if (v === null || v === undefined) return '--';
+  return (v > 0 ? '+' : '') + v.toFixed(dec) + (unit || '');
+}
+
+function renderL3(d) {
+  var panel = document.getElementById('l3Panel');
+  if (!panel) return;
+  var rows = (d && d.l3_breakdown) || [];
+  if (!rows.length) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+
+  var totalRev = 0, totalProfit = 0, totalLastRev = 0;
+  rows.forEach(function(x){
+    totalRev     += (x.revenue || 0);
+    totalProfit  += (x.profit || 0);
+    totalLastRev += (x.last_revenue || 0);
+  });
+  var avgMargin = totalRev > 0 ? totalProfit / totalRev * 100 : 0;
+  var revChg    = totalLastRev > 0 ? (totalRev / totalLastRev - 1) * 100 : null;
+
+  document.getElementById('l3Sub').textContent =
+    rows.length + ' 项 · 实收 ' + l3Money(totalRev)
+    + (revChg === null ? '' : '（' + l3Sgn(revChg, 2, '%') + '）')
+    + ' · 毛利 ' + l3Money(totalProfit) + ' · 整体毛利率 ' + avgMargin.toFixed(2) + '%';
+
+  // ── 二级父类页签 ──
+  var pm = {}, pkeys = [];
+  rows.forEach(function(x){
+    if (!pm[x.parent]) { pm[x.parent] = { n: 0, rev: 0 }; pkeys.push(x.parent); }
+    pm[x.parent].n++;
+    pm[x.parent].rev += (x.revenue || 0);
+  });
+  pkeys.sort(function(a, b){ return pm[b].rev - pm[a].rev; });
+  var th = '<button class="l3-tab' + (_l3Parent === 'all' ? ' active' : '') +
+           '" onclick="l3PickParent(\'all\')">全部<span class="n">' + rows.length + '</span></button>';
+  pkeys.forEach(function(pk){
+    th += '<button class="l3-tab' + (_l3Parent === pk ? ' active' : '') +
+          '" onclick="l3PickParent(\'' + pk.replace(/'/g, "\\'") + '\')">' + pk +
+          '<span class="n">' + pm[pk].n + '</span></button>';
+  });
+  document.getElementById('l3ParentTabs').innerHTML = th;
+
+  var btns = document.querySelectorAll('.l3-sbtn');
+  for (var bi = 0; bi < btns.length; bi++) {
+    btns[bi].className = 'l3-sbtn' + (btns[bi].getAttribute('data-sort') === _l3Sort ? ' active' : '');
+  }
+
+  // ── 筛选 + 排序 ──
+  var list = rows.filter(function(x){ return _l3Parent === 'all' || x.parent === _l3Parent; });
+  list.sort(function(a, b){
+    if (_l3Sort === 'growth') {
+      var va = (a.growth === null || a.growth === undefined) ? -1e9 : a.growth;
+      var vb = (b.growth === null || b.growth === undefined) ? -1e9 : b.growth;
+      return vb - va;
+    }
+    if (_l3Sort === 'margin')     return (b.margin || 0) - (a.margin || 0);
+    if (_l3Sort === 'profit_chg') return (b.profit_chg || 0) - (a.profit_chg || 0);
+    return (b.revenue || 0) - (a.revenue || 0);
+  });
+
+  var maxRev = 1;
+  list.forEach(function(x){ if ((x.revenue || 0) > maxRev) maxRev = x.revenue; });
+
+  var html = '';
+  list.forEach(function(x, i){
+    var g  = x.growth;
+    var gTx = (g === null || g === undefined) ? '<span class="l3-new">新增</span>' : l3Sgn(g, 2, '%');
+    var md = x.margin_diff;
+    var pc = x.profit_chg || 0;
+    html += '<tr>'
+      + '<td class="l3-rank">' + (i + 1) + '</td>'
+      + '<td class="l3-nm">' + x.name + '</td>'
+      + '<td><span class="l3-parent">' + x.parent + '</span></td>'
+      + '<td class="right">' + l3Money(x.revenue) + '</td>'
+      + '<td class="l3-bar-cell"><div class="l3-share">' + (x.share || 0).toFixed(2) + '%</div>'
+      + '<div class="l3-mini"><i style="width:' + Math.max(2, Math.round((x.revenue || 0) / maxRev * 100)) + '%"></i></div></td>'
+      + '<td class="right ' + l3Cls(g) + '">' + gTx + '</td>'
+      + '<td class="right">' + (x.margin || 0).toFixed(2) + '%</td>'
+      + '<td class="right ' + l3Cls(md) + '">' + l3Sgn(md, 2, 'pp') + '</td>'
+      + '<td class="right">' + l3Money(x.profit) + '</td>'
+      + '<td class="right ' + l3Cls(pc) + '">' + (pc > 0 ? '+' : '') + l3Money(pc) + '</td>'
+      + '</tr>';
+  });
+  document.getElementById('l3Body').innerHTML = html;
+
+  // ── 结论框（只取占比 ≥1% 的项，避免长尾噪音）──
+  var valid = rows.filter(function(x){ return (x.share || 0) >= 1; });
+  var base  = valid.length ? valid : rows;
+  var up = base.filter(function(x){ return x.growth !== null && x.growth !== undefined && x.growth > 0; })
+               .sort(function(a, b){ return b.growth - a.growth; }).slice(0, 3);
+  var dn = base.filter(function(x){ return x.growth !== null && x.growth !== undefined && x.growth < 0; })
+               .sort(function(a, b){ return a.growth - b.growth; }).slice(0, 3);
+  var mBest = base.slice().sort(function(a, b){ return (b.margin || 0) - (a.margin || 0); })[0];
+  var mWorst = base.slice().sort(function(a, b){ return (a.margin || 0) - (b.margin || 0); })[0];
+  var pTop = base.slice().sort(function(a, b){ return (b.profit || 0) - (a.profit || 0); })[0];
+
+  var txt = [];
+  if (pTop) txt.push('毛利贡献第一：<b>' + pTop.name + '</b> ' + l3Money(pTop.profit)
+    + '（毛利率 ' + (pTop.margin || 0).toFixed(2) + '%，占实收 ' + (pTop.share || 0).toFixed(1) + '%）');
+  if (up.length) txt.push('领涨：' + up.map(function(x){
+    return '<b>' + x.name + '</b> ' + l3Sgn(x.growth, 2, '%') + '（' + l3Money(x.revenue) + '）';
+  }).join(' · '));
+  if (dn.length) txt.push('领跌：' + dn.map(function(x){
+    return '<b>' + x.name + '</b> ' + l3Sgn(x.growth, 2, '%') + '（' + l3Money(x.revenue) + '）';
+  }).join(' · '));
+  if (mBest && mWorst) txt.push('毛利率区间：最高 <b>' + mBest.name + '</b> ' + (mBest.margin || 0).toFixed(2)
+    + '% ／ 最低 <b>' + mWorst.name + '</b> ' + (mWorst.margin || 0).toFixed(2) + '%'
+    + '，差 ' + ((mBest.margin || 0) - (mWorst.margin || 0)).toFixed(2) + 'pp');
+  txt.push('口径：实收合计 ' + l3Money(totalRev) + ' 与二级类别合计一致；占比 ≥1% 的 '
+    + valid.length + ' 项参与结论，长尾 ' + (rows.length - valid.length) + ' 项仅列表展示。');
+
+  var box = document.getElementById('suggestL3');
+  box.style.display = 'block';
+  box.className = 'suggest-box info';
+  box.innerHTML = '<div style="font-size:12px;line-height:1.9">' + txt.join('<br>') + '</div>';
+}
+
 // ── Category Profit Analysis ──
 function renderCategoryProfit(d) {
   var cp = d.category_profit;
@@ -3863,6 +4065,7 @@ function renderAll() {
     ['renderHourlyChart', renderHourlyChart],
     ['renderStoreDetail', renderStoreDetail],
     ['renderCategoryProfit', renderCategoryProfit],
+    ['renderL3', function(){ renderL3(d); }],
     ['renderRechargeRing', renderRechargeRing],
     ['renderMonthWarning', renderMonthWarning],
     ['renderPairTabs', renderPairTabs],
