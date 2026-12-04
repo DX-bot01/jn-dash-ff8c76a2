@@ -958,6 +958,7 @@
     <button class="area-btn" data-area="二区" onclick="switchArea('二区')">🟢 二区 · 古子箴</button>
     <button class="area-btn" data-area="三区" onclick="switchArea('三区')">🟩 三区 · 高硕</button>
     <button class="area-btn" data-area="四区" onclick="switchArea('四区')">🔴 四区 · 张韩</button>
+    <button class="area-btn" data-area="新增门店" id="areaBtnNew" style="display:none" onclick="switchArea('新增门店')">⚪ 新增门店 · 筹开区</button>
   </div>
 
   <!-- ═══════ AREA COMPLETION ROW ═══════ -->
@@ -977,6 +978,10 @@
     <div class="area-comp-card" id="areaComp4">
       <div class="area-comp-name"></div>
       <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar4" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal4">--</span></span>
+    </div>
+    <div class="area-comp-card" id="areaComp5" style="display:none">
+      <div class="area-comp-name"></div>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar5" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal5">--</span></span>
     </div>
   </div>
 
@@ -1501,6 +1506,11 @@ function switchArea(area) {
   document.querySelectorAll('.area-btn').forEach(function(b){
     b.className = 'area-btn' + (b.getAttribute('data-area') === area ? ' active' : '');
   });
+  // 日跟踪面板跟随区域筛选联动（原先两处独立，切区后日跟踪仍停在整体）
+  if (typeof _dtData !== 'undefined' && _dtData) {
+    _dtKey = (area === 'all') ? 'all' : area;
+    try { dtRender(); } catch(e) {}
+  }
   renderAll();
 }
 
@@ -1556,18 +1566,17 @@ function renderKpi(d) {
   // For last period achieved: scale proportionally
   var lastAchieved = Math.round((d.last_period_achieved || 0) * filteredRate);
 
-  // 完成率口径：分子=全部门店销售（含"新增门店"等未下任务门店）；
-  //             分母=仅任务门店（一区~四区）目标合计（新增门店 target=0，不虚增任务）
+  // 完成率口径：分子=全部门店销售；分母=全盘任务（四区 ＋ 新增门店/筹开区），大辛庄任务已纳入跟踪
   var targetAmt = d.target_amount || 0;
   var sprintAmt = d.sprint_amount || 0;
   var baseSales = totalSales;
   var sprintSales = totalSales;
   if (!isFiltered) {
-    var operatingAreas = ['一区','二区','三区','四区'];
+    var trackedAreas = ['一区','二区','三区','四区','新增门店'];
     baseSales   = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
     sprintSales = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
-    targetAmt = sumAreaTargets(d, operatingAreas, 'target');
-    sprintAmt = sumAreaTargets(d, operatingAreas, 'sprint_target');
+    targetAmt = sumAreaTargets(d, trackedAreas, 'target');
+    sprintAmt = sumAreaTargets(d, trackedAreas, 'sprint_target');
   } else if (d.areas) {
     var areaObj = d.areas.find(function(a){ return a.name === currentArea; });
     if (areaObj && areaObj.target) targetAmt = areaObj.target;
@@ -1709,11 +1718,12 @@ function renderGap(d) {
 
   var stores = filteredStores(d.stores);
   var completed = stores.reduce(function(sum,s){ return sum + (s.sales||0); }, 0);
+  var trackedAreas = ['一区','二区','三区','四区','新增门店'];
   var operatingAreas = ['一区','二区','三区','四区'];
   var baseCompleted = completed;
   var sprintCompleted = completed;
   if (currentArea === 'all') {
-    // 分子=全部门店销售（含"新增门店"等未下任务门店）；分母=仅任务门店目标
+    // 分子=全部门店销售；分母=全盘任务（四区 ＋ 新增门店/筹开区）
     baseCompleted   = (d.stores || []).reduce(function(sum,s){ return sum + (s.sales||0); }, 0);
     sprintCompleted = (d.stores || []).reduce(function(sum,s){ return sum + (s.sales||0); }, 0);
   }
@@ -1738,14 +1748,17 @@ function renderGap(d) {
   var baseNote = '';
   var sprintNote = '';
   if (currentArea === 'all') {
-    baseTarget = sumAreaTargets(d, operatingAreas, 'target');
-    // 冲刺目标同样取任务门店合计（区域 sprint_target 已由 convert.py 按周期缩放，避免用 /31 硬编码天数）
-    sprintTarget = sumAreaTargets(d, operatingAreas, 'sprint_target');
-    // 口径标注要准确：这是「在营门店（四区）」合计，不含未开业新店；新店任务只在月任务总额里体现
+    baseTarget = sumAreaTargets(d, trackedAreas, 'target');
+    // 冲刺目标同样取全盘合计（区域 sprint_target 已由 convert.py 按周期缩放，避免用 /31 硬编码天数）
+    sprintTarget = sumAreaTargets(d, trackedAreas, 'sprint_target');
+    // 口径标注：全盘含筹开新店；括注在营门店数，便于汇报时说明未开业店未摊应达
+    var _allN = (d.areas || []).filter(function(a){ return trackedAreas.indexOf(a.name) >= 0; })
+      .reduce(function(sum, a){ return sum + (a.stores || 0); }, 0);
     var _opN = (d.areas || []).filter(function(a){ return operatingAreas.indexOf(a.name) >= 0; })
       .reduce(function(sum, a){ return sum + (a.stores || 0); }, 0);
-    baseNote = '在营 ' + _opN + ' 店';
-    sprintNote = '在营 ' + _opN + ' 店';
+    var _preN = _allN - _opN;
+    baseNote = '全盘 ' + _allN + ' 店' + (_preN > 0 ? '（在营 ' + _opN + ' ＋ 筹开 ' + _preN + '）' : '');
+    sprintNote = baseNote;
   } else {
     var areaObj = d.areas && d.areas.find(function(a){ return a.name === currentArea; });
     baseTarget = areaObj ? (areaObj.target || 0) : stores.reduce(function(sum,s){ return sum + (s.target||0); }, 0);
@@ -1799,9 +1812,11 @@ function renderRanking(rawStores) {
   stores.forEach(function(s,i){
     var rank = i+1;
     // 未下任务门店（target=0）不参与完成率排名：排在最后并显示「未下任务」
+    // 筹开门店（已下任务但零销售，如新店未开业）：显示「筹开中」，不按 0% 落后处理
     var noTask = !(s.target > 0);
-    var barW = noTask ? 0 : Math.min(Math.round(s.rate), 100);
-    var barCls = noTask ? 'mid' : (s.rate>=90 ? 'high' : s.rate>=60 ? 'mid' : 'low');
+    var isPre = !noTask && !((s.sales || 0) > 0);
+    var barW = (noTask || isPre) ? 0 : Math.min(Math.round(s.rate), 100);
+    var barCls = (noTask || isPre) ? 'mid' : (s.rate>=90 ? 'high' : s.rate>=60 ? 'mid' : 'low');
 
     // Rank change
     var prevRank = s.prev_rank || rank;
@@ -1824,8 +1839,10 @@ function renderRanking(rawStores) {
       '<td>'+areaBadge+'</td>'+
       '<td>'+(noTask
           ? '<span style="color:#9ca3af;font-size:11px">未下任务</span>'
+          : isPre
+          ? '<span style="color:#64748b;font-size:11px">⏳ 筹开中</span>'
           : '<span class="rank-bar-wrap"><span class="rank-bar '+barCls+'" style="width:'+barW+'%"></span><span class="rank-bar-label">'+s.rate.toFixed(2)+'%</span></span>')+'</td>'+
-      '<td>'+(s.sprintRate<0 ? '<span style="color:#9ca3af;font-size:11px">--</span>' : '<span class="rank-bar-wrap"><span class="rank-bar sprint" style="width:'+Math.min(Math.round(s.sprintRate),100)+'%"></span><span class="rank-bar-label sprint-label">'+s.sprintRate.toFixed(2)+'%</span></span>')+'</td>'+
+      '<td>'+(s.sprintRate<0 || isPre ? '<span style="color:#9ca3af;font-size:11px">--</span>' : '<span class="rank-bar-wrap"><span class="rank-bar sprint" style="width:'+Math.min(Math.round(s.sprintRate),100)+'%"></span><span class="rank-bar-label sprint-label">'+s.sprintRate.toFixed(2)+'%</span></span>')+'</td>'+
       '<td style="text-align:right">'+changeHtml+' <span class="rank-info">'+fmt(s.sales)+'</span></td>'+
       '</tr>';
   });
@@ -2688,13 +2705,19 @@ function renderAlerts(d) {
   // Low completion stores（未下任务门店 target=0 不参与完成率预警）
   var lowStores = [];
   var stores = filteredStores(d.stores);
+  // 月初必须按「应达」而非整月任务判定，否则第 3 天全员 8% 会刷出一条 31 家红色噪音
+  var _mdays = d.month_days || 31;
+  var _elapsed = (typeof d.month_remaining_days === 'number') ? (_mdays - d.month_remaining_days) : _mdays;
+  if (_elapsed <= 0) _elapsed = _mdays;
   stores.forEach(function(s){
     // 未下任务(target=0) 或 无销售(新店未开业/闭店) → 不参与完成率预警，避免「0.00%」误报
     if (!(s.target > 0) || !(s.sales > 0)) return;
-    var rate = s.sales/s.target*100;
+    var due = s.target * (_elapsed / _mdays);
+    if (!(due > 0)) return;
+    var rate = s.sales / due * 100;
     if (rate < 60) lowStores.push(s.name+' 仅<b>'+rate.toFixed(2)+'%</b>');
   });
-  if (lowStores.length) alerts.push('🔴 '+lowStores.length+'家门店完成率低于60%: '+lowStores.join(' · '));
+  if (lowStores.length) alerts.push('🔴 '+lowStores.length+'家门店进度低于60%（按已过 '+_elapsed+' 天应达口径）: '+lowStores.join(' · '));
 
   // Consecutive drop detection
   if (d.trend && d.trend.completion_rates && d.trend.completion_rates.length >= 3) {
@@ -2822,10 +2845,13 @@ function renderStoreDetail(d) {
       html += '<td class="'+growthCls(s._recharge_growth)+'">'+growthSign(s._recharge_growth)+s._recharge_growth.toFixed(2)+'%</td>';
       // 储值占比
       html += '<td>'+s._recharge_ratio.toFixed(2)+'%</td>';
-      // 任务达成（target=0 的未下任务门店不参与完成率，显示「未下任务」）
+      // 任务达成（target=0 未下任务 / 已下任务但零销售=筹开，两者都不按 0% 落后处理）
       var noTask = !(s.target > 0);
+      var _pre = !noTask && !((s.sales || 0) > 0);
       if (noTask) {
         html += '<td style="min-width:90px"><span style="font-size:11px;color:var(--text-muted)">未下任务</span></td>';
+      } else if (_pre) {
+        html += '<td style="min-width:90px"><span style="font-size:11px;color:var(--text-muted)">⏳ 筹开中</span></td>';
       } else {
         var compBarCls = s._completion>=85?'high':s._completion>=60?'mid':'low';
         var compBarW = Math.min(Math.round(s._completion), 100);
@@ -2839,7 +2865,7 @@ function renderStoreDetail(d) {
         html += '<td><span class="hv-badge hv-' + hv.grade + '" title="' + hvTip + '">'
           + hv.score + ' ' + hv.grade + '</span></td>';
       } else {
-        html += '<td><span style="font-size:11px;color:var(--text-muted)">未下任务</span></td>';
+        html += '<td><span style="font-size:11px;color:var(--text-muted)">' + (_pre ? '⏳ 筹开中' : '未下任务') + '</span></td>';
       }
       // 建议
       html += '<td>';
@@ -2917,20 +2943,29 @@ function renderAreaCompletion(d) {
     var idx = i+1;
     var card = document.getElementById('areaComp'+idx);
     if (!card) return;
+    card.style.display = '';
     var target = a.target || 0;
-    var rate = target > 0 ? (a.sales||0) / target * 100 : 0;
+    var sales = a.sales || 0;
+    // 筹开区（已下任务但零销售）：显示「筹开中」，不做完成率红条判定
+    var isPre = target > 0 && sales <= 0;
+    var rate = target > 0 ? sales / target * 100 : 0;
     var ratePct = Math.round(rate);
-    var barCls = ratePct >= 80 ? 'high' : ratePct >= 60 ? 'mid' : 'low';
+    var barCls = isPre ? 'mid' : (ratePct >= 80 ? 'high' : ratePct >= 60 ? 'mid' : 'low');
     var bar = document.getElementById('areaCompBar'+idx);
-    bar.style.width = Math.min(ratePct, 100) + '%';
+    bar.style.width = (isPre ? 0 : Math.min(ratePct, 100)) + '%';
     bar.className = 'rank-bar ' + barCls;
     bar.style.borderRadius = '8px';
-    document.getElementById('areaCompVal'+idx).textContent = rate.toFixed(2) + '%';
+    document.getElementById('areaCompVal'+idx).textContent = isPre ? '筹开中' : rate.toFixed(2) + '%';
     card.querySelector('.area-comp-name').innerHTML =
-      '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+ (barCls==='high'?'#16a34a':barCls==='mid'?'#2563eb':'#dc2626') +';margin-right:4px;vertical-align:middle"></span>' +
+      '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+ (isPre?'#94a3b8':(barCls==='high'?'#16a34a':barCls==='mid'?'#2563eb':'#dc2626')) +';margin-right:4px;vertical-align:middle"></span>' +
       a.name + ' · ' + (a.manager||'') +
-      '  <span style="float:right;font-size:10px;color:var(--text-muted)">¥'+(a.sales||0).toLocaleString() + ' / ¥'+(target||0).toLocaleString()+'</span>';
+      '  <span style="float:right;font-size:10px;color:var(--text-muted)">¥'+(sales||0).toLocaleString() + ' / ¥'+(target||0).toLocaleString()+'</span>';
   });
+  // 多出的卡片（本月无该区）隐藏
+  for (var _ci = (d.areas ? d.areas.length : 0) + 1; _ci <= 5; _ci++) {
+    var _c = document.getElementById('areaComp'+_ci);
+    if (_c) _c.style.display = 'none';
+  }
 }
 
 // ── Category Profit Analysis ──
@@ -3221,7 +3256,16 @@ function dtRender() {
       }, 0)
     : 0;
   var _mtNote = d.month + ' 基础任务' + (_idleTgt > 0 ? '（含新店 ¥' + dtFmt(_idleTgt) + '，未开业不摊应达）' : '');
-  var kd = [
+  // 筹开对象（已下任务但至今零销售、elapsed=0）：不参与达成率考核，改筹开状态卡
+  var isPre = (obj.elapsed === 0) && ((obj.month_target || 0) > 0);
+  var kd = isPre ? [
+    {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:'筹开新店，任务已计入全盘', c:''},
+    {k:'日应达', v:'¥' + dtFmt(dayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
+    {k:'状态', v:'⏳ 筹开中', n:'未开业，不产生应达', c:'o'},
+    {k:'累计实际', v:'--', n:'暂无销售数据', c:''},
+    {k:'累计达成率', v:'--', n:'开业后开始计算', c:''},
+    {k:'进度差', v:'--', n:'不参与进度考核', c:''}
+  ] : [
     {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:_mtNote, c:''},
     {k:'日应达', v:'¥' + dtFmt(dayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
     {k:'已过天数', v:obj.elapsed + ' / ' + d.month_days, n:'有销售数据的天数', c:''},
@@ -3788,6 +3832,16 @@ function renderBulk(d) {
 function renderAll() {
   var d = allData[currentPeriod];
   if (!d) return;
+
+  // 新增门店（筹开区）按钮：仅当月存在该区时出现，避免空区点进去没数据
+  (function(){
+    var btn = document.getElementById('areaBtnNew');
+    if (!btn) return;
+    var has = (d.areas || []).some(function(a){ return a.name === '新增门店'; });
+    btn.style.display = has ? '' : 'none';
+    if (!has && currentArea === '新增门店') { currentArea = 'all'; }
+  })();
+
   var fns = [
     ['renderKpi', renderKpi],
     ['renderGap', renderGap],
