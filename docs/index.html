@@ -1741,8 +1741,11 @@ function renderGap(d) {
     baseTarget = sumAreaTargets(d, operatingAreas, 'target');
     // 冲刺目标同样取任务门店合计（区域 sprint_target 已由 convert.py 按周期缩放，避免用 /31 硬编码天数）
     sprintTarget = sumAreaTargets(d, operatingAreas, 'sprint_target');
-    baseNote = '四区合计';
-    sprintNote = '四区合计';
+    // 口径标注要准确：这是「在营门店（四区）」合计，不含未开业新店；新店任务只在月任务总额里体现
+    var _opN = (d.areas || []).filter(function(a){ return operatingAreas.indexOf(a.name) >= 0; })
+      .reduce(function(sum, a){ return sum + (a.stores || 0); }, 0);
+    baseNote = '在营 ' + _opN + ' 店';
+    sprintNote = '在营 ' + _opN + ' 店';
   } else {
     var areaObj = d.areas && d.areas.find(function(a){ return a.name === currentArea; });
     baseTarget = areaObj ? (areaObj.target || 0) : stores.reduce(function(sum,s){ return sum + (s.target||0); }, 0);
@@ -1777,7 +1780,7 @@ function renderGap(d) {
   }
 
   gapGrid.innerHTML = rowHtml('base', '基础目标', baseNote, baseTarget, baseCompleted)
-    + rowHtml('sprint', currentArea === 'all' ? '冲刺目标（含筹开）' : '冲刺目标', sprintNote, sprintTarget, sprintCompleted);
+    + rowHtml('sprint', currentArea === 'all' ? '冲刺目标' : '冲刺目标', sprintNote, sprintTarget, sprintCompleted);
 }
 
 // ── 隐藏汇总已下线（2026-10-19 用户要求取消）：保留空壳函数避免 renderAll 报错 ──
@@ -2516,13 +2519,16 @@ function renderSuggestions(d) {
     var box = document.getElementById('suggestArea');
     if (!box) return;
     if (!d.areas || d.areas.length < 2) { box.style.display = 'none'; return; }
+    // 无销售区域（如尚未开业的新店区）不参与完成率对比，否则会给出「资源倾斜到0销售区」的荒谬建议
+    var _areas = d.areas.filter(function(a){ return (a.sales||0) > 0; });
+    if (_areas.length < 2) { box.style.display = 'none'; return; }
     // 计算区域完成率和环比
-    d.areas.forEach(function(a){
+    _areas.forEach(function(a){
       a._completion = a.target>0 ? a.sales/a.target*100 : 0;
       a._growth = a.last_sales>0 ? ((a.sales-a.last_sales)/a.last_sales*100) : null;
     });
-    var best = d.areas[0], worst = d.areas[0];
-    d.areas.forEach(function(a){
+    var best = _areas[0], worst = _areas[0];
+    _areas.forEach(function(a){
       if (a._completion > best._completion) best = a;
       if (a._completion < worst._completion) worst = a;
     });
@@ -2533,7 +2539,7 @@ function renderSuggestions(d) {
     else
       items.push('各区域发展均衡，差距在合理范围内');
 
-    d.areas.forEach(function(a){
+    _areas.forEach(function(a){
       if (a._growth !== null && a._growth < -10)
         items.push(a.name+'环比下滑显著，排查是否受竞品或季节性因素影响');
     });
@@ -2683,7 +2689,8 @@ function renderAlerts(d) {
   var lowStores = [];
   var stores = filteredStores(d.stores);
   stores.forEach(function(s){
-    if (!(s.target > 0)) return;
+    // 未下任务(target=0) 或 无销售(新店未开业/闭店) → 不参与完成率预警，避免「0.00%」误报
+    if (!(s.target > 0) || !(s.sales > 0)) return;
     var rate = s.sales/s.target*100;
     if (rate < 60) lowStores.push(s.name+' 仅<b>'+rate.toFixed(2)+'%</b>');
   });
@@ -3202,8 +3209,20 @@ function dtRender() {
 
   // ---- KPI ----
   var dayT = obj.day_target, cumTgt = obj.cum_target, cum = obj.cum, rate = obj.rate, gap = obj.gap;
+  // 有任务但零销售的门店（新店尚未开业）→ 任务计入全盘总额，但不摊「应达」，须在卡片上点明口径
+  // 注意：日跟踪面板的 stores 用 month_target/cum 字段，月报 stores 用 target/sales，两种都要兼容
+  var _idleTgt = (_dtKey === 'all')
+    ? (d.stores || []).filter(function(s){
+        var _t = (s.month_target !== undefined ? s.month_target : s.target) || 0;
+        var _v = (s.cum !== undefined ? s.cum : s.sales) || 0;
+        return _t > 0 && !(_v > 0);
+      }).reduce(function(a,s){
+        return a + (((s.month_target !== undefined ? s.month_target : s.target) || 0));
+      }, 0)
+    : 0;
+  var _mtNote = d.month + ' 基础任务' + (_idleTgt > 0 ? '（含新店 ¥' + dtFmt(_idleTgt) + '，未开业不摊应达）' : '');
   var kd = [
-    {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:d.month+' 基础任务', c:''},
+    {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:_mtNote, c:''},
     {k:'日应达', v:'¥' + dtFmt(dayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
     {k:'已过天数', v:obj.elapsed + ' / ' + d.month_days, n:'有销售数据的天数', c:''},
     {k:'累计实际', v:'¥' + dtFmt(cum), n:'同期应达 ¥' + dtFmt(cumTgt), c:''},
