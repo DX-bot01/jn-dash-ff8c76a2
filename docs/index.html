@@ -43,6 +43,7 @@
     --hidden-bg: linear-gradient(135deg, rgba(251,191,36,0.09), rgba(251,191,36,0.03));
     --hs-item-bg: rgba(255,255,255,0.035);
     --grey-mid: rgba(148,163,184,0.42);
+    --sticky-bg: #0b1119;
     --radius: 14px;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.5);
     --shadow-md: 0 10px 30px -20px rgba(0,0,0,0.95);
@@ -82,6 +83,7 @@
     --hidden-bg: linear-gradient(135deg, #fefce8, #fffbeb);
     --hs-item-bg: rgba(255,255,255,0.65);
     --grey-mid: #d1d5db;
+    --sticky-bg: #ffffff;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
     --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
     --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
@@ -181,11 +183,8 @@
     cursor: default; position: relative; overflow: hidden;
   }
   .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-  .kpi-card::after {
-    content: ''; position: absolute; top: -40px; right: -40px;
-    width: 100px; height: 100px; border-radius: 50%;
-    opacity: 0.06; pointer-events: none;
-  }
+  /* 右上角彩色光晕已移除：6 张卡叠在一起显脏 */
+  .kpi-card::after { display:none; }
   .kpi-card.sales::after  { background: var(--blue); }
   .kpi-card.rate::after   { background: var(--green); }
   .kpi-card.bill::after   { background: var(--purple); }
@@ -194,7 +193,7 @@
   .kpi-card.orders::after   { background: #7c3aed; }
 
   .kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
-  .kpi-value { font-size: 28px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .kpi-value { font-size: 26px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .kpi-footer { display:flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; }
   .kpi-trend { padding: 2px 8px; border-radius: 5px; font-weight: 600; font-size: 11px; }
   .kpi-trend.up   { color: var(--green); background: var(--green-light); }
@@ -212,7 +211,7 @@
   .kpi-dual-tag { font-size:10px; font-weight:600; margin-bottom:2px; padding:1px 6px; border-radius:3px; display:inline-block; }
   .kpi-dual-item.base .kpi-dual-tag { color:#1d4ed8; background:var(--sorted-bg); }
   .kpi-dual-item.sprint .kpi-dual-tag { color:#b91c1c; background:#fee2e2; }
-  .kpi-dual-val { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.2; }
+  .kpi-dual-val { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.25; }
   .kpi-dual-item.base .kpi-dual-val { color:var(--blue); }
   .kpi-dual-item.sprint .kpi-dual-val { color:var(--red); }
 
@@ -236,15 +235,19 @@
 
   /* ── Suggestion Cards ── */
   .suggest-box {
-    margin-top: 14px; padding: 10px 14px;
-    background: rgba(37,99,235,0.03);
-    border-radius: 8px; border-left: 3px solid var(--blue);
-    font-size: 12px; line-height: 1.7;
+    margin-top: 12px; padding: 8px 12px;
+    background: rgba(148,163,184,0.05);
+    border-radius: 6px; border-left: 2px solid var(--blue);
+    font-size: 11.5px; line-height: 1.65;
   }
-  .suggest-box.warn  { border-left-color: #f59e0b; background: rgba(245,158,11,0.04); }
-  .suggest-box.good  { border-left-color: var(--green); background: rgba(22,163,74,0.04); }
+  .suggest-box.warn  { border-left-color: #f59e0b; background: rgba(148,163,184,0.05); }
+  .suggest-box.good  { border-left-color: var(--green); background: rgba(148,163,184,0.05); }
   .suggest-box.info  { border-left-color: var(--blue); }
-  .suggest-title { font-weight: 700; color: var(--text-primary); margin-bottom: 4px; font-size: 12px; }
+  .suggest-title { font-weight: 700; color: var(--text-primary); margin-bottom: 3px; font-size: 11.5px; }
+  /* 全宽建议卡：多条建议横向铺开，不再挤在左侧 1/3 */
+  .suggest-box.cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2px 24px; }
+  .suggest-box.cols .suggest-title { grid-column:1 / -1; }
+  .suggest-box.cols .suggest-item { padding:2px 0; }
   .suggest-item { color: var(--text-secondary); padding: 1px 0; }
   .suggest-item::before { content: '▸ '; color: var(--blue); font-size: 10px; }
   .suggest-box.warn .suggest-item::before { color: #f59e0b; }
@@ -309,6 +312,11 @@
   .panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
   .panel-title { font-size: 15px; font-weight: 700; }
   .panel-sub { font-size: 12px; color: var(--text-muted); }
+  /* 与相邻高卡同高时，图表自动长高填满，避免卡片底部留大片空白 */
+  .panel-flex { display:flex; flex-direction:column; }
+  .panel-flex > .chart-wrap { flex:1 1 0; min-height:240px; }
+  .panel-flex > .chart-wrap.h240 { height:auto; }
+  .panel-flex > .chart-wrap.h280 { height:auto; }
 
   /* ── Rank table ── */
   .rank-table { width:100%; border-collapse:collapse; }
@@ -324,7 +332,22 @@
   .rank-table .rank-change.up { color: var(--green); }
   .rank-table .rank-change.down { color: var(--red); }
   .rank-table .rank-change.same { color: var(--text-muted); }
+  .rank-table .rank-mv { width:44px; }
+  /* 迷你进度条：条与数值分离，避免数字压在条上看不清 */
+  .mini-track { width:56px; height:7px; border-radius:4px; background:var(--track); overflow:hidden; flex:none; }
+  .mini-fill { height:100%; border-radius:4px; }
+  .mini-fill.high { background:#16a34a; }
+  .mini-fill.mid  { background:#2563eb; }
+  .mini-fill.low  { background:#dc2626; }
+  .mini-cell { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+  .mini-txt { font-size:11.5px; font-weight:700; min-width:46px; text-align:right; font-variant-numeric:tabular-nums; }
   .product-table { min-width:1060px; table-layout:fixed; }
+  /* 长表收进固定高度滚动区：50 行不再把整页顶到 1700px，表头吸顶 */
+  .tbl-scroll-y { max-height:560px; overflow-y:auto; }
+  .tbl-scroll-y thead th {
+    position:sticky; top:0; z-index:2;
+    background: var(--sticky-bg); backdrop-filter:blur(8px);
+  }
   .product-table th, .product-table td { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; vertical-align:middle; }
   .product-table th.right, .product-table td.right { text-align:right; font-variant-numeric: tabular-nums; }
   .product-table .prod-name { max-width:360px; }
@@ -338,8 +361,9 @@
   .rank-bar.high { background: linear-gradient(90deg, #16a34a, #22c55e); }
   .rank-bar.mid  { background: linear-gradient(90deg, #2563eb, #3b82f6); }
   .rank-bar.low  { background: linear-gradient(90deg, #dc2626, #ef4444); }
-  .rank-bar-label { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; text-shadow: 0 1px 2px rgba(0,0,0,0.3); pointer-events:none; }
-  .rank-bar.sprint { background: linear-gradient(90deg, #dc2626, #f87171); }
+  .rank-bar-label { position:absolute; top:0; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; text-shadow: 0 1px 3px rgba(0,0,0,0.55); pointer-events:none; }
+  /* 冲刺条用中性紫：红色会与「完成率低=红」混淆 */
+  .rank-bar.sprint { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
   .rank-bar-label.sprint-label { color: #fff; }
   .rank-val  { font-weight:700; text-align:right; }
   .rank-info { font-size:11px; color: var(--text-muted); text-align:right; }
@@ -359,6 +383,7 @@
   /* ⚠️ 必须有确定 height：内部 canvas 用 height:calc(100% - 10px)，
      父级只有 min-height 时百分比算不出来 → 图表空白（2026-10-20 增量瀑布踩过） */
   .chart-wrap.h300 { height:300px; }
+  .chart-wrap.h360 { height:360px; }
   .chart-drag-bar {
     height: 10px; width: 100%; cursor: row-resize;
     background: transparent;
@@ -378,9 +403,14 @@
 
   /* ── Category table ── */
   .cat-table { width:100%; border-collapse:collapse; table-layout:fixed; }
+  .cat-table-wrap { max-height:520px; overflow-y:auto; overflow-x:hidden; }
+  .cat-table-wrap thead th {
+    position:sticky; top:0; z-index:2;
+    background: var(--sticky-bg, rgba(15,23,42,.96)); backdrop-filter:blur(8px);
+  }
   .cat-table th { font-size:11px; color: var(--text-muted); font-weight:500; padding:6px 8px; text-align:left; border-bottom:1px solid var(--border); }
   .cat-table th.right { text-align:right; }
-  .cat-table td { font-size:13px; padding:7px 8px; border-bottom:1px solid var(--hairline); }
+  .cat-table td { font-size:13px; padding:7px 8px; border-bottom:1px solid var(--hairline); white-space:nowrap; }
   .cat-table td.right { text-align:right; }
   .cat-table .cat-dot { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; }
 
@@ -394,8 +424,8 @@
   .hour-cmp-table td { font-size:12.5px; padding:5px 8px; border-bottom:1px solid var(--hairline); }
   .hour-cmp-table th.right, .hour-cmp-table td.right { text-align:right; }
   .hour-cmp-table tr.peak td { background:rgba(59,130,246,.07); font-weight:600; }
-  .hour-cmp-table .hs-up { color:#dc2626; font-weight:700; }
-  .hour-cmp-table .hs-down { color:#16a34a; font-weight:700; }
+  .hour-cmp-table .hs-up { color:#16a34a; font-weight:700; }
+  .hour-cmp-table .hs-down { color:#dc2626; font-weight:700; }
 
   /* ── 分层导航 & 段标题 ── */
   .seg-nav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 14px; padding:8px 12px;
@@ -421,7 +451,7 @@
   .fx-k { font-size:11.5px; color:var(--text-muted); margin-bottom:6px; }
   .fx-v { font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
   .fx-s { font-size:11.5px; color:var(--text-muted); margin-top:4px; }
-  .fx-up { color:#dc2626; } .fx-down { color:#16a34a; }
+  .fx-up { color:#16a34a; } .fx-down { color:#dc2626; }
   .fx-concl { margin-top:14px; padding:11px 14px; border-radius:10px; font-size:13px; line-height:1.7;
     background:rgba(148,163,184,.07); border:1px dashed var(--border); }
   .fx-tag { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:700; margin-right:8px; }
@@ -507,8 +537,11 @@
   .profit-table th:first-child { text-align:left; }
   .profit-table td { font-size:12px; padding:8px 10px; border-bottom:1px solid var(--hairline); text-align:right; }
   .profit-table td:first-child { text-align:left; font-weight:600; }
-  .profit-table td.pr-bar { min-width:70px; }
-  .profit-table .pr-bar-inner { height:18px; border-radius:3px; display:flex; align-items:center; padding:0 6px; font-size:10px; font-weight:700; color:#fff; transition:width .4s; }
+  .profit-table td.pr-bar { min-width:130px; }
+  .profit-table .pr-bar-cell { display:flex; align-items:center; gap:8px; }
+  .profit-table .pr-bar-track { flex:1; height:8px; border-radius:4px; background:var(--track); overflow:hidden; }
+  .profit-table .pr-bar-inner { height:100%; border-radius:4px; transition:width .4s; }
+  .profit-table .pr-bar-val { font-size:11px; font-weight:700; color:var(--text-secondary); min-width:44px; text-align:right; font-variant-numeric:tabular-nums; }
   .profit-table .pr-high { background:linear-gradient(90deg, #16a34a, #15803d); }
   .profit-table .pr-mid  { background:linear-gradient(90deg, #2563eb, #1d4ed8); }
   .profit-table .pr-low  { background:linear-gradient(90deg, #f59e0b, #d97706); }
@@ -516,6 +549,8 @@
   .profit-table .pr-neg { color:var(--red); font-weight:600; }
   .profit-table .pr-pos { color:var(--green); font-weight:600; }
   .profit-table .pr-info { font-size:10px; color:var(--text-muted); }
+  /* 上期毛利率无数据时整列隐藏，不留两列「--」 */
+  .profit-table.no-last .pr-last-col { display:none; }
 
   /* ── 三级类别明细 ── */
   .l3-toolbar { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:11px; flex-wrap:wrap; }
@@ -587,7 +622,7 @@
   .store-table-wrap::-webkit-scrollbar-thumb { background:var(--grey-mid); border-radius:3px; }
   .store-table {
     width:100%; border-collapse:collapse; font-size:12px;
-    min-width:1200px;
+    min-width:1320px;
   }
   .store-table thead { position:sticky; top:0; z-index:2; }
   .store-table th {
@@ -631,6 +666,13 @@
   .area-badge-sm.area-3 { background:#fef3c7; color:#b45309; }
   .area-badge-sm.area-4 { background:#fee2e2; color:#b91c1c; }
   .area-badge-sm.area-new { background:#f1f5f9; color:#64748b; }
+  /* 区域色点：统一成同尺寸圆点，替代 emoji 色块 */
+  .area-dot { display:inline-block; width:8px; height:8px; border-radius:50%; vertical-align:middle; }
+  .area-dot.area-1 { background:#6366f1; }
+  .area-dot.area-2 { background:#14b8a6; }
+  .area-dot.area-3 { background:#f59e0b; }
+  .area-dot.area-4 { background:#ef4444; }
+  .area-dot.area-new { background:#94a3b8; }
 
   /* Suggestions tags */
   .sugg-tag {
@@ -910,8 +952,7 @@
       </div>
       <div class="share-link-row">
         <span class="share-label">分享网址</span>
-        <a href="https://3000-f4f5740a35384e568051d73b504d1740.e2b.ap-beijing.sandbox.cloudstudio.club" target="_blank" rel="noopener">CloudStudio 稳定链接</a>
-        <a class="backup" href="https://dx-bot01.github.io/jn-dash-ff8c76a2/" target="_blank" rel="noopener">GitHub 备用链接</a>
+        <a href="https://dx-bot01.github.io/jn-dash-ff8c76a2/" target="_blank" rel="noopener">在线看板链接</a>
       </div>
     </div>
     <div class="header-right">
@@ -988,13 +1029,13 @@
 
   <!-- ═══════ AREA FILTER ═══════ -->
   <div class="area-filter-row">
-    <span class="area-filter-label">📍 区域:</span>
-    <button class="area-btn active" data-area="all" onclick="switchArea('all')">🌐 全部</button>
-    <button class="area-btn" data-area="一区" onclick="switchArea('一区')">🔵 一区 · 刘志远</button>
-    <button class="area-btn" data-area="二区" onclick="switchArea('二区')">🟢 二区 · 古子箴</button>
-    <button class="area-btn" data-area="三区" onclick="switchArea('三区')">🟩 三区 · 高硕</button>
-    <button class="area-btn" data-area="四区" onclick="switchArea('四区')">🔴 四区 · 张韩</button>
-    <button class="area-btn" data-area="新增门店" id="areaBtnNew" style="display:none" onclick="switchArea('新增门店')">⚪ 新增门店 · 筹开区</button>
+    <span class="area-filter-label">区域</span>
+    <button class="area-btn active" data-area="all" onclick="switchArea('all')">全部</button>
+    <button class="area-btn" data-area="一区" onclick="switchArea('一区')"><span class="area-dot area-1"></span> 一区 · 刘志远</button>
+    <button class="area-btn" data-area="二区" onclick="switchArea('二区')"><span class="area-dot area-2"></span> 二区 · 古子箴</button>
+    <button class="area-btn" data-area="三区" onclick="switchArea('三区')"><span class="area-dot area-3"></span> 三区 · 高硕</button>
+    <button class="area-btn" data-area="四区" onclick="switchArea('四区')"><span class="area-dot area-4"></span> 四区 · 张韩</button>
+    <button class="area-btn" data-area="新增门店" id="areaBtnNew" style="display:none" onclick="switchArea('新增门店')"><span class="area-dot area-new"></span> 新增门店 · 筹开区</button>
   </div>
 
   <!-- ═══════ AREA COMPLETION ROW ═══════ -->
@@ -1031,7 +1072,7 @@
     <!-- KPI Cards -->
     <div class="kpi-grid">
       <div class="kpi-card sales">
-        <div class="kpi-label">💰 总销售额</div>
+        <div class="kpi-label">总销售额</div>
         <div class="kpi-value" id="kpiSales">--</div>
         <div class="kpi-footer">
           <span class="kpi-trend" id="kpiSalesTrend">--</span>
@@ -1058,7 +1099,7 @@
         </div>
       </div>
       <div class="kpi-card bill">
-        <div class="kpi-label">🛒 客单价</div>
+        <div class="kpi-label">客单价</div>
         <div class="kpi-value" id="kpiAvgBill">--</div>
         <div class="kpi-footer">
           <span class="kpi-trend" id="kpiAvgTrend">--</span>
@@ -1066,7 +1107,7 @@
         </div>
       </div>
       <div class="kpi-card stores">
-        <div class="kpi-label">🏆 达标门店</div>
+        <div class="kpi-label">达标门店</div>
         <div class="kpi-dual">
           <div class="kpi-dual-item base">
             <div class="kpi-dual-tag">基础</div>
@@ -1083,7 +1124,7 @@
         </div>
       </div>
       <div class="kpi-card recharge">
-        <div class="kpi-label">💳 会员储值</div>
+        <div class="kpi-label">会员储值</div>
         <div class="kpi-value" id="kpiRecharge">--</div>
         <div class="kpi-footer">
           <span class="kpi-trend" id="kpiRecTrend">--</span>
@@ -1091,7 +1132,7 @@
         </div>
       </div>
       <div class="kpi-card orders">
-        <div class="kpi-label">📋 订单数</div>
+        <div class="kpi-label">订单数</div>
         <div class="kpi-value" id="kpiOrders">--</div>
         <div class="kpi-footer">
           <span class="kpi-trend" id="kpiOrdersTrend">--</span>
@@ -1121,7 +1162,7 @@
       <!-- P0-1 因子分解 -->
       <div class="panel full" style="margin-bottom:18px" id="factorPanel">
         <div class="panel-header">
-          <span class="panel-title">🧮 销售因子分解 · 客流 × 客单价</span>
+          <span class="panel-title">销售因子分解 · 客流 × 客单价</span>
           <span class="panel-sub" id="factorSub">销售额 = 客流 × 客单价</span>
         </div>
         <div class="fx-grid" id="factorGrid"></div>
@@ -1131,7 +1172,7 @@
       <!-- P0-2 缺口帕累托 -->
       <div class="panel full" style="margin-bottom:18px;display:none" id="paretoPanel">
         <div class="panel-header">
-          <span class="panel-title">🎯 缺口帕累托 · 抓大放小</span>
+          <span class="panel-title">缺口帕累托 · 抓大放小</span>
           <span class="panel-sub" id="paretoSub">按缺口贡献排序</span>
         </div>
         <div id="paretoBody"></div>
@@ -1140,7 +1181,7 @@
       <!-- P1-1 增量瀑布 -->
       <div class="panel full" style="margin-bottom:18px" id="waterfallPanel">
         <div class="panel-header">
-          <span class="panel-title">💧 增量瀑布 · 谁拉动了大盘</span>
+          <span class="panel-title">增量瀑布 · 谁拉动了大盘</span>
           <span class="panel-sub" id="waterfallSub">上期 → 本期逐店拆解</span>
         </div>
         <div class="chart-wrap h300" id="waterfallWrap">
@@ -1153,7 +1194,7 @@
       <!-- P2-1 品类量价拆解（默认折叠） -->
       <div class="panel full collapsed" style="margin-bottom:18px" id="priceVolPanel">
         <div class="panel-header">
-          <span class="panel-title">⚖️ 品类量价拆解 · 量跌还是价跌</span>
+          <span class="panel-title">品类量价拆解 · 量跌还是价跌</span>
           <span class="hdr-right">
             <span class="panel-sub">销量效应 + 单价效应 = 实收变化</span>
             <button class="pnl-toggle" id="priceVolToggle" onclick="toggleCollapse('priceVolPanel','priceVolToggle')">展开 ▾</button>
@@ -1165,7 +1206,7 @@
       <!-- P1-2 一次性大单（默认折叠） -->
       <div class="panel full collapsed" style="margin-bottom:18px;display:none" id="bulkPanel">
         <div class="panel-header">
-          <span class="panel-title" id="bulkTitle">⚡ 一次性大单 / 异常波动</span>
+          <span class="panel-title" id="bulkTitle">一次性大单 / 异常波动</span>
           <span class="hdr-right">
             <span class="panel-sub">客单价 ≥ 该店日常中位数 1.8 倍且金额 ≥ 2 倍日均</span>
             <button class="pnl-toggle" id="bulkToggle" onclick="toggleCollapse('bulkPanel','bulkToggle')">展开 ▾</button>
@@ -1186,13 +1227,13 @@
       <!-- Ranking Panel -->
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">🏅 门店完成率排名</span>
+          <span class="panel-title">门店完成率排名</span>
           <span class="panel-sub">完成率 · 环比排名变化</span>
         </div>
         <div class="rank-scroll">
           <table class="rank-table">
             <thead><tr>
-              <th>#</th><th>门店</th><th>区域</th><th style="min-width:80px">基础</th><th style="min-width:80px">冲刺</th><th class="right">环比</th>
+              <th>#</th><th>门店</th><th>区域</th><th style="min-width:80px">基础</th><th style="min-width:80px">冲刺</th><th class="right">销售额</th><th class="right" style="min-width:44px">名次</th>
             </tr></thead>
             <tbody id="rankBody"></tbody>
           </table>
@@ -1201,54 +1242,55 @@
       </div>
 
       <!-- Trend Chart -->
-      <div class="panel">
+      <div class="panel panel-flex">
         <div class="panel-header">
-          <span class="panel-title">📉 完成率趋势 · 近7天</span>
+          <span class="panel-title" id="trendTitle">完成率趋势</span>
         </div>
         <div class="chart-wrap h280" id="trendChartWrap">
           <div id="trendChart" style="width:100%;height:calc(100% - 10px)"></div>
           <div class="chart-drag-bar" title="拖拽调整高度"></div>
         </div>
-        <div class="suggest-box" id="suggestTrend" style="display:none;margin-top:4px"></div>
+        <div class="suggest-box" id="suggestTrend" style="display:none;margin-top:8px"></div>
       </div>
     </div>
 
     <!-- Row 2: Area Comparison + Category Breakdown -->
     <div class="panel-grid">
       <!-- Area Comparison -->
-      <div class="panel">
+      <div class="panel panel-flex">
         <div class="panel-header">
-          <span class="panel-title" id="areaChartTitle">🏙️ 各区域销售额对比</span>
+          <span class="panel-title" id="areaChartTitle">各区域销售额对比</span>
         </div>
         <div class="chart-wrap h240" id="areaChartWrap">
           <div id="areaChart" style="width:100%;height:calc(100% - 10px)"></div>
-          <div class="chart-drag-bar" title="拖拽调整高度"></div>
         </div>
-        <div class="suggest-box" id="suggestArea" style="display:none;margin-top:4px"></div>
+        <div class="suggest-box" id="suggestArea" style="display:none;margin-top:10px"></div>
       </div>
 
       <!-- Category Breakdown -->
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">📦 品类销售结构</span>
-          <span class="panel-sub">完成率</span>
+          <span class="panel-title">品类销售结构</span>
+          <span class="panel-sub" id="catSub">占比 · 结构变化</span>
         </div>
-        <table class="cat-table">
-          <thead><tr>
-            <th style="width:auto">品类</th><th class="right" style="width:80px">销售额</th><th class="right" style="width:60px">占比</th><th class="right" style="width:80px">上期占比</th><th class="right" style="width:96px">占比变化</th><th class="right" style="width:70px">占比比值</th>
-          </tr></thead>
-          <tbody id="catBody"></tbody>
-        </table>
-        <div class="suggest-box" id="suggestCat" style="display:none;margin-top:12px"></div>
+        <div class="cat-table-wrap">
+          <table class="cat-table">
+            <thead><tr>
+              <th style="width:auto">品类</th><th class="right" style="width:74px">销售额</th><th class="right" style="width:58px">占比</th><th class="right" style="width:64px">上期</th><th class="right" style="width:80px">金额变化</th><th class="right" style="width:56px">比值</th>
+            </tr></thead>
+            <tbody id="catBody"></tbody>
+          </table>
+        </div>
+        <div class="suggest-box" id="suggestCat" style="display:none;margin-top:10px"></div>
       </div>
     </div>
 
     <!-- Row 3: Category Chart (full width) -->
     <div class="panel full" style="margin-bottom:18px">
       <div class="panel-header">
-        <span class="panel-title">📊 品类完成率 & 环比对比</span>
+        <span class="panel-title">品类销售额对比 · 本期 vs 上期</span>
       </div>
-      <div class="chart-wrap h280" id="catChartWrap">
+      <div class="chart-wrap h360" id="catChartWrap">
         <div id="catChart" style="width:100%;height:calc(100% - 10px)"></div>
         <div class="chart-drag-bar" title="拖拽调整高度"></div>
       </div>
@@ -1258,7 +1300,7 @@
     <!-- Row 3.5: Daily Revenue Comparison (week/month only) -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="dailyRevPanel">
       <div class="panel-header">
-        <span class="panel-title" id="dailyRevTitle">💰 实收金额日对比</span>
+        <span class="panel-title" id="dailyRevTitle">实收金额日对比</span>
       </div>
       <div class="chart-wrap h280" id="dailyRevChartWrap">
         <div id="dailyRevChart" style="width:100%;height:calc(100% - 10px)"></div>
@@ -1270,7 +1312,7 @@
     <!-- Row 3.6: Hourly Sales Breakdown (month only) -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="hourlyPanel">
       <div class="panel-header">
-        <span class="panel-title" id="hourlyPanelTitle">🕐 时段销售分析（本期 vs 上期）</span>
+        <span class="panel-title" id="hourlyPanelTitle">时段销售分析（本期 vs 上期）</span>
       </div>
       <div class="hour-scope-note" id="hourlyScopeNote" style="display:none"></div>
       <div class="chart-wrap h280" id="hourlyChartWrap">
@@ -1284,10 +1326,10 @@
     <!-- Row 3.6: Product Top50 Sales Ranking -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="productTop50Panel">
       <div class="panel-header">
-        <span class="panel-title">🏅 商品销售 Top50</span>
+        <span class="panel-title">商品销售 Top50</span>
         <span class="panel-sub" id="productTop50Sub">以实收金额排名 · 含环比变化</span>
       </div>
-      <div style="overflow-x:auto">
+      <div class="tbl-scroll-y" style="overflow-x:auto">
         <table class="rank-table product-table">
           <colgroup>
             <col style="width:44px"><col style="width:356px"><col style="width:94px"><col style="width:94px"><col style="width:100px"><col style="width:80px"><col style="width:80px"><col style="width:130px"><col style="width:116px"><col style="width:116px"><col style="width:130px">
@@ -1303,10 +1345,10 @@
     <!-- Row 3.7: Category Profit Analysis -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="profitPanel">
       <div class="panel-header">
-        <span class="panel-title">📊 品类利润分析</span>
+        <span class="panel-title">品类利润分析</span>
         <span class="panel-sub" id="profitSub">毛利率 · 利润贡献排名</span>
       </div>
-      <div style="overflow-x:auto">
+      <div class="tbl-scroll-y" style="overflow-x:auto">
         <table class="profit-table">
           <thead><tr>
             <th>品类</th>
@@ -1315,8 +1357,8 @@
             <th>毛利额</th>
             <th>毛利率</th>
             <th class="pr-bar">毛利占比</th>
-            <th>上期毛利率</th>
-            <th>变化</th>
+            <th class="pr-last-col">上期毛利率</th>
+            <th class="pr-last-col">变化</th>
           </tr></thead>
           <tbody id="profitBody"></tbody>
         </table>
@@ -1327,7 +1369,7 @@
     <!-- Row 3.75: 三级类别明细 -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="l3Panel">
       <div class="panel-header">
-        <span class="panel-title">🧩 三级类别明细</span>
+        <span class="panel-title">三级类别明细</span>
         <span class="panel-sub" id="l3Sub">--</span>
       </div>
       <div class="l3-toolbar">
@@ -1362,19 +1404,19 @@
     <!-- Row 3.8: Recharge Ring Analysis -->
     <div class="panel full" style="margin-bottom:18px" id="rechargeRingPanel">
       <div class="panel-header">
-        <span class="panel-title">💳 充值到账金额环比分析</span>
+        <span class="panel-title">充值到账金额环比分析</span>
         <span class="panel-sub" id="rechargeRingSub">到账金额 · 较上期</span>
       </div>
       <div class="recharge-ring-grid">
         <div class="recharge-ring-left">
           <div class="recharge-ring-kpi-row">
             <div class="recharge-ring-kpi">
-              <div class="rrk-label">📥 到账金额（本期）</div>
+              <div class="rrk-label">到账金额（本期）</div>
               <div class="rrk-value" id="rrkReceived">--</div>
               <div class="rrk-trend"><span class="kpi-trend" id="rrkRecTrend">--</span> 较上期</div>
             </div>
             <div class="recharge-ring-kpi">
-              <div class="rrk-label">📤 实付金额（本期）</div>
+              <div class="rrk-label">实付金额（本期）</div>
               <div class="rrk-value" id="rrkPaid">--</div>
               <div class="rrk-trend" style="font-size:11px;color:var(--text-muted)" id="rrkArrivalRate">--</div>
             </div>
@@ -1405,7 +1447,7 @@
     <!-- Row 4: 门店明细与异常预警 (full width) -->
     <div class="panel full store-detail-panel" id="storeDetailPanel">
       <div class="panel-header">
-        <span class="panel-title">🔍 门店明细与异常预警</span>
+        <span class="panel-title">门店明细与异常预警</span>
         <span class="panel-sub" id="storeDetailSub">--</span>
       </div>
       <div class="store-detail-toolbar">
@@ -1428,17 +1470,13 @@
             <tr>
               <th class="col-store" onclick="sortStoreDetail('name')">门店 <span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('area')">区域/负责人 <span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('sales')" class="sorted sorted-desc">销售额(本期)<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('last_sales')">销售额(上期)<span class="sort-icon"></span></th>
+              <th onclick="sortStoreDetail('sales')" class="sorted sorted-desc">销售额 本期/上期<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('sales_growth')">销售环比<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('customers')">订单数(本期)<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('last_orders')">订单数(上期)<span class="sort-icon"></span></th>
+              <th onclick="sortStoreDetail('customers')">订单数 本期/上期<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('orders_growth')">订单环比<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('avg_bill')">客单价(本期)<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('last_avg_bill')">客单价(上期)<span class="sort-icon"></span></th>
+              <th onclick="sortStoreDetail('avg_bill')">客单价 本期/上期<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('bill_growth')">客单环比<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('recharge')">会员储值(本期)<span class="sort-icon"></span></th>
-              <th onclick="sortStoreDetail('last_recharge')">会员储值(上期)<span class="sort-icon"></span></th>
+              <th onclick="sortStoreDetail('recharge')">会员储值 本期/上期<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('recharge_growth')">储值环比<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('recharge_ratio')">储值占比<span class="sort-icon"></span></th>
               <th onclick="sortStoreDetail('completion')">任务达成<span class="sort-icon"></span></th>
@@ -1539,6 +1577,13 @@ var storeDetailCache = [];
 function fmt(v) { return v >= 10000 ? (v/10000).toFixed(1)+'万' : v.toLocaleString(); }
 function fmtPct(v) { return v.toFixed(2)+'%'; }
 function fmtMoney(v) { return '¥'+v.toLocaleString(); }
+/** 坐标轴金额：量级 <1 万时显示元，否则显示万（避免 ±2,000 被取整成「0万」） */
+function amtAxis(v) {
+  if (v === 0) return '0';
+  var a = Math.abs(v);
+  if (a < 10000) return v.toFixed(0);
+  return (v / 10000).toFixed(a >= 100000 ? 0 : 1) + '万';
+}
 // ⚠️ 必须留在全局作用域：曾被定义在 renderComparison 内部，导致诊断层 5 个函数调用时报
 //    "money is not defined"（被 renderAll 的 try/catch 吞掉 → 面板全空白，2026-10-19 踩过）
 function money(v) {
@@ -1893,16 +1938,16 @@ function renderRanking(rawStores) {
     var prevRank = s.prev_rank || rank;
     var delta = prevRank - rank;
     var changeHtml = '';
-    if (delta > 0) changeHtml = '<span class="rank-change up">↑'+delta+'</span>';
-    else if (delta < 0) changeHtml = '<span class="rank-change down">↓'+Math.abs(delta)+'</span>';
+    if (delta > 0) changeHtml = '<span class="rank-change up">↑' + delta + '</span>';
+    else if (delta < 0) changeHtml = '<span class="rank-change down">↓' + Math.abs(delta) + '</span>';
     else changeHtml = '<span class="rank-change same">—</span>';
 
     var numCls = rank===1 ? 'top1' : rank===2 ? 'top2' : rank===3 ? 'top3' : '';
 
     var areaBadge = '';
-    var areaMap = {'一区':'🔵','二区':'🟢','三区':'🟩','四区':'🔴','新增门店':'⚪'};
-    if (s.area && areaMap[s.area]) areaBadge = ' <span style="font-size:11px">'+areaMap[s.area]+'</span>';
-    else if (s.district) areaBadge = ' <span style="font-size:11px;color:#9ca3af">'+s.district+'</span>';
+    var areaMap = {'一区':'area-1','二区':'area-2','三区':'area-3','四区':'area-4','新增门店':'area-new'};
+    if (s.area && areaMap[s.area]) areaBadge = '<span class="area-dot ' + areaMap[s.area] + '"></span>';
+    else if (s.district) areaBadge = '<span style="font-size:11px;color:#9ca3af">'+s.district+'</span>';
 
     html += '<tr>'+
       '<td class="rank-num '+numCls+'">'+(rank<=3 ? ['🥇','🥈','🥉'][rank-1] : rank)+'</td>'+
@@ -1914,7 +1959,8 @@ function renderRanking(rawStores) {
           ? '<span style="color:#64748b;font-size:11px">⏳ 筹开中</span>'
           : '<span class="rank-bar-wrap"><span class="rank-bar '+barCls+'" style="width:'+barW+'%"></span><span class="rank-bar-label">'+s.rate.toFixed(2)+'%</span></span>')+'</td>'+
       '<td>'+(s.sprintRate<0 || isPre ? '<span style="color:#9ca3af;font-size:11px">--</span>' : '<span class="rank-bar-wrap"><span class="rank-bar sprint" style="width:'+Math.min(Math.round(s.sprintRate),100)+'%"></span><span class="rank-bar-label sprint-label">'+s.sprintRate.toFixed(2)+'%</span></span>')+'</td>'+
-      '<td style="text-align:right">'+changeHtml+' <span class="rank-info">'+fmt(s.sales)+'</span></td>'+
+      '<td class="right" style="font-variant-numeric:tabular-nums"><b>'+fmt(s.sales)+'</b></td>'+
+      '<td class="right rank-mv">'+changeHtml+'</td>'+
       '</tr>';
   });
   document.getElementById('rankBody').innerHTML = html;
@@ -1943,14 +1989,15 @@ function renderCategory(cats, total) {
     var ratio = (typeof c.share_ratio === 'number' && c.share_ratio > 0) ? c.share_ratio
               : (lastShare > 0 ? pct / lastShare : null);
     var ratioTxt = (ratio === null) ? '<span style="color:var(--text-muted)">新增</span>'
-                 : '<span style="color:' + (ratio >= 1 ? '#dc2626' : '#16a34a') + ';font-weight:700">'
+                 : '<span style="color:' + (ratio >= 1 ? '#16a34a' : '#dc2626') + ';font-weight:700">'
                    + ratio.toFixed(2) + '×</span>';
     html += '<tr'+(shareDown ? ' style="background:rgba(220,38,38,0.03)"' : '')+'>'+
-      '<td><span class="cat-dot" style="background:'+colors[i%6]+'"></span>'+c.name+(shareDown ? ' <span style="color:#dc2626;font-size:10px">⚠</span>' : '')+'</td>'+
+      '<td title="'+c.name+'：本期 '+fmt(c.sales)+'，上期 '+fmt(last)+'">'
+        + '<span class="cat-dot" style="background:'+colors[i%6]+'"></span>'+c.name+(shareDown ? ' <span style="color:#dc2626;font-size:10px">⚠</span>' : '')+'</td>'+
       '<td class="right">'+fmt(c.sales)+'</td>'+
       '<td class="right" style="'+pctDownStyle+'">'+pct.toFixed(2)+'%</td>'+
-      '<td class="right"><span style="'+shareDownStyle+'">'+lastShare.toFixed(2)+'%</span> <span class="kpi-trend '+shareArrowCls+'" style="font-size:10px;padding:1px 4px">'+shareArrow+' '+Math.abs(shareDiff).toFixed(1)+'%</span></td>'+
-      '<td class="cat-rate '+rateCls+'">'+diffSign+fmt(diff)+'</td>'+
+      '<td class="right" style="color:var(--text-muted)">'+lastShare.toFixed(2)+'%</td>'+
+      '<td class="right '+rateCls+'" style="font-weight:700;color:'+(diff>=0?'#16a34a':'#dc2626')+'">'+diffSign+'¥'+fmt(Math.abs(diff))+'</td>'+
       '<td class="right">'+ratioTxt+'</td>'+
       '</tr>';
   });
@@ -1971,20 +2018,31 @@ function renderTrendChart(d) {
   if (!d.trend) return;
   var c = ensureChart('trendChart');
   if (!c) return;
-  var targetLine = d.trend.completion_rates.map(function(){ return 100; });
+  // Y 轴按「实际值域」自适应：span 至少 6pp，避免毛刺被放大成假波动
+  var _rates = (d.trend.completion_rates||[]).filter(function(v){ return typeof v==='number' && isFinite(v); });
+  var _rmin = _rates.length ? Math.min.apply(null,_rates) : 0;
+  var _rmax = _rates.length ? Math.max.apply(null,_rates) : 100;
+  var _pad  = Math.max(6, _rmax - _rmin) * 0.45;
+  var trendYMin = Math.max(0, _rmin - _pad);
+  var trendYMax = _rmax + _pad;
+  // 标题跟随实际数据天数，避免「近7天」但只有 3 个点
+  var _tt = document.getElementById('trendTitle');
+  if (_tt) _tt.textContent = '完成率趋势 · 近' + (d.trend.dates ? d.trend.dates.length : 0) + '天';
   c.setOption({
     tooltip: {
       trigger:'axis',
       formatter: function(ps){
         var html = ps[0].axisValue+'<br/>';
         ps.forEach(function(p){
+          if (p.seriesName.indexOf('目标') >= 0) return;
           html += '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+p.color+';margin-right:6px"></span>';
           html += p.seriesName+': <b>'+parseFloat(p.value).toFixed(2)+'%</b><br/>';
         });
+        if (trendYMax < 100) html += '<span style="color:#94a3b8;font-size:11px">目标 100%（当前视图上方）</span>';
         return html;
       }
     },
-    grid: { left:12, right:20, top:16, bottom:24 },
+    grid: { left:58, right:24, top:16, bottom:24 },
     xAxis: {
       type:'category', data: d.trend.dates,
       axisLine:{lineStyle:{color:CC.axis}}, axisTick:{show:false},
@@ -1992,8 +2050,8 @@ function renderTrendChart(d) {
     },
     yAxis: {
       type:'value',
-      min: function(val){ return Math.max(0, val.min - 10); },
-      max: function(val){ return val.max + 10; },
+      min: trendYMin,
+      max: trendYMax,
       axisLabel:{formatter:function(v){return v.toFixed(2)+'%';},color:CC.text,fontSize:11},
       splitLine:{lineStyle:{color:CC.grid}}
     },
@@ -2009,23 +2067,16 @@ function renderTrendChart(d) {
             {offset:1,color:'rgba(37,99,235,0.02)'}
           ])
         },
-        markArea: {
-          silent:true,
-          data:[[
-            {yAxis:0, itemStyle:{color:'rgba(220,38,38,0.06)'}},
-            {yAxis: 100}
-          ]]
+        markLine: {
+          silent:true, symbol:'none',
+          label:{ formatter:'目标 100%', fontSize:10, color:'#dc2626', position:'insideEndTop' },
+          lineStyle:{ color:'#dc2626', width:1.2, type:'dashed' },
+          data:[{ yAxis:100 }]
         }
-      },
-      {
-        name:'目标线 (100%)', type:'line',
-        data: targetLine,
-        lineStyle:{color:'#dc2626',width:1.5,type:'dashed'},
-        symbol:'none',
-        itemStyle:{color:'#dc2626'}
       }
     ]
   });
+  setTimeout(function () { try { c.resize(); } catch (e) {} }, 30);
 }
 
 function renderAreaChart(d) {
@@ -2036,12 +2087,12 @@ function renderAreaChart(d) {
 
   if (currentArea !== 'all' && d.stores) {
     // Show individual stores for selected area
-    document.getElementById('areaChartTitle').textContent = '🏪 '+currentArea+' · 门店销售排名';
+    document.getElementById('areaChartTitle').textContent = currentArea+' · 门店销售排名';
     var areaStores = d.stores.filter(function(s){ return s.area === currentArea; });
     areaStores.sort(function(a,b){ return (b.sales||0) - (a.sales||0); });
     c.setOption({
       tooltip: { trigger:'axis', axisPointer:{type:'shadow'} },
-      grid: { left:12, right:12, top:8, bottom:40 },
+      grid: { left:56, right:16, top:10, bottom:40 },
       legend: { data:['本期'], bottom:0, textStyle:{fontSize:11} },
       xAxis: {
         type:'category',
@@ -2063,7 +2114,7 @@ function renderAreaChart(d) {
     return;
   }
 
-  document.getElementById('areaChartTitle').textContent = '🏙️ 各区域销售额对比';
+  document.getElementById('areaChartTitle').textContent = '各区域销售额对比';
   c.setOption({
     tooltip: { trigger:'axis', axisPointer:{type:'shadow'},
       formatter: function(ps){
@@ -2075,7 +2126,7 @@ function renderAreaChart(d) {
         return html;
       }
     },
-    grid: { left:12, right:12, top:8, bottom:40 },
+    grid: { left:56, right:16, top:10, bottom:40 },
     legend: { data:['本期','上期'], bottom:0, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10 },
     xAxis: {
       type:'category', data: d.areas.map(function(a){return a.name;}),
@@ -2101,6 +2152,8 @@ function renderAreaChart(d) {
       }
     ]
   });
+  // 卡片用 flex 拉伸后高度晚一步确定 → 延后 resize 一次，避免图表按旧高度布局
+  setTimeout(function () { try { c.resize(); } catch (e) {} }, 30);
 }
 
 function renderCatChart(d) {
@@ -2116,59 +2169,46 @@ function renderCatChart(d) {
   c.setOption({
     tooltip: { trigger:'axis', axisPointer:{type:'shadow'},
       formatter: function(ps){
-        var html = ps[0].axisValue+'<br/>';
-        ps.forEach(function(p){
-          var isPct = p.seriesName.indexOf('占比') >= 0;
-          html += p.marker+' '+p.seriesName+': <b>'+(isPct ? p.value.toFixed(2)+'%' : '¥'+(p.value||0).toLocaleString())+'</b><br/>';
-        });
+        var name = ps[0].axisValue;
+        var cat = cats.filter(function(x){return x.name===name;})[0] || {};
+        var cur = cat.sales || 0, prev = cat.last_sales || 0;
+        var g = prev > 0 ? (cur-prev)/prev*100 : null;
+        var html = '<b>'+name+'</b><br/>';
+        html += ps[0].marker+' '+periodLabels.cur+': <b>¥'+cur.toLocaleString()+'</b>';
+        if (cat.share != null) html += ' <span style="color:#94a3b8">（占比 '+cat.share.toFixed(2)+'%）</span>';
+        html += '<br/>'+periodLabels.prev+': <b>¥'+prev.toLocaleString()+'</b>';
+        if (cat.last_share != null) html += ' <span style="color:#94a3b8">（占比 '+cat.last_share.toFixed(2)+'%）</span>';
+        if (g !== null) html += '<br/>环比: <b style="color:'+(g>=0?'#16a34a':'#dc2626')+'">'+(g>=0?'+':'')+g.toFixed(2)+'%</b>';
         return html;
       }
     },
-    grid: { left:100, right:80, top:12, bottom:36 },
-    legend: { data:[periodLabels.cur,periodLabels.prev,'本期占比','上期占比'], bottom:8, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10, itemGap:20 },
-    xAxis: [
-      {
-        type:'value',
-        axisLabel:{formatter:function(v){return (v/10000).toFixed(1)+'万';},fontSize:11},
-        splitLine:{lineStyle:{color:CC.grid}}
-      },
-      {
-        type:'value', name:'占比', position:'top', min:0, max:100,
-        axisLabel:{formatter:'{value}%',fontSize:10},
-        splitLine:{show:false}
-      }
-    ],
+    grid: { left:96, right:34, top:16, bottom:34 },
+    legend: { data:[periodLabels.cur,periodLabels.prev], bottom:6, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10, itemGap:22 },
+    xAxis: [{
+      type:'value',
+      axisLabel:{formatter:function(v){return amtAxis(v);},fontSize:11,color:CC.text},
+      splitLine:{lineStyle:{color:CC.grid}}
+    }],
     yAxis: {
       type:'category', data: cats.map(function(c){return c.name;}),
-      axisLabel:{fontSize:11}, axisTick:{show:false}, inverse:true
+      axisLabel:{fontSize:11, color:CC.text2}, axisTick:{show:false}, inverse:true
     },
     series: [
       {
-        name: periodLabels.cur, type:'bar', xAxisIndex:0,
+        name: periodLabels.cur, type:'bar',
         data: cats.map(function(c){return c.sales;}),
-        itemStyle:{borderRadius:[0,4,4,0],color:'#2563eb'}, barGap:'10%'
+        itemStyle:{borderRadius:[0,4,4,0],color:'#3b82f6'}, barGap:'12%', barWidth:'34%',
+        label:{show:true, position:'right', fontSize:10, color:CC.text2,
+               formatter:function(p){ return p.value >= 10000 ? (p.value/10000).toFixed(1)+'万' : p.value.toFixed(0); }}
       },
       {
-        name: periodLabels.prev, type:'bar', xAxisIndex:0,
+        name: periodLabels.prev, type:'bar',
         data: cats.map(function(c){return c.last_sales;}),
-        itemStyle:{borderRadius:[0,4,4,0],color:'#bfdbfe'}
-      },
-      {
-        name:'本期占比', type:'line', xAxisIndex:1,
-        data: cats.map(function(c){return c.share||0;}),
-        lineStyle:{color:'#dc2626',width:2}, symbol:'diamond', symbolSize:8,
-        itemStyle:{color:'#dc2626'},
-        label:{show:true,formatter:function(p){return parseFloat(p.value).toFixed(2)+'%';},fontSize:10,fontWeight:600,position:'right'}
-      },
-      {
-        name:'上期占比', type:'line', xAxisIndex:1,
-        data: cats.map(function(c){return c.last_share||0;}),
-        lineStyle:{color:CC.text2,width:2,type:'dashed'}, symbol:'circle', symbolSize:6,
-        itemStyle:{color:CC.text2},
-        label:{show:true,formatter:function(p){return parseFloat(p.value).toFixed(2)+'%';},fontSize:10,fontWeight:600,position:'right'}
+        itemStyle:{borderRadius:[0,4,4,0],color:'#475569'}, barWidth:'34%'
       }
     ]
   });
+  setTimeout(function () { try { c.resize(); } catch (e) {} }, 30);
 }
 
 // ── Daily Revenue Comparison Chart (Week/Month only) ──
@@ -2275,7 +2315,7 @@ function renderHourlyChart(d) {
   // 时段报表没有日期列 → 同期模式下上期只能给「整月」，实收绝对值不可比，只比占比
   var scopeMismatch = !!(hd && hd.scope_mismatch);
   var _hpt = document.getElementById('hourlyPanelTitle');
-  if (_hpt) _hpt.textContent = '🕐 时段销售分析（' + ml.cur + ' vs ' + ml.prev + '）'
+  if (_hpt) _hpt.textContent = '时段销售分析（' + ml.cur + ' vs ' + ml.prev + '）'
     + (scopeMismatch ? ' · 占比口径' : '');
 
   var wrap = document.getElementById('hourlyChartWrap');
@@ -2297,8 +2337,8 @@ function renderHourlyChart(d) {
         + '<span class="hsn-sub">时段报表无日期列，系统切不出「上月同期」，'
         + '因此<b>实收绝对值不可比</b>；下方只对比<b>时段占比结构</b>（占比不受天数影响，'
         + '可直接看消费者在一天内的购买时段分布是否迁移）。'
-        + '占比差：<span style="color:#dc2626;font-weight:700">红=占比上升</span> / '
-        + '<span style="color:#16a34a;font-weight:700">绿=占比下降</span>。</span>';
+        + '占比差：<span style="color:#16a34a;font-weight:700">绿=占比上升</span> / '
+        + '<span style="color:#dc2626;font-weight:700">红=占比下降</span>。</span>';
     } else if (hasPrev) {
       _note.style.display = 'block';
       _note.innerHTML = '口径：本期与上期均为<b>完整自然月</b>，实收与占比均可直接对比。';
@@ -2417,7 +2457,7 @@ function renderHourlyChart(d) {
             if (scopeMismatch) {
               var pp = cur.pct - pr.pct;
               html += '<br/>' + ml.prev + '占比(整月): <b>' + pr.pct.toFixed(2) + '%</b>'
-                + '<br/>占比差: <span style="color:' + (pp >= 0 ? '#dc2626' : '#16a34a') + '">'
+                + '<br/>占比差: <span style="color:' + (pp >= 0 ? '#16a34a' : '#dc2626') + '">'
                 + (pp >= 0 ? '+' : '') + pp.toFixed(2) + 'pp</span>';
             } else {
               html += '<br/>' + ml.prev + '实收: <b>¥' + pr.amount.toLocaleString() + '</b> · '
@@ -2552,10 +2592,10 @@ function renderSuggestions(d) {
     if (above80 < stores.length * 0.5)
       items.push('仅'+above80+'/'+stores.length+'家门店完成率超80%，需加大后端门店帮扶力度');
 
-    box.innerHTML = '<div class="suggest-title">💡 整体建议</div>'
+    box.innerHTML = '<div class="suggest-title">整体建议</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
-    box.className = 'suggest-box' + (overallRate>=85 ? ' good' : overallRate>=60 ? ' warn' : ' warn');
+    box.className = 'suggest-box cols' + (overallRate>=85 ? ' good' : overallRate>=60 ? ' warn' : ' warn');
   })();
 
   // ── 排名建议 ──
@@ -2574,7 +2614,7 @@ function renderSuggestions(d) {
       items.push('超半数门店环比下滑，需关注整体客流及促销活动有效性');
 
     if (!items.length) items.push('门店排名健康，各梯队分布合理');
-    box.innerHTML = '<div class="suggest-title">💡 排名分析</div>'
+    box.innerHTML = '<div class="suggest-title">排名分析</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box' + (rateGap>40 ? ' warn' : ' info');
@@ -2596,7 +2636,7 @@ function renderSuggestions(d) {
         items.push('趋势平稳，维持日常运营节奏');
     }
     if (!items.length) items.push('趋势平稳，维持日常运营节奏');
-    box.innerHTML = '<div class="suggest-title">💡 趋势判断</div>'
+    box.innerHTML = '<div class="suggest-title">趋势判断</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box info';
@@ -2632,7 +2672,7 @@ function renderSuggestions(d) {
         items.push(a.name+'环比下滑显著，排查是否受竞品或季节性因素影响');
     });
 
-    box.innerHTML = '<div class="suggest-title">💡 区域策略</div>'
+    box.innerHTML = '<div class="suggest-title">区域策略</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box' + (gap>15 ? ' warn' : ' info');
@@ -2656,7 +2696,7 @@ function renderSuggestions(d) {
       items.push('超半数品类环比下滑，建议检查品类结构是否需要季节性调整');
 
     if (!items.length) items.push('品类结构健康，各品类表现良好');
-    box.innerHTML = '<div class="suggest-title">💡 品类优化</div>'
+    box.innerHTML = '<div class="suggest-title">品类优化</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box' + (downCats.length>=cats.length*0.6 ? ' warn' : ' info');
@@ -2687,7 +2727,7 @@ function renderSuggestions(d) {
     if (currentPeriod === 'week') items.push('关注周末与工作日客流差异，合理配置周末促销资源');
     if (currentPeriod === 'month') items.push('月度下旬冲刺关键期，聚焦日均缺口门店定向突破');
 
-    box.innerHTML = '<div class="suggest-title">💡 节奏管控</div>'
+    box.innerHTML = '<div class="suggest-title">节奏管控</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box' + (fluctuation>50 ? ' warn' : ' info');
@@ -2741,7 +2781,7 @@ function renderSuggestions(d) {
       }
     }
 
-    box.innerHTML = '<div class="suggest-title">💡 排班与促销</div>'
+    box.innerHTML = '<div class="suggest-title">排班与促销</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box info';
@@ -2761,7 +2801,7 @@ function renderSuggestions(d) {
       items.push('环比下滑>20%门店需重点关注：检查商圈变化、竞品动态及团队状态');
 
     if (!items.length) items.push('整体门店运营健康，各指标正常');
-    box.innerHTML = '<div class="suggest-title">💡 门店预警</div>'
+    box.innerHTML = '<div class="suggest-title">门店预警</div>'
       + items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
     box.style.display = 'block';
     box.className = 'suggest-box' + (lowRate.length||lowGrowth.length ? ' warn' : ' good');
@@ -2887,31 +2927,23 @@ function renderStoreDetail(d) {
 
       html += '<tr>';
       // 门店
-      html += '<td class="col-store">'+s.name+'</td>';
+      html += '<td class="col-store" title="'+s.name+'">'+s.name+'</td>';
       // 区域/负责人
       html += '<td><span class="area-badge-sm '+areaCls+'">'+s.area+'</span> '+(mgr?'<span class="st-sub">'+mgr+'</span>':'')+'</td>';
-      // 销售额本期
-      html += '<td><b>'+fmt(s.sales)+'</b></td>';
-      // 销售额上期
-      html += '<td class="st-sub">'+fmt(s.last_sales)+'</td>';
+      // 销售额（本期 / 上期 合并在同一格，减少横向挤压）
+      html += '<td title="上期 '+fmt(s.last_sales)+'"><b>'+fmt(s.sales)+'</b> <span class="st-sub" style="font-size:11px">/ '+fmt(s.last_sales)+'</span></td>';
       // 销售环比
       html += '<td class="'+growthCls(s._sales_growth)+'">'+growthSign(s._sales_growth)+s._sales_growth.toFixed(2)+'%</td>';
-      // 订单数本期
-      html += '<td>'+s.customers.toLocaleString()+'</td>';
-      // 订单数上期
-      html += '<td class="st-sub">'+s.last_orders.toLocaleString()+'</td>';
+      // 订单数（本期 / 上期）
+      html += '<td title="上期 '+s.last_orders.toLocaleString()+'">'+s.customers.toLocaleString()+' <span class="st-sub" style="font-size:11px">/ '+s.last_orders.toLocaleString()+'</span></td>';
       // 订单环比
       html += '<td class="'+growthCls(s._orders_growth)+'">'+growthSign(s._orders_growth)+s._orders_growth.toFixed(2)+'%</td>';
-      // 客单价本期
-      html += '<td>¥'+s.avg_bill+'</td>';
-      // 客单价上期
-      html += '<td class="st-sub">¥'+s.last_avg_bill+'</td>';
+      // 客单价（本期 / 上期）
+      html += '<td title="上期 ¥'+s.last_avg_bill+'">¥'+s.avg_bill+' <span class="st-sub" style="font-size:11px">/ '+s.last_avg_bill+'</span></td>';
       // 客单环比
       html += '<td class="'+growthCls(s._bill_growth)+'">'+growthSign(s._bill_growth)+s._bill_growth.toFixed(2)+'%</td>';
-      // 会员储值本期
-      html += '<td>¥'+s.recharge.toFixed(0)+'</td>';
-      // 会员储值上期
-      html += '<td class="st-sub">¥'+s.last_recharge.toFixed(0)+'</td>';
+      // 会员储值（本期 / 上期）
+      html += '<td title="上期 ¥'+s.last_recharge.toFixed(0)+'">¥'+s.recharge.toFixed(0)+' <span class="st-sub" style="font-size:11px">/ '+s.last_recharge.toFixed(0)+'</span></td>';
       // 储值环比
       html += '<td class="'+growthCls(s._recharge_growth)+'">'+growthSign(s._recharge_growth)+s._recharge_growth.toFixed(2)+'%</td>';
       // 储值占比
@@ -2926,7 +2958,7 @@ function renderStoreDetail(d) {
       } else {
         var compBarCls = s._completion>=85?'high':s._completion>=60?'mid':'low';
         var compBarW = Math.min(Math.round(s._completion), 100);
-        html += '<td style="min-width:90px"><span class="rank-bar-wrap" style="width:80px;height:12px"><span class="rank-bar '+compBarCls+'" style="width:'+compBarW+'%"></span><span class="rank-bar-label">'+s._completion.toFixed(2)+'%</span></span></td>';
+        html += '<td><div class="mini-cell"><span class="mini-track"><span class="mini-fill '+compBarCls+'" style="display:block;width:'+compBarW+'%"></span></span><span class="mini-txt">'+s._completion.toFixed(2)+'%</span></div></td>';
       }
       // 健康度（达成40 + 客流25 + 客单20 + 储值15；A≥85 / B≥70 / C≥55 / D<55）
       if (s.health && s.health.score) {
@@ -3199,12 +3231,15 @@ function renderCategoryProfit(d) {
       '<td>¥'+c.cost.toLocaleString()+'</td>'+
       '<td class="'+(c.profit>=0?'pr-pos':'pr-neg')+'">¥'+c.profit.toLocaleString()+'</td>'+
       '<td><b style="color:'+(c.margin>=15?'var(--green)':c.margin>=5?'var(--amber)':'var(--red)')+'">'+c.margin.toFixed(2)+'%</b></td>'+
-      '<td class="pr-bar"><div class="pr-bar-inner '+marginCls+'" style="width:'+Math.max(profitPct,3)+'%">'+profitPct+'%</div></td>'+
-      '<td class="pr-info">'+(c.last_margin>0?c.last_margin.toFixed(2)+'%':'--')+'</td>'+
-      '<td class="'+deltaCls+'">'+(marginDelta!=='--'?deltaSign+marginDelta+'p.p.':'--')+'</td>'+
+      '<td class="pr-bar"><div class="pr-bar-cell"><div class="pr-bar-track"><div class="pr-bar-inner '+marginCls+'" style="width:'+Math.max(profitPct,2)+'%"></div></div><span class="pr-bar-val">'+profitPct+'%</span></div></td>'+
+      '<td class="pr-info pr-last-col">'+(c.last_margin>0?c.last_margin.toFixed(2)+'%':'--')+'</td>'+
+      '<td class="'+deltaCls+' pr-last-col">'+(marginDelta!=='--'?deltaSign+marginDelta+'p.p.':'--')+'</td>'+
       '</tr>';
   });
   document.getElementById('profitBody').innerHTML = html;
+  // 上期毛利率整列为空 → 收起这两列
+  var _pt = document.getElementById('profitBody').closest('table');
+  if (_pt) _pt.classList.toggle('no-last', !cp.some(function(c){ return c.last_margin > 0; }));
 
   // Suggestion
   var box = document.getElementById('suggestProfit');
@@ -3222,7 +3257,7 @@ function renderCategoryProfit(d) {
   if (marginDrop.length) items.push('毛利率下滑品类: '+marginDrop.map(function(c){return c.name;}).join('、')+'，检查是否促销过度或成本上涨');
   if (!items.length) items.push('所有品类毛利率稳定，经营状况良好');
 
-  box.innerHTML = '<div class="suggest-title">💡 利润建议</div>'+items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
+  box.innerHTML = '<div class="suggest-title">利润建议</div>'+items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
   box.style.display = 'block';
   box.className = 'suggest-box ' + (lossCats.length ? 'warn' : marginDrop.length ? 'warn' : 'info');
 }
@@ -3282,23 +3317,29 @@ function renderRechargeRing(d) {
   // Chart: top 10 stores bar chart
   var c = ensureChart('rechargeRingChart');
   if (!c) return;
-  var chartStores = topStores.slice(0, 12);
+  var chartStores = topStores.slice(0, 10);
   c.setOption({
     tooltip: { trigger:'axis', axisPointer:{type:'shadow'},
       formatter: function(ps){ return '<b>'+ps[0].name+'</b><br/>'+ps.map(function(p){return p.marker+p.seriesName+': <b>¥'+(p.value||0).toLocaleString()+'</b>';}).join('<br/>'); } },
-    grid: { left:70, right:20, top:8, bottom:40 },
-    legend: { data:['本期到账','上期到账'], bottom:0, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10 },
+    grid: { left:84, right:56, top:30, bottom:26 },
+    legend: { data:['本期到账','上期到账'], top:0, left:0, textStyle:{fontSize:11}, itemWidth:10, itemHeight:10 },
+    // 横向条形：门店名竖排标签容易挤成一团，改横向后名称水平可读
     xAxis: {
-      type:'category',
-      data: chartStores.map(function(s){ return shortNm(s.store); }),
-      axisLabel:{fontSize:9,rotate:30}
+      type:'value',
+      axisLabel:{formatter:function(v){return amtAxis(v);},fontSize:10,color:CC.text},
+      splitLine:{lineStyle:{color:CC.grid}}
     },
-    yAxis: { type:'value', axisLabel:{formatter:function(v){return (v/10000).toFixed(1)+'万';},fontSize:10} },
+    yAxis: {
+      type:'category', inverse:true,
+      data: chartStores.map(function(s){ return shortNm(s.store); }),
+      axisLabel:{fontSize:10,color:CC.text2}, axisTick:{show:false}
+    },
     series: [
-      { name:'本期到账', type:'bar', data:chartStores.map(function(s){return s.received;}), itemStyle:{color:'#0891b2',borderRadius:[4,4,0,0]}, barGap:'20%' },
-      { name:'上期到账', type:'bar', data:chartStores.map(function(s){return s.last_received;}), itemStyle:{color:'#bfdbfe',borderRadius:[4,4,0,0]} }
+      { name:'本期到账', type:'bar', data:chartStores.map(function(s){return s.received;}), itemStyle:{color:'#0891b2',borderRadius:[0,4,4,0]}, barGap:'20%' },
+      { name:'上期到账', type:'bar', data:chartStores.map(function(s){return s.last_received;}), itemStyle:{color:'#475569',borderRadius:[0,4,4,0]} }
     ]
-  });
+  }, true);
+  setTimeout(function () { try { c.resize(); } catch (e) {} }, 30);
 
   // Suggestion
   var box = document.getElementById('suggestRechargeRing');
@@ -3316,7 +3357,7 @@ function renderRechargeRing(d) {
   if (zeroRec.length) items.push('本期无储值门店: '+zeroRec.map(function(s){return s.store;}).join('、')+'，建议推动储值活动');
   if (!items.length) items.push('储值到账稳定，各门店储值表现正常');
 
-  box.innerHTML = '<div class="suggest-title">💡 储值建议</div>'+items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
+  box.innerHTML = '<div class="suggest-title">储值建议</div>'+items.map(function(t){return '<div class="suggest-item">'+t+'</div>';}).join('');
   box.style.display = 'block';
   box.className = 'suggest-box info';
 }
@@ -3359,7 +3400,7 @@ function renderProductTop50(d) {
       '<td class="prod-name"><span title="SKU:'+p.sku+'">'+p.name+'</span></td>'+
       '<td class="right" style="font-weight:700">'+(p.cur_contrib!=null ? p.cur_contrib.toFixed(2)+'%' : '--')+'</td>'+
       '<td class="right" style="color:var(--text-secondary)">'+(p.prev_contrib!=null ? p.prev_contrib.toFixed(2)+'%' : '--')+'</td>'+
-      '<td class="right" style="font-weight:700;color:'+((p.contrib_diff||0)>=0 ? '#dc2626' : '#16a34a')+'">'
+      '<td class="right" style="font-weight:700;color:'+((p.contrib_diff||0)>=0 ? '#16a34a' : '#dc2626')+'">'
         + (p.contrib_diff!=null ? ((p.contrib_diff>=0?'+':'')+p.contrib_diff.toFixed(2)+'pp') : '--')+'</td>'+
       '<td class="right">'+(p.cur_qty || 0).toLocaleString()+'</td>'+
       '<td class="right" style="color:var(--text-secondary)">'+(p.prev_qty || 0).toLocaleString()+'</td>'+
@@ -3743,10 +3784,15 @@ function renderFactor(d) {
   if (!box || !cc) return;
   var f = d.factor;
   if (!f || !f.prev_total || !f.prev_customers) {
+    // 无上期数据时整块隐藏，不留空壳占位
+    var pn = document.getElementById('factorPanel');
+    if (pn) pn.style.display = 'none';
     box.innerHTML = '';
-    cc.innerHTML = '<span style="color:var(--text-muted)">本期缺少上期对比数据，无法做因子分解。</span>';
+    cc.innerHTML = '';
     return;
   }
+  var pn2 = document.getElementById('factorPanel');
+  if (pn2) pn2.style.display = 'block';
   var dl = f.delta, sCls = dl >= 0 ? 'fx-up' : 'fx-down', sSign = dl >= 0 ? '+' : '−';
   function card(k, v, cls, s) {
     return '<div class="fx-card"><div class="fx-k">' + k + '</div>'
@@ -3883,7 +3929,7 @@ function renderWaterfall(d) {
   var cats = items.map(function(x) { return x.name; }).reverse();
   var data = items.map(function(x) {
     return { value: Math.round(x.delta),
-             itemStyle: { color: x.delta >= 0 ? '#dc2626' : '#16a34a', borderRadius: 3 } };
+             itemStyle: { color: x.delta >= 0 ? '#16a34a' : '#dc2626', borderRadius: 3 } };
   }).reverse();
 
   chart.setOption({
@@ -3891,13 +3937,14 @@ function renderWaterfall(d) {
       trigger: 'axis', axisPointer: { type: 'shadow' },
       formatter: function(p) {
         var v = p[0].value;
-        return '<b>' + p[0].name + '</b><br/>增量: <b style="color:' + (v >= 0 ? '#dc2626' : '#16a34a') + '">'
+        return '<b>' + p[0].name + '</b><br/>增量: <b style="color:' + (v >= 0 ? '#16a34a' : '#dc2626') + '">'
           + (v >= 0 ? '+' : '−') + '¥' + Math.abs(v).toLocaleString() + '</b>';
       }
     },
     xAxis: {
       type: 'value',
-      axisLabel: { formatter: function(v) { return (v / 10000).toFixed(0) + '万'; }, fontSize: 10, color: CC.text },
+      // 小量级（<1 万）直接显示元，避免 ±2,000 全被取整成「0万」
+      axisLabel: { formatter: function(v) { return amtAxis(v); }, fontSize: 10, color: CC.text },
       splitLine: { lineStyle: { color: CC.grid } }
     },
     yAxis: {
@@ -3923,7 +3970,7 @@ function renderWaterfall(d) {
   var allUp = arr.filter(function(x) { return x.delta > 0; })
                  .reduce(function(s, x) { return s + x.delta; }, 0);
   var topShare = (allUp > 0 && up.length) ? up[0].delta / allUp * 100 : 0;
-  cc.innerHTML = '<b>读法：</b>红条=正贡献，绿条=负贡献。'
+  cc.innerHTML = '<b>读法：</b>绿条=正贡献，红条=负贡献。'
     + '增长前 ' + up.length + ' 家合计 <b class="fx-up">+¥' + money(upSum) + '</b>，'
     + '下滑前 ' + down.length + ' 家合计 <b class="fx-down">−¥' + money(Math.abs(dnSum)) + '</b>，'
     + '其余 ' + otherN + ' 家合计 <b>' + (otherSum >= 0 ? '+' : '−') + '¥' + money(Math.abs(otherSum)) + '</b>，'
