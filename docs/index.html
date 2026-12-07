@@ -1668,11 +1668,15 @@ function renderKpi(d) {
   // Recalculate totals from filtered stores
   var totalSales = 0, totalCustomers = 0, totalRecharge = 0, totalRechargeLast = 0;
   var achieved = 0, sprintAchieved = 0, totalStores = stores.length;
+  // 上期口径同样按门店级求和/判据（不能拿整体上期 × 销售占比摊，否则各区环比恒等于整体环比）
+  var lastSales = 0, lastCust = 0, lastAchieved = 0, lastSprintAchieved = 0;
   stores.forEach(function(s){
     totalSales += (s.sales || 0);
     totalCustomers += (s.customers || 0);
     totalRecharge += (s.recharge || 0);
     totalRechargeLast += (s.last_recharge || 0);
+    lastSales += (s.last_sales || 0);
+    lastCust  += (s.last_orders || 0);
     // 达标判定与完成率同口径：月报按「应达」判，日/周报按本期全额任务判
     var _t  = (s.target || 0) * _daysRatio;
     var _sp = (s.sprint || 0) * _daysRatio;
@@ -1680,15 +1684,17 @@ function renderKpi(d) {
     if (rate >= 100) achieved++;
     var sr = _sp > 0 ? (s.sales||0)/_sp*100 : 0;
     if (sr >= 100) sprintAchieved++;
+    // 上期达标：用同一判据回溯上期实收（上期任务无独立数据源，按本期同店任务近似）
+    if (_t > 0 && (s.last_sales || 0) >= _t) lastAchieved++;
+    if (_sp > 0 && (s.last_sales || 0) >= _sp) lastSprintAchieved++;
   });
   var avgBill = totalCustomers > 0 ? Math.round(totalSales / totalCustomers * 100) / 100 : d.avg_bill;
 
-  // For last period comparison, use proportion from filtered stores
-  var filteredRate = d.total_sales > 0 ? totalSales / d.total_sales : 1;
-  var lastSales = Math.round((d.last_period_sales || 0) * filteredRate);
-  var lastAvgBill = d.last_period_avg_bill || avgBill;
-  // For last period achieved: scale proportionally
-  var lastAchieved = Math.round((d.last_period_achieved || 0) * filteredRate);
+  // ── 上期对比口径（2026-12-07 修）──
+  // 旧逻辑 filteredRate = totalSales/d.total_sales，再乘 d.last_period_sales，数学上恒等于
+  //   totalSales / (total_last × totalSales/total_cur) = 整体增长率 → 每个区域都显示同一个环比
+  //   （L 指出「这一块每个区域都是 0.35」）。上期达标数按比例摊，也一起错。
+  var lastAvgBill = lastCust > 0 ? Math.round(lastSales / lastCust * 100) / 100 : (d.last_period_avg_bill || avgBill);
 
   // 完成率口径：分子=全部门店销售；分母=**应达**（月报按已过天数累加各店 cum_target，
   // 未开业新店 elapsed=0 不摊）——与日跟踪面板 / 区域完成率卡统一为「进度达成率」。
@@ -1724,8 +1730,6 @@ function renderKpi(d) {
 
   var sg = calcGrowth(totalSales, lastSales);
   var ag = calcGrowth(avgBill, lastAvgBill);
-  // For last period achieved: scale proportionally
-  var lastAchieved = Math.round((d.last_period_achieved || 0) * filteredRate);
   var stg = achieved - lastAchieved;
 
   // ── Safe DOM helper ──
@@ -1742,13 +1746,15 @@ function renderKpi(d) {
   var setDelta = function(id, delta, unit) {
     var el = document.getElementById(id);
     if (!el || !delta) { if(el) el.textContent=''; return; }
-    var sign = delta >= 0 ? '+' : '';
+    var sign = delta >= 0 ? '+' : '-';
     var fmtVal;
     if (unit === '¥') {
-      fmtVal = (Math.abs(delta) >= 10000) ? (sign + (delta/10000).toFixed(2) + '万') : (sign + Math.round(Math.abs(delta)).toLocaleString());
+      // 符号必须带上：旧写法对 <1 万的差额取 Math.abs 却没补 sign，跌 9,751 会显示成 (+9,751)
+      fmtVal = (Math.abs(delta) >= 10000) ? (sign + (Math.abs(delta)/10000).toFixed(2) + '万') : (sign + Math.round(Math.abs(delta)).toLocaleString());
     } else if (unit === '¥2') { // precise for avg bill
-      fmtVal = sign + delta.toFixed(2);
+      fmtVal = sign + Math.abs(delta).toFixed(2);
     } else {
+      // 订单差额同样是带符号的，跌的时候必须显示负号
       fmtVal = sign + Math.round(Math.abs(delta)).toLocaleString() + '单';
     }
     el.textContent = '(' + fmtVal + ')';
@@ -2606,8 +2612,11 @@ function renderSuggestions(d) {
     else if (overallRate >= 60) items.push('完成率待提升，建议从客流和客单价双维度突破');
     else items.push('完成率偏低，尽快排查低效门店原因并制定专项拉升方案');
 
-    var avgBill = d.avg_bill || 0;
-    var lastAvgBill = d.last_period_avg_bill || 0;
+    // 客单价环比按当前筛选口径算（原用 d.avg_bill / d.last_period_avg_bill 恒为整体口径，切区不跟随）
+    var _cs = 0, _cc = 0, _ls = 0, _lc = 0;
+    stores.forEach(function(s){ _cs += (s.sales||0); _cc += (s.customers||0); _ls += (s.last_sales||0); _lc += (s.last_orders||0); });
+    var avgBill = _cc > 0 ? _cs / _cc : (d.avg_bill || 0);
+    var lastAvgBill = _lc > 0 ? _ls / _lc : (d.last_period_avg_bill || 0);
     if (avgBill && lastAvgBill && avgBill < lastAvgBill * 0.95)
       items.push('客单价环比下滑超5%，关注连带率及高毛利商品推荐');
     if (above80 < stores.length * 0.5)
