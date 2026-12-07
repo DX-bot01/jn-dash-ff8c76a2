@@ -1659,6 +1659,11 @@ function sumAreaTargets(d, areaNames, key) {
 function renderKpi(d) {
   var stores = filteredStores(d.stores);
   var isFiltered = currentArea !== 'all';
+  // 月报的「应达」基准：已过天数 / 当月天数（未开业新店 sales=0，摊了也达标不了，不影响判定）
+  var _dtRoot = d.daily_track || {};
+  var _useDue = (currentPeriod === 'month' && _dtRoot.total && _dtRoot.total.cum_target != null
+                 && (d.month_days || 0) > 0 && (_dtRoot.elapsed_days || 0) > 0);
+  var _daysRatio = _useDue ? (_dtRoot.elapsed_days / d.month_days) : 1;
 
   // Recalculate totals from filtered stores
   var totalSales = 0, totalCustomers = 0, totalRecharge = 0, totalRechargeLast = 0;
@@ -1668,9 +1673,12 @@ function renderKpi(d) {
     totalCustomers += (s.customers || 0);
     totalRecharge += (s.recharge || 0);
     totalRechargeLast += (s.last_recharge || 0);
-    var rate = s.target>0 ? (s.sales||0)/s.target*100 : 0;
+    // 达标判定与完成率同口径：月报按「应达」判，日/周报按本期全额任务判
+    var _t  = (s.target || 0) * _daysRatio;
+    var _sp = (s.sprint || 0) * _daysRatio;
+    var rate = _t > 0 ? (s.sales||0)/_t*100 : 0;
     if (rate >= 100) achieved++;
-    var sr = s.sprint>0 ? (s.sales||0)/s.sprint*100 : 0;
+    var sr = _sp > 0 ? (s.sales||0)/_sp*100 : 0;
     if (sr >= 100) sprintAchieved++;
   });
   var avgBill = totalCustomers > 0 ? Math.round(totalSales / totalCustomers * 100) / 100 : d.avg_bill;
@@ -1682,7 +1690,9 @@ function renderKpi(d) {
   // For last period achieved: scale proportionally
   var lastAchieved = Math.round((d.last_period_achieved || 0) * filteredRate);
 
-  // 完成率口径：分子=全部门店销售；分母=全盘任务（四区 ＋ 新增门店/筹开区），大辛庄任务已纳入跟踪
+  // 完成率口径：分子=全部门店销售；分母=**应达**（月报按已过天数累加各店 cum_target，
+  // 未开业新店 elapsed=0 不摊）——与日跟踪面板 / 区域完成率卡统一为「进度达成率」。
+  // 日/周报仍用本期全额任务做分母（周期已完整，无「应达」概念）。
   var targetAmt = d.target_amount || 0;
   var sprintAmt = d.sprint_amount || 0;
   var baseSales = totalSales;
@@ -1691,12 +1701,23 @@ function renderKpi(d) {
     var trackedAreas = ['一区','二区','三区','四区','新增门店'];
     baseSales   = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
     sprintSales = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
-    targetAmt = sumAreaTargets(d, trackedAreas, 'target');
-    sprintAmt = sumAreaTargets(d, trackedAreas, 'sprint_target');
+    if (currentPeriod === 'month' && _dtRoot.total && _dtRoot.total.cum_target != null) {
+      targetAmt = _dtRoot.total.cum_target;
+      sprintAmt = targetAmt * 1.03;
+    } else {
+      targetAmt = sumAreaTargets(d, trackedAreas, 'target');
+      sprintAmt = sumAreaTargets(d, trackedAreas, 'sprint_target');
+    }
   } else if (d.areas) {
     var areaObj = d.areas.find(function(a){ return a.name === currentArea; });
-    if (areaObj && areaObj.target) targetAmt = areaObj.target;
-    if (areaObj && areaObj.sprint_target) sprintAmt = areaObj.sprint_target;
+    var _dtArea = (_dtRoot.areas || []).filter(function(x){ return x.name === currentArea; })[0];
+    if (currentPeriod === 'month' && _dtArea && _dtArea.cum_target != null) {
+      targetAmt = _dtArea.cum_target;
+      sprintAmt = targetAmt * 1.03;
+    } else {
+      if (areaObj && areaObj.target) targetAmt = areaObj.target;
+      if (areaObj && areaObj.sprint_target) sprintAmt = areaObj.sprint_target;
+    }
   }
   var compRate = targetAmt > 0 ? baseSales / targetAmt * 100 : 0;
   var sprintRate = sprintAmt > 0 ? sprintSales / sprintAmt * 100 : 0;
@@ -3034,6 +3055,9 @@ function exportStoreTable() {
 }
 
 // ── Area Completion Cards ──
+// 口径（2026-12-07 修正）：主指标 = 进度达成率（实收 ÷ 应达），与顶部 KPI / 日跟踪面板同口径。
+// 原先用「月任务」做分母 → 月初各区域一律 16~18%，四个区挤在一起看不出差异，也
+// 与 KPI 的 87% 自相矛盾。「占月任务 %」降为副标注，保留绝对进度含义。
 function renderAreaCompletion(d) {
   var row = document.getElementById('areaCompRow');
   // Only show for monthly view
@@ -3042,27 +3066,55 @@ function renderAreaCompletion(d) {
 
   if (!d.areas || !d.areas.length) { row.style.display = 'none'; return; }
 
+  // 应达数据源：日跟踪面板（各店 cum_target 累加，未开业新店 elapsed=0 不摊任务）
+  var dtMap = {};
+  var dt = d.daily_track || {};
+  (dt.areas || []).forEach(function(x){ dtMap[x.name] = x; });
+  var elapsed = dt.elapsed_days || 0;
+  var md = d.month_days || 31;
+
   d.areas.forEach(function(a, i){
     var idx = i+1;
     var card = document.getElementById('areaComp'+idx);
     if (!card) return;
     card.style.display = '';
-    var target = a.target || 0;
+
     var sales = a.sales || 0;
-    // 筹开区（已下任务但零销售）：显示「筹开中」，不做完成率红条判定
-    var isPre = target > 0 && sales <= 0;
-    var rate = target > 0 ? sales / target * 100 : 0;
-    var ratePct = Math.round(rate);
-    var barCls = isPre ? 'mid' : (ratePct >= 80 ? 'high' : ratePct >= 60 ? 'mid' : 'low');
+    var mTgt  = a.target || 0;             // 月任务（全月）
+    var dta   = dtMap[a.name];
+    // 应达：优先取日跟踪已算好的 cum_target；缺失时按 月任务 ÷ 天数 × 已过天数 兜底
+    var due   = (dta && dta.cum_target != null)
+                ? dta.cum_target
+                : (mTgt > 0 && elapsed > 0 ? mTgt / md * elapsed : 0);
+
+    // 筹开区（已下任务但零销售、且尚未摊应达）：显示「筹开中」，不做完成率红条判定
+    var isPre = mTgt > 0 && sales <= 0 && due <= 0;
+
+    var rate     = due > 0 ? sales / due * 100 : 0;              // 主：进度达成率
+    var monthPct = mTgt > 0 ? sales / mTgt * 100 : 0;            // 副：占月任务
+    var ratePct  = Math.round(rate);
+    var barCls   = isPre ? 'mid' : (rate >= 95 ? 'high' : rate >= 85 ? 'mid' : 'low');
+    var col      = isPre ? '#94a3b8' : (rate >= 95 ? '#16a34a' : rate >= 85 ? '#2563eb' : '#dc2626');
+
     var bar = document.getElementById('areaCompBar'+idx);
-    bar.style.width = (isPre ? 0 : Math.min(ratePct, 100)) + '%';
+    bar.style.width = (isPre ? 0 : Math.min(Math.max(ratePct, 0), 100)) + '%';
     bar.className = 'rank-bar ' + barCls;
     bar.style.borderRadius = '8px';
-    document.getElementById('areaCompVal'+idx).textContent = isPre ? '筹开中' : rate.toFixed(2) + '%';
+
+    document.getElementById('areaCompVal'+idx).textContent =
+      isPre ? '筹开中' : rate.toFixed(2) + '%';
+
     card.querySelector('.area-comp-name').innerHTML =
-      '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+ (isPre?'#94a3b8':(barCls==='high'?'#16a34a':barCls==='mid'?'#2563eb':'#dc2626')) +';margin-right:4px;vertical-align:middle"></span>' +
-      a.name + ' · ' + (a.manager||'') +
-      '  <span style="float:right;font-size:10px;color:var(--text-muted)">¥'+(sales||0).toLocaleString() + ' / ¥'+(target||0).toLocaleString()+'</span>';
+      '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+ col +';margin-right:5px;vertical-align:middle"></span>' +
+      '<b style="color:var(--text-primary);font-size:12px">' + a.name + '</b>' +
+      ' · ' + (a.manager||'') +
+      '<span style="float:right;font-size:10px;color:var(--text-muted);font-weight:600">' +
+        (isPre ? '—' : '占月任务 ' + monthPct.toFixed(2) + '%') + '</span>' +
+      '<div style="margin-top:6px;font-size:10px;color:var(--text-muted);font-variant-numeric:tabular-nums">' +
+        (isPre
+          ? '未开业 · 任务 ¥' + mTgt.toLocaleString() + '，不摊应达'
+          : '¥' + Math.round(sales).toLocaleString() + ' / 应达 ¥' + Math.round(due).toLocaleString()) +
+      '</div>';
   });
   // 多出的卡片（本月无该区）隐藏
   for (var _ci = (d.areas ? d.areas.length : 0) + 1; _ci <= 5; _ci++) {
@@ -3487,6 +3539,11 @@ function dtRender() {
 
   // ---- KPI ----
   var dayT = obj.day_target, cumTgt = obj.cum_target, cum = obj.cum, rate = obj.rate, gap = obj.gap;
+  // 净应达日均（2026-12-07 修正）：应达 = 各店 cum_target 累加（未开业新店 elapsed=0 不摊），
+  // 摊到已过天数即得每日应达。原 dayT = 整月任务 ÷ 天数，把未开业的大辛庄 ¥75,000 也摊了进去，
+  // 逐日累加后「累计应达」比卡片上的 cum_target 多出 ¥14,517，同一面板出现两个数 → 现统一。
+  var _el = obj.elapsed || 0;
+  var effDayT = (_el > 0 && cumTgt > 0) ? (cumTgt / _el) : (dayT || 0);
   // 有任务但零销售的门店（新店尚未开业）→ 任务计入全盘总额，但不摊「应达」，须在卡片上点明口径
   // 注意：日跟踪面板的 stores 用 month_target/cum 字段，月报 stores 用 target/sales，两种都要兼容
   var _idleTgt = (_dtKey === 'all')
@@ -3503,14 +3560,14 @@ function dtRender() {
   var isPre = (obj.elapsed === 0) && ((obj.month_target || 0) > 0);
   var kd = isPre ? [
     {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:'筹开新店，任务已计入全盘', c:''},
-    {k:'日应达', v:'¥' + dtFmt(dayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
+    {k:'日应达', v:'¥' + dtFmt(effDayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
     {k:'状态', v:'⏳ 筹开中', n:'未开业，不产生应达', c:'o'},
     {k:'累计实际', v:'--', n:'暂无销售数据', c:''},
     {k:'累计达成率', v:'--', n:'开业后开始计算', c:''},
     {k:'进度差', v:'--', n:'不参与进度考核', c:''}
   ] : [
     {k:'月任务', v:'¥' + dtFmt(obj.month_target), n:_mtNote, c:''},
-    {k:'日应达', v:'¥' + dtFmt(dayT), n:'月任务 ÷ ' + d.month_days + ' 天', c:''},
+    {k:'日应达', v:'¥' + dtFmt(effDayT), n:'净应达日均（不含未开业新店）', c:''},
     {k:'已过天数', v:obj.elapsed + ' / ' + d.month_days, n:'有销售数据的天数', c:''},
     {k:'累计实际', v:'¥' + dtFmt(cum), n:'同期应达 ¥' + dtFmt(cumTgt), c:''},
     {k:'累计达成率', v:rate.toFixed(1) + '%', n:'时间进度 ' + (obj.elapsed/d.month_days*100).toFixed(1) + '%',
@@ -3530,7 +3587,7 @@ function dtRender() {
     var cumArr = [], run = 0, cumTgtArr = [], runT = 0;
     daily.forEach(function(v, i){
       run += v; cumArr.push(+run.toFixed(2));
-      if (v > 0) runT += dayT;
+      if (i < _el) runT += effDayT;      // 应达按时间进度计，不以「当天是否有销售」为条件
       cumTgtArr.push(+runT.toFixed(2));
     });
     var rateArr = cumArr.map(function(v,i){ return cumTgtArr[i] ? +(v/cumTgtArr[i]*100).toFixed(2) : null; });
@@ -3554,7 +3611,7 @@ function dtRender() {
       ],
       series: [
         { name:'当日实际', type:'bar', data:daily, itemStyle:{ color:'#22d3ee', borderRadius:[3,3,0,0] }, barMaxWidth:22 },
-        { name:'日应达', type:'line', data:labels.map(function(){ return +dayT.toFixed(2); }),
+        { name:'日应达', type:'line', data:labels.map(function(){ return +effDayT.toFixed(2); }),
           symbol:'none', lineStyle:{ type:'dashed', width:1.5, color:'#fbbf24' }, itemStyle:{color:'#fbbf24'} },
         { name:'累计达成率', type:'line', yAxisIndex:1, data:rateArr, symbol:'circle', symbolSize:4,
           lineStyle:{ width:2, color:'#a78bfa' }, itemStyle:{color:'#a78bfa'},
@@ -3573,9 +3630,9 @@ function dtRender() {
   }
   var rows = '';
   var cRun = 0, cRunT = 0, cumList = [], cumTList = [];
-  daily.forEach(function(v){
+  daily.forEach(function(v, i){
     cRun += v; cumList.push(cRun);
-    if (v > 0) cRunT += dayT;
+    if (i < _el) cRunT += effDayT;   // 同图表：按已过天数计应达
     cumTList.push(cRunT);
   });
   var lastIdx = -1;
@@ -3587,7 +3644,7 @@ function dtRender() {
     var wdIdx = 0;
     try { wdIdx = new Date(d.month.slice(0,4) + '-' + parts[0] + '-' + parts[1] + 'T00:00:00').getDay(); } catch(e) {}
     var v = daily[i], cumV = cumList[i], cumT = cumTList[i];
-    var dayRate = v > 0 ? (v / dayT * 100) : (v === 0 && dayT > 0 ? 0 : null);
+    var dayRate = v > 0 ? (v / effDayT * 100) : (v === 0 && effDayT > 0 ? 0 : null);
     var cumRate = cumT > 0 ? (cumV / cumT * 100) : null;
     var dGap = cumV - cumT;
     var cls = 'dt-wknd';
@@ -3595,7 +3652,7 @@ function dtRender() {
     rows += '<tr class="' + cls + '">'
       + '<td>' + (mm<10?'0':'') + mm + '/' + (dd<10?'0':'') + dd + (i===lastIdx ? ' <span style="opacity:.6">◀最新</span>' : '') + '</td>'
       + '<td>周' + DT_WD[wdIdx] + '</td>'
-      + '<td>¥' + dtFmt(dayT) + '</td>'
+      + '<td>¥' + dtFmt(effDayT) + '</td>'
       + '<td>' + (v>0 ? '¥'+dtFmt(v) : '<span style="opacity:.35">—</span>') + '</td>'
       + '<td class="' + (v>0 ? dtCls(dayRate||0) : '') + '">' + (v>0 ? dayRate.toFixed(1)+'%' : '—') + '</td>'
       + '<td>¥' + dtFmt(cumT) + '</td>'
