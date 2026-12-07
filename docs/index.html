@@ -170,7 +170,17 @@
   }
   .area-comp-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
   .area-comp-name { font-size:11px; color:var(--text-muted); margin-bottom:8px; font-weight:500; }
-  .area-comp-bar-wrap { width:100%; height:16px; background:var(--track); border-radius:8px; overflow:hidden; display:block; position:relative; }
+  /* 高度 22px：条内要放「对总任务完成率」主数字，16px 时 10 号字看不清 */
+  .area-comp-bar-wrap { width:100%; height:22px; background:var(--track); border-radius:11px; overflow:hidden; display:block; position:relative; }
+  .area-comp-bar-wrap .rank-bar { border-radius:11px; }
+  #areaCompRow .rank-bar-label { font-size:12px; letter-spacing:.2px; }
+  /* 时间进度基准线：黄线所在位置=按日历该完成到哪，「条没追上黄线」=落后进度 */
+  .rank-baseline {
+    position:absolute; top:0; bottom:0; width:2px; background:#f59e0b;
+    box-shadow:0 0 6px rgba(245,158,11,.8); z-index:2; border-radius:2px;
+  }
+  .area-comp-sub { margin-top:6px; font-size:10px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+  .area-comp-sub b { color: var(--text-secondary); font-weight:600; }
 
   /* ── KPI Cards ── */
   .kpi-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
@@ -1042,23 +1052,23 @@
   <div class="area-comp-row" id="areaCompRow" style="display:none">
     <div class="area-comp-card" id="areaComp1">
       <div class="area-comp-name"></div>
-      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar1" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal1">--</span></span>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar1" style="width:0%"></span><span class="rank-baseline" id="areaCompBase1" style="display:none"></span><span class="rank-bar-label" id="areaCompVal1">--</span></span>
     </div>
     <div class="area-comp-card" id="areaComp2">
       <div class="area-comp-name"></div>
-      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar2" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal2">--</span></span>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar2" style="width:0%"></span><span class="rank-baseline" id="areaCompBase2" style="display:none"></span><span class="rank-bar-label" id="areaCompVal2">--</span></span>
     </div>
     <div class="area-comp-card" id="areaComp3">
       <div class="area-comp-name"></div>
-      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar3" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal3">--</span></span>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar3" style="width:0%"></span><span class="rank-baseline" id="areaCompBase3" style="display:none"></span><span class="rank-bar-label" id="areaCompVal3">--</span></span>
     </div>
     <div class="area-comp-card" id="areaComp4">
       <div class="area-comp-name"></div>
-      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar4" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal4">--</span></span>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar4" style="width:0%"></span><span class="rank-baseline" id="areaCompBase4" style="display:none"></span><span class="rank-bar-label" id="areaCompVal4">--</span></span>
     </div>
     <div class="area-comp-card" id="areaComp5" style="display:none">
       <div class="area-comp-name"></div>
-      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar5" style="width:0%"></span><span class="rank-bar-label" id="areaCompVal5">--</span></span>
+      <span class="area-comp-bar-wrap"><span class="rank-bar" id="areaCompBar5" style="width:0%"></span><span class="rank-baseline" id="areaCompBase5" style="display:none"></span><span class="rank-bar-label" id="areaCompVal5">--</span></span>
     </div>
   </div>
 
@@ -3064,9 +3074,11 @@ function exportStoreTable() {
 }
 
 // ── Area Completion Cards ──
-// 口径（2026-12-07 修正）：主指标 = 进度达成率（实收 ÷ 应达），与顶部 KPI / 日跟踪面板同口径。
-// 原先用「月任务」做分母 → 月初各区域一律 16~18%，四个区挤在一起看不出差异，也
-// 与 KPI 的 87% 自相矛盾。「占月任务 %」降为副标注，保留绝对进度含义。
+// 口径（2026-12-07 二次修正）：主数字改回「对月任务完成率」= 实收 ÷ 该区月任务，
+// 与顶部「总任务 5,248,241 / 实收 89.1万」同一套账：四区任务占比加总 = 100%，
+// 四区完成率按任务加权 = 全盘 16.98%，一眼能对上总任务。
+// 月中看快慢靠「时间进度黄线」：条越过黄线=超前，没追到=落后（不再用 16% 这种孤立小数字瞎猜）。
+// 「应达达成率」（实收 ÷ 累计应达）降为底行右侧小字，保留进度含义。
 function renderAreaCompletion(d) {
   var row = document.getElementById('areaCompRow');
   // Only show for monthly view
@@ -3081,6 +3093,10 @@ function renderAreaCompletion(d) {
   (dt.areas || []).forEach(function(x){ dtMap[x.name] = x; });
   var elapsed = dt.elapsed_days || 0;
   var md = d.month_days || 31;
+  var timePct = md > 0 ? elapsed / md * 100 : 0;              // 时间进度（黄线位置）
+
+  // 全盘任务合计（= 总任务 5,248,241，含筹开新店）→ 任务占比分母
+  var totalMTgt = d.areas.reduce(function(s, a){ return s + (a.target || 0); }, 0);
 
   d.areas.forEach(function(a, i){
     var idx = i+1;
@@ -3099,30 +3115,42 @@ function renderAreaCompletion(d) {
     // 筹开区（已下任务但零销售、且尚未摊应达）：显示「筹开中」，不做完成率红条判定
     var isPre = mTgt > 0 && sales <= 0 && due <= 0;
 
-    var rate     = due > 0 ? sales / due * 100 : 0;              // 主：进度达成率
-    var monthPct = mTgt > 0 ? sales / mTgt * 100 : 0;            // 副：占月任务
-    var ratePct  = Math.round(rate);
-    var barCls   = isPre ? 'mid' : (rate >= 95 ? 'high' : rate >= 85 ? 'mid' : 'low');
-    var col      = isPre ? '#94a3b8' : (rate >= 95 ? '#16a34a' : rate >= 85 ? '#2563eb' : '#dc2626');
+    var monthPct = mTgt > 0 ? sales / mTgt * 100 : 0;            // 主：对月任务完成率（与总任务同账）
+    var dueRate  = due > 0 ? sales / due * 100 : 0;              // 副：对累计应达的达成率
+    var share    = totalMTgt > 0 ? mTgt / totalMTgt * 100 : 0;   // 任务占比（四区+新店=100%）
+    var barPct   = Math.min(Math.max(monthPct, 0), 100);
+    // 颜色判据仍用「相对进度」的达成率（monthPct/timePct 与 dueRate 等价），月中才有区分度
+    var barCls   = isPre ? 'mid' : (dueRate >= 95 ? 'high' : dueRate >= 85 ? 'mid' : 'low');
+    var col      = isPre ? '#94a3b8' : (dueRate >= 95 ? '#16a34a' : dueRate >= 85 ? '#2563eb' : '#dc2626');
 
     var bar = document.getElementById('areaCompBar'+idx);
-    bar.style.width = (isPre ? 0 : Math.min(Math.max(ratePct, 0), 100)) + '%';
+    bar.style.width = (isPre ? 0 : barPct) + '%';
     bar.className = 'rank-bar ' + barCls;
-    bar.style.borderRadius = '8px';
+    bar.style.borderRadius = '11px';
+
+    // 时间进度黄线
+    var base = document.getElementById('areaCompBase'+idx);
+    if (base) {
+      if (isPre || timePct <= 0 || timePct >= 100) { base.style.display = 'none'; }
+      else { base.style.display = ''; base.style.left = timePct.toFixed(2) + '%'; base.title = '时间进度 ' + timePct.toFixed(2) + '%'; }
+    }
 
     document.getElementById('areaCompVal'+idx).textContent =
-      isPre ? '筹开中' : rate.toFixed(2) + '%';
+      isPre ? '筹开中' : monthPct.toFixed(2) + '%';
+
+    function wan(v) { return (v / 10000).toFixed(1) + '万'; }
 
     card.querySelector('.area-comp-name').innerHTML =
       '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+ col +';margin-right:5px;vertical-align:middle"></span>' +
       '<b style="color:var(--text-primary);font-size:12px">' + a.name + '</b>' +
       ' · ' + (a.manager||'') +
-      '<span style="float:right;font-size:10px;color:var(--text-muted);font-weight:600">' +
-        (isPre ? '—' : '占月任务 ' + monthPct.toFixed(2) + '%') + '</span>' +
-      '<div style="margin-top:6px;font-size:10px;color:var(--text-muted);font-variant-numeric:tabular-nums">' +
+      '<span style="float:right;font-size:10px;color:var(--text-muted);font-weight:600" title="该区月任务 ÷ 全盘任务 ' + wan(totalMTgt) + '">' +
+        '任务占比 ' + share.toFixed(2) + '%</span>' +
+      '<div class="area-comp-sub">' +
         (isPre
-          ? '未开业 · 任务 ¥' + mTgt.toLocaleString() + '，不摊应达'
-          : '¥' + Math.round(sales).toLocaleString() + ' / 应达 ¥' + Math.round(due).toLocaleString()) +
+          ? '未开业 · 任务 ¥' + wan(mTgt) + '，不摊应达'
+          : '¥' + wan(sales) + ' / 任务 <b>¥' + wan(mTgt) + '</b>' +
+            '<span style="float:right" title="实收 ÷ 累计应达 ¥' + Math.round(due).toLocaleString() + '">应达达成 <b>' + dueRate.toFixed(2) + '%</b></span>') +
       '</div>';
   });
   // 多出的卡片（本月无该区）隐藏
