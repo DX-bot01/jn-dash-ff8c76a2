@@ -1772,8 +1772,10 @@ function renderKpi(d) {
 
   setText('kpiSales', fmt(totalSales));
   // Dual completion rate
-  setText('kpiBaseRate', fmtPct(compRate));
-  setText('kpiSprintRate', fmtPct(sprintRate));
+  // 分母为 0 时不要显示 0.00%：切到「新增门店/筹开区」这类未摊应达的区域，
+  // 完成率会变成 0.00%，汇报时容易被读成"彻底没做"，实际是未开业无应达
+  setText('kpiBaseRate', targetAmt > 0 ? fmtPct(compRate) : '—');
+  setText('kpiSprintRate', sprintAmt > 0 ? fmtPct(sprintRate) : '—');
   setText('kpiAvgBill', '¥' + avgBill);
   // Dual achieved stores
   setText('kpiStoresBase', achieved + '/' + totalStores);
