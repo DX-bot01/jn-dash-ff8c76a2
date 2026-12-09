@@ -19,3 +19,12 @@ data_gap_analysis.md
 # IDE
 .vscode/
 .idea/
+
+# 本地预览临时目录
+_pv/
+
+# 云端运行时数据/日志（GitHub Actions 生成，不入库）
+_runtime/
+_setup_secrets.py
+_push_cloud.py
+_check.js

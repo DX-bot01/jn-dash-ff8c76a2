@@ -1,0 +1,93 @@
+name: 济南看板每日数据自动更新
+
+# 每天北京时间 10:07 触发（UTC 02:07，错峰避免整点拥堵）
+# 也可在 Actions 页面手动 Run workflow
+on:
+  schedule:
+    - cron: '7 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jinan-dashboard-daily
+  cancel-in-progress: false
+
+env:
+  # 云端路径：全部指向 runner 工作区，脱离本机 D:/zkn
+  ZKN_DATA_DIR: ${{ github.workspace }}/_runtime/data
+  ZKN_TASK_DIR: ${{ github.workspace }}/task_config
+  ZKN_LOG_DIR: ${{ github.workspace }}/_runtime/log
+  ZKN_PROJ_ROOT: ${{ github.workspace }}
+  ZKN_CONF_PATH: ${{ github.workspace }}/_runtime/nonexistent_conf.json
+  ZKN_CLOUD: '1'
+  PYTHONIOENCODING: 'utf-8'
+  TZ: 'Asia/Shanghai'
+  # deploy.py 通过环境变量拿到 token（GitHub Actions 内置，自动可用）
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 准备目录
+        run: mkdir -p "$ZKN_DATA_DIR" "$ZKN_LOG_DIR"
+
+      - name: ERP 全量导出（最近三个月）
+        # 分月拉取：上上月/上月/当月，保证 convert 的环比有完整历史
+        # 凭据从 Secrets 注入，erp_export 检测到 ZKN_CLOUD 后不落盘
+        env:
+          ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
+          ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
+          ERP_PASSWORD_MD5: ${{ secrets.ERP_PASSWORD_MD5 }}
+        run: |
+          python - <<'PY'
+          import datetime, os, subprocess, sys
+          # 显式按北京时间取当日（runner 时区可能非 CST）
+          today = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
+          ym = lambda d: d.replace(day=1)
+          def prev_month(d):
+              d = ym(d) - datetime.timedelta(days=1)
+              return d.replace(day=1)
+          def month_end(d):
+              nxt = ym(d) + datetime.timedelta(days=32)
+              return ym(nxt) - datetime.timedelta(days=1)
+          cur = ym(today)
+          p1 = prev_month(cur)
+          p2 = prev_month(p1)
+          end_yesterday = today - datetime.timedelta(days=1)
+          spans = [
+              (p2, month_end(p2)),           # 上上月整月
+              (p1, month_end(p1)),           # 上月整月
+              (cur, min(end_yesterday, month_end(cur))),  # 当月 1 号~昨天
+          ]
+          for s, e in spans:
+              if s > e: continue
+              print(f'>>> 导出 {s} ~ {e}', flush=True)
+              r = subprocess.run([sys.executable, 'erp_export.py',
+                                  '--start', s.isoformat(), '--end', e.isoformat()],
+                                 cwd=os.getcwd())
+              if r.returncode != 0:
+                  sys.exit(f'ERP 导出失败: {s} ~ {e}')
+          PY
+
+      - name: 运行全链路（体检→转换→聚合→跟进台→内部版→发布）
+        run: python auto_update.py --skip-export
+
+      - name: 汇总
+        if: always()
+        run: |
+          echo "=== 发布产物 ==="
+          ls -lh docs/ docs/data/ 2>/dev/null || true
+          echo "=== 今日日志 ==="
+          cat "$ZKN_LOG_DIR"/auto_*.log 2>/dev/null | tail -40 || true
