@@ -49,8 +49,8 @@ jobs:
 
       - name: 恢复历史数据缓存
         # 缓存 CSV 明细（约 40MB），避免每天重拉历史月。
-        # key 按「年-月」滚动：同月内复用，换月自动重建，长期不膨胀。
-        uses: actions/cache@v4
+        id: cache-restore
+        uses: actions/cache/restore@v4
         with:
           path: _runtime/data
           key: zkn-data-${{ github.run_id }}
@@ -60,8 +60,8 @@ jobs:
       - name: 准备目录
         run: mkdir -p "$ZKN_DATA_DIR" "$ZKN_LOG_DIR"
 
-      - name: ERP 增量导出（当月补缺 + 最多补1个历史月）
-        # cloud_export.py：绕开「3个月按天拉超时」；月缓存命中后日常只补当天增量
+      - name: ERP 增量导出（当月补缺 + 补齐缺失历史月）
+        # cloud_export.py：并发拉取 + 时间预算保护；月缓存命中后日常只补当天增量
         env:
           ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
           ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
@@ -69,6 +69,13 @@ jobs:
           FULL_START: ${{ github.event.inputs.full_start }}
           FULL_END: ${{ github.event.inputs.full_end }}
         run: python cloud_export.py
+
+      - name: 保存数据缓存（即使后续失败也保留已导出数据）
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: _runtime/data
+          key: zkn-data-${{ github.run_id }}
 
       - name: 运行全链路（体检→转换→聚合→跟进台→内部版→发布）
         run: python auto_update.py --skip-export

@@ -88,20 +88,38 @@ def d2s(s):
 
 
 class Erp(object):
-    def __init__(self, token):
+    def __init__(self, token, conf=None):
         self.tok = token
+        self.conf = conf          # 保留配置以便 token 过期自动重登
+        self._lock = __import__('threading').RLock()
+
+    def _relogin(self):
+        """token 过期（status 323 not authenticated）时自动重登，线程安全。"""
+        with self._lock:
+            if self.conf:
+                self.tok = login(self.conf)
+                print('   ↻ ERP token 已自动刷新')
 
     def _get(self, svc, path, query=''):
         url = BASE[svc] + path + ('?' + query if query else '')
-        h = dict(HEAD); h['Authorization'] = 'Bearer ' + self.tok
-        for attempt in range(3):
+        last = None
+        for attempt in range(4):
+            h = dict(HEAD); h['Authorization'] = 'Bearer ' + self.tok
             try:
-                return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=240)
-                                  .read().decode('utf-8', 'ignore'))
+                d = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=240)
+                               .read().decode('utf-8', 'ignore'))
+                # token 失效 → 重登后继续重试，不计入失败
+                if str(d.get('status')) == '323' or 'not authenticated' in str(d.get('msg', '')).lower():
+                    last = d
+                    self._relogin()
+                    continue
+                return d
             except Exception as e:
-                if attempt == 2:
+                last = e
+                if attempt == 3:
                     raise
                 print('   重试 %d: %s' % (attempt + 1, str(e)[:60]))
+        return last if isinstance(last, dict) else {'status': '-1', 'msg': str(last)[:200]}
 
     def post(self, path, payload, timeout=240):
         url = BASE['finance'] + path
@@ -136,11 +154,17 @@ class Erp(object):
 
     def report(self, rid, params, page_size=2000):
         """翻页拉整张报表。翻到空页才停 —— 中途个别页返回不足 page_size 要重取，
-        否则会像 12/3 那样静默少 7000 行（2026-12-08 踩过）。"""
+        否则会像 12/3 那样静默少 7000 行（2026-12-08 踩过）。
+        首页空 → 可能是限流/瞬时故障，重试几次再认定真无数据。"""
         rows, page = [], 1
+        empty_retry = 0
         while True:
             lst = self._page(rid, params, page, page_size)
             if not lst:
+                if page == 1 and empty_retry < 2:
+                    empty_retry += 1
+                    import time as _t; _t.sleep(3)
+                    continue
                 break
             if len(lst) < page_size and page > 1:          # 疑似截断，重取一次
                 again = self._page(rid, params, page, page_size)
@@ -153,10 +177,20 @@ class Erp(object):
     def _page(self, rid, params, page, page_size):
         q = {'page_num': page, 'page_size': page_size, 'total': 0, 'form_type': 1, 'chart_type': '',
              'id': rid, 'params': json.dumps(params, ensure_ascii=False, separators=(',', ':'))}
-        d = self._get('finance', '/api/reportform/getData', urllib.parse.urlencode(q, safe=':,'))
-        if d.get('status') != '200':
-            raise RuntimeError('报表 %s 第 %d 页失败：%s' % (rid, page, str(d)[:200]))
-        return ((d.get('data') or {}).get('form_data') or {}).get('list') or []
+        import time as _t
+        last = None
+        for k in range(5):
+            d = self._get('finance', '/api/reportform/getData', urllib.parse.urlencode(q, safe=':,'))
+            last = d
+            st = str(d.get('status'))
+            if st == '200':
+                return ((d.get('data') or {}).get('form_data') or {}).get('list') or []
+            # 502/503/504/超时 等临时故障 → 退避重试；323 已由 _get 内部重登
+            if st in ('502', '503', '504', '-1'):
+                _t.sleep(3 + k * 4)
+                continue
+            break
+        raise RuntimeError('报表 %s 第 %d 页失败：%s' % (rid, page, str(last)[:200]))
 
 
 def write_csv(path, header, rows, title=None):
@@ -211,7 +245,7 @@ def exp_recharge(erp, start, end, out_dir, prefix):
     return write_csv(os.path.join(out_dir, prefix + '充值销售汇总.csv'), hdr, body), rows
 
 
-def exp_detail(erp, start, end, out_dir, prefix, workers=6):
+def exp_detail(erp, start, end, out_dir, prefix, workers=4):
     """拉 437 逐日明细，再按三种维度汇总，产出 商品/类别/三级 三张表。
     单天约 2 万行/28s，整月串行要 14 分钟 → 用线程池并发拉多天（默认 6 并发）。
     注意：report() 内部按页翻，各天独立请求，互不依赖，可安全并行。"""
@@ -232,8 +266,16 @@ def exp_detail(erp, start, end, out_dir, prefix, workers=6):
                   'logistics_center_code': None, 'cate_code': None, 'store_no': None, 'sku_no': None,
                   'back_cate_lv1_code': None, 'back_cate_lv2_code': None, 'back_cate_lv3_code': None,
                   'back_cate_lv4_code': None, 'back_cate_lv5_code': None, 'index_column_name': None}
-        # 每天独立 Erp 实例共享同一 token（token 只读，线程安全）
-        return day_, erp.report(437, params, page_size=2000)
+        # 单天正常应有上万行；返回 0 行大概率是限流/瞬时故障 → 最多重试 3 次
+        import time as _t
+        for k in range(4):
+            rows = erp.report(437, params, page_size=2000)
+            if rows:
+                return day_, rows
+            print('   %s 返回 0 行，重试 %d/3' % (ds, k + 1))
+            _t.sleep(5 + k * 5)
+        # 真的整天无销售（如闭店）才会走到这，返回空而非报错
+        return day_, []
 
     day_rows = {}
     lock = threading.Lock()
@@ -349,7 +391,7 @@ def main():
 
     print('导出区间 %s → %s' % (start, end))
     tok = login(conf)
-    erp = Erp(tok)
+    erp = Erp(tok, conf=conf)      # 带 conf：token 过期可自动重登
     want = a.only or ['客单', '时段', '充值', '明细']
 
     if '客单' in want:
