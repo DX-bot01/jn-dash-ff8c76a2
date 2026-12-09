@@ -1637,6 +1637,8 @@ function switchArea(area) {
     _dtKey = (area === 'all') ? 'all' : area;
     try { dtRender(); } catch(e) {}
   }
+  // 顶部区域标签高亮跟随（标签在 updateRangeLabel 里渲染）
+  try { updateRangeLabel(); } catch(e) {}
   renderAll();
 }
 
@@ -3931,15 +3933,20 @@ function renderPareto(d) {
   var box   = document.getElementById('paretoBody');
   if (!panel || !box) return;
   var dt = d.daily_track;
-  if (!dt || !dt.stores || !dt.stores.length || !(dt.total && dt.total.gap < 0)) {
+  // 跟随区域筛选：整体取 dt.total，单区取 dt.areas 中对应区；门店按 area 过滤
+  var _scope = (currentArea === 'all') ? (dt && dt.total)
+             : (dt && dt.areas ? dt.areas.filter(function(a){ return a.name === currentArea; })[0] : null);
+  if (!dt || !dt.stores || !dt.stores.length || !_scope || !(_scope.gap < 0)) {
     panel.style.display = 'none';
     return;
   }
-  var gap = dt.total.gap;   // 负数
-  var rows = dt.stores.filter(function(s) { return (s.gap || 0) < 0; })
-                       .sort(function(a, b) { return a.gap - b.gap; });
+  var gap = _scope.gap;   // 负数（当前口径）
+  var rows = dt.stores.filter(function(s) {
+      return (currentArea === 'all' || s.area === currentArea) && (s.gap || 0) < 0;
+    }).sort(function(a, b) { return a.gap - b.gap; });
   if (!rows.length) { panel.style.display = 'none'; return; }
   panel.style.display = 'block';
+  var _scopeTag = (currentArea === 'all') ? '' : '【'+currentArea+'】';
 
   var top = rows.slice(0, 8);
   var topSum = top.reduce(function(s, x) { return s + x.gap; }, 0);
@@ -3981,8 +3988,8 @@ function renderPareto(d) {
   var cur0 = s0.elapsed ? s0.cum / s0.elapsed : 0;
   var need0 = days > 0 ? ((s0.month_target || 0) - (s0.cum || 0)) / days : 0;
   html += '<div class="fx-concl"><span class="fx-tag bad">优先级</span>'
-    + '共 <b>' + rows.length + '</b> 家门店存在缺口，其中前 <b>' + top.length + '</b> 家合计 <b>−¥' + money(-topSum) + '</b>，'
-    + '占总缺口 <b>' + share.toFixed(1) + '%</b> —— <b>抓这 ' + top.length + ' 家即可消化掉 '
+    + _scopeTag + '共 <b>' + rows.length + '</b> 家门店存在缺口，其中前 <b>' + top.length + '</b> 家合计 <b>−¥' + money(-topSum) + '</b>，'
+    + '占' + (currentArea === 'all' ? '总' : '本区') + '缺口 <b>' + share.toFixed(1) + '%</b> —— <b>抓这 ' + top.length + ' 家即可消化掉 '
     + Math.round(share) + '% 的缺口</b>，不需要平均用力。'
     + '<br>剩余 <b>' + days + '</b> 天，榜首 <b>' + shortNm(s0.name) + '</b> 需把日均从 ¥'
     + money(cur0) + ' 提到 ¥' + money(need0)
@@ -3999,8 +4006,8 @@ function renderWaterfall(d) {
   var cc = document.getElementById('waterfallConcl');
   var panel = document.getElementById('waterfallPanel');
   if (!el || !cc || !panel) return;
-  var stores = (d.stores || []).filter(function(s) { return (s.sales || 0) > 0 || (s.last_sales || 0) > 0; });
-  if (!stores.length || !d.last_period_sales) { panel.style.display = 'none'; return; }
+  var stores = filteredStores(d.stores || []).filter(function(s) { return (s.sales || 0) > 0 || (s.last_sales || 0) > 0; });
+  if (!stores.length) { panel.style.display = 'none'; return; }
   panel.style.display = 'block';
 
   var arr = stores.map(function(s) {
@@ -4061,16 +4068,18 @@ function renderWaterfall(d) {
 
   var upSum = up.reduce(function(s, x) { return s + x.delta; }, 0);
   var dnSum = down.reduce(function(s, x) { return s + x.delta; }, 0);
-  var total = d.factor ? d.factor.delta : (d.total_sales - d.last_period_sales);
+  // 跟随区域：total 用当前口径门店增量求和（全盘仍等于 factor.delta），不再固定用全盘
+  var total = arr.reduce(function(s, x) { return s + x.delta; }, 0);
+  var _wfTag = (currentArea === 'all') ? '全盘' : currentArea;
   // 集中度：最大单店增长占「全部正增量」的比重
   var allUp = arr.filter(function(x) { return x.delta > 0; })
                  .reduce(function(s, x) { return s + x.delta; }, 0);
   var topShare = (allUp > 0 && up.length) ? up[0].delta / allUp * 100 : 0;
-  cc.innerHTML = '<b>读法：</b>绿条=正贡献，红条=负贡献。'
+  cc.innerHTML = '<b>'+_wfTag+'口径：</b>绿条=正贡献，红条=负贡献。'
     + '增长前 ' + up.length + ' 家合计 <b class="fx-up">+¥' + money(upSum) + '</b>，'
     + '下滑前 ' + down.length + ' 家合计 <b class="fx-down">−¥' + money(Math.abs(dnSum)) + '</b>，'
     + '其余 ' + otherN + ' 家合计 <b>' + (otherSum >= 0 ? '+' : '−') + '¥' + money(Math.abs(otherSum)) + '</b>，'
-    + '最终大盘 <b>' + (total >= 0 ? '+' : '−') + '¥' + money(Math.abs(total)) + '</b>。'
+    + '合计净增 <b>' + (total >= 0 ? '+' : '−') + '¥' + money(Math.abs(total)) + '</b>。'
     + (topShare >= 55 && total < 0
         ? '<br><span class="fx-tag warn">结构性风险</span>全部正增量里 <b>' + topShare.toFixed(0)
           + '%</b> 来自 <b>' + up[0].name + '</b> 一家——它一旦回落，大盘会立刻更深地下滑。'
@@ -4285,7 +4294,12 @@ function updateRangeLabel() {
       var icon = colors[a.name] || '⚪';
       var mgr = a.manager || '';
       var label = (a.stores||0)+'店';
-      if (mgr) aLines.push(icon+' <b>'+a.name+'</b> '+mgr+' · '+label);
+      // 顶部区域标签可点击联动（与下方「区域」筛选行等价），当前选中项高亮
+      var _on = (currentArea === a.name);
+      var _style = 'cursor:pointer;padding:2px 6px;border-radius:6px;'
+        + (_on ? 'background:rgba(59,130,246,0.18);box-shadow:inset 0 0 0 1px rgba(59,130,246,0.5);' : '');
+      if (mgr) aLines.push('<span onclick="switchArea(\''+a.name+'\')" title="点击筛选 '+a.name+'" style="'+_style+'">'
+        + icon+' <b>'+a.name+'</b> '+mgr+' · '+label+'</span>');
     });
     if (aLines.length) document.getElementById('areaInfo').innerHTML = aLines.join('&emsp;');
   }
