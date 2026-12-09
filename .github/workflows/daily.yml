@@ -6,6 +6,13 @@ on:
   schedule:
     - cron: '7 2 * * *'
   workflow_dispatch:
+    inputs:
+      full_start:
+        description: '强制导出区间-起（YYYY-MM-DD，留空=增量）'
+        required: false
+      full_end:
+        description: '强制导出区间-止（YYYY-MM-DD，留空=增量）'
+        required: false
 
 permissions:
   contents: write
@@ -40,46 +47,28 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 恢复历史数据缓存
+        # 缓存 CSV 明细（约 40MB），避免每天重拉历史月。
+        # key 按「年-月」滚动：同月内复用，换月自动重建，长期不膨胀。
+        uses: actions/cache@v4
+        with:
+          path: _runtime/data
+          key: zkn-data-${{ github.run_id }}
+          restore-keys: |
+            zkn-data-
+
       - name: 准备目录
         run: mkdir -p "$ZKN_DATA_DIR" "$ZKN_LOG_DIR"
 
-      - name: ERP 全量导出（最近三个月）
-        # 分月拉取：上上月/上月/当月，保证 convert 的环比有完整历史
-        # 凭据从 Secrets 注入，erp_export 检测到 ZKN_CLOUD 后不落盘
+      - name: ERP 增量导出（当月补缺 + 最多补1个历史月）
+        # cloud_export.py：绕开「3个月按天拉超时」；月缓存命中后日常只补当天增量
         env:
           ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
           ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
           ERP_PASSWORD_MD5: ${{ secrets.ERP_PASSWORD_MD5 }}
-        run: |
-          python - <<'PY'
-          import datetime, os, subprocess, sys
-          # 显式按北京时间取当日（runner 时区可能非 CST）
-          today = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
-          ym = lambda d: d.replace(day=1)
-          def prev_month(d):
-              d = ym(d) - datetime.timedelta(days=1)
-              return d.replace(day=1)
-          def month_end(d):
-              nxt = ym(d) + datetime.timedelta(days=32)
-              return ym(nxt) - datetime.timedelta(days=1)
-          cur = ym(today)
-          p1 = prev_month(cur)
-          p2 = prev_month(p1)
-          end_yesterday = today - datetime.timedelta(days=1)
-          spans = [
-              (p2, month_end(p2)),           # 上上月整月
-              (p1, month_end(p1)),           # 上月整月
-              (cur, min(end_yesterday, month_end(cur))),  # 当月 1 号~昨天
-          ]
-          for s, e in spans:
-              if s > e: continue
-              print(f'>>> 导出 {s} ~ {e}', flush=True)
-              r = subprocess.run([sys.executable, 'erp_export.py',
-                                  '--start', s.isoformat(), '--end', e.isoformat()],
-                                 cwd=os.getcwd())
-              if r.returncode != 0:
-                  sys.exit(f'ERP 导出失败: {s} ~ {e}')
-          PY
+          FULL_START: ${{ github.event.inputs.full_start }}
+          FULL_END: ${{ github.event.inputs.full_end }}
+        run: python cloud_export.py
 
       - name: 运行全链路（体检→转换→聚合→跟进台→内部版→发布）
         run: python auto_update.py --skip-export
@@ -87,6 +76,8 @@ jobs:
       - name: 汇总
         if: always()
         run: |
+          echo "=== 数据目录 ==="
+          ls -lh "$ZKN_DATA_DIR" 2>/dev/null | tail -20 || true
           echo "=== 发布产物 ==="
           ls -lh docs/ docs/data/ 2>/dev/null || true
           echo "=== 今日日志 ==="

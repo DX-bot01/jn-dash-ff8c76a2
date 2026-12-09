@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+"""云端增量导出（GitHub Actions 专用）
+
+设计目标：绕开「按天循环拉明细 → 3个月超时」的坑。
+策略：
+  - 目标月份 = 上上月 / 上月 / 当月
+  - 用 GitHub Actions cache 持久化 _runtime/data，历史月只补一次
+  - 每次 run：① 若当月数据缺失日期 → 只补「缺的那几天」；② 若历史月整月缺失 → 最多补 1 个缺失月（控制单次时长）
+  - 支持环境变量 FULL_START / FULL_END 强制拉指定区间（手动预热用）
+
+用法：
+  python cloud_export.py                 # 增量：当月补缺 + 最多补1个历史月
+  FULL_START=2026-11-01 FULL_END=2026-11-30 python cloud_export.py
+"""
+import os, sys, glob, subprocess, datetime, calendar
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.environ.get('ZKN_DATA_DIR') or os.path.join(HERE, '_runtime', 'data')
+PY = sys.executable
+
+KINDS = ['客单分析报表', '商品时段销售分析', '充值销售汇总',
+         '商品销售分析', '类别销售分析', '三级类别毛利分析']
+
+
+def bj_today():
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
+
+
+def month_start(d):
+    return d.replace(day=1)
+
+
+def prev_month_start(d):
+    return month_start(month_start(d) - datetime.timedelta(days=1))
+
+
+def month_end(d):
+    ld = calendar.monthrange(d.year, d.month)[1]
+    return d.replace(day=ld)
+
+
+def ym_prefix(d):
+    return '%04d-%02d' % (d.year, d.month)
+
+
+def month_complete(d):
+    """该月 6 张表是否都在（历史月判断完整性）"""
+    p = ym_prefix(d)
+    return all(os.path.exists(os.path.join(DATA, '%s_%s.csv' % (p, k))) for k in KINDS)
+
+
+def max_exported_date():
+    """从客单表读已覆盖的最大日期（兼容 2026/12/1 与 2026-12-01 两种格式，首行可能是大标题）"""
+    mx = None
+    for f in glob.glob(os.path.join(DATA, '*客单分析报表.csv')):
+        try:
+            raw = open(f, 'rb').read()
+            for enc in ('utf-8-sig', 'gbk', 'gb18030'):
+                try:
+                    txt = raw.decode(enc); break
+                except Exception:
+                    continue
+            else:
+                txt = raw.decode('utf-8', 'ignore')
+            import csv, io
+            rows = list(csv.reader(io.StringIO(txt)))
+            for r in rows:
+                if not r: continue
+                ds = (r[0] or '').strip().replace('/', '-')
+                if len(ds) < 8 or not ds[:4].isdigit():
+                    continue
+                try:
+                    parts = ds.split('-')
+                    d = datetime.date(int(parts[0]), int(parts[1]), int(parts[2]))
+                    mx = d if mx is None or d > mx else mx
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    return mx
+
+
+def export_span(start, end, label=''):
+    if start > end:
+        print('  跳过空区间 %s ~ %s' % (start, end)); return True
+    print('>>> 导出 %s%s ~ %s' % (label, start, end), flush=True)
+    r = subprocess.run([PY, 'erp_export.py', '--start', start.isoformat(),
+                        '--end', end.isoformat()], cwd=HERE)
+    if r.returncode != 0:
+        print('!! 导出失败 %s ~ %s' % (start, end)); return False
+    return True
+
+
+def main():
+    os.makedirs(DATA, exist_ok=True)
+    today = bj_today()
+    yesterday = today - datetime.timedelta(days=1)
+    cur = month_start(today)
+    p1 = prev_month_start(today)
+    p2 = prev_month_start(p1)
+
+    # 手动强制区间
+    fs, fe = os.environ.get('FULL_START'), os.environ.get('FULL_END')
+    if fs and fe:
+        ok = export_span(datetime.date.fromisoformat(fs), datetime.date.fromisoformat(fe), '[强制]')
+        sys.exit(0 if ok else 1)
+
+    # ① 历史月缺失：最多补 1 个（避免单次超时）
+    backfilled = 0
+    for m in (p2, p1):
+        if backfilled >= 1:
+            break
+        if not month_complete(m):
+            end = month_end(m)
+            # 上月若还没结束（理论上不会），截到昨天
+            end = min(end, yesterday)
+            if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
+                sys.exit(1)
+            backfilled += 1
+
+    # ② 当月增量：从「已导出最大日期+1」到昨天
+    mx = max_exported_date()
+    if mx is None:
+        start = cur
+    elif mx < yesterday:
+        start = mx + datetime.timedelta(days=1)
+    else:
+        print('  当月数据已是最新（max=%s），无需增量' % mx); return
+    if start < cur:
+        start = cur
+    if start <= yesterday:
+        if not export_span(start, yesterday, '[当月增量]'):
+            sys.exit(1)
+    else:
+        print('  当月暂无新日期可补')
+
+
+if __name__ == '__main__':
+    main()
