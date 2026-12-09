@@ -1280,7 +1280,7 @@
       <!-- Category Breakdown -->
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title">品类销售结构</span>
+          <span class="panel-title" id="catStructTitle">品类销售结构</span>
           <span class="panel-sub" id="catSub">占比 · 结构变化</span>
         </div>
         <div class="cat-table-wrap">
@@ -1298,7 +1298,7 @@
     <!-- Row 3: Category Chart (full width) -->
     <div class="panel full" style="margin-bottom:18px">
       <div class="panel-header">
-        <span class="panel-title">品类销售额对比 · 本期 vs 上期</span>
+        <span class="panel-title" id="catChartTitle">品类销售额对比 · 本期 vs 上期</span>
       </div>
       <div class="chart-wrap h360" id="catChartWrap">
         <div id="catChart" style="width:100%;height:calc(100% - 10px)"></div>
@@ -1355,7 +1355,7 @@
     <!-- Row 3.7: Category Profit Analysis -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="profitPanel">
       <div class="panel-header">
-        <span class="panel-title">品类利润分析</span>
+        <span class="panel-title" id="profitTitle">品类利润分析</span>
         <span class="panel-sub" id="profitSub">毛利率 · 利润贡献排名</span>
       </div>
       <div class="tbl-scroll-y" style="overflow-x:auto">
@@ -1379,7 +1379,7 @@
     <!-- Row 3.75: 三级类别明细 -->
     <div class="panel full" style="margin-bottom:18px;display:none" id="l3Panel">
       <div class="panel-header">
-        <span class="panel-title">三级类别明细</span>
+        <span class="panel-title" id="l3Title">三级类别明细</span>
         <span class="panel-sub" id="l3Sub">--</span>
       </div>
       <div class="l3-toolbar">
@@ -4196,6 +4196,28 @@ function renderAll() {
     if (!has && currentArea === '新增门店') { currentArea = 'all'; }
   })();
 
+  // ── 区域视图数据 dv ──
+  // 切区时只把「带门店维度、原本被聚合成全盘」的 6 类预聚合数据替换成该区切片：
+  //   品类结构 / 品类毛利 / 三级类别 / 趋势 / 日营收 / 时段
+  // 其余字段（stores/areas/KPI/factor/充值明细/top50 等）保持全盘：
+  //   stores/recharge_detail 带 area，各面板内部已按 currentArea 自行过滤；
+  //   factor/top50 等无门店列，维持全盘口径（保持原行为）。
+  var dv = d;
+  var _areaLbl = '';
+  if (currentArea !== 'all' && d.areaData && d.areaData[currentArea]) {
+    var ad = d.areaData[currentArea];
+    _areaLbl = '【' + currentArea + '】';
+    dv = Object.assign({}, d, {
+      category_breakdown: ad.category_breakdown || d.category_breakdown,
+      category_profit:    ad.category_profit    || d.category_profit,
+      l3_breakdown:       ad.l3_breakdown       || d.l3_breakdown,
+      trend:              ad.trend              || d.trend,
+      daily_revenue:      ad.daily_revenue      || d.daily_revenue,
+      hourly_data:        ad.hourly_data        || d.hourly_data,
+      _areaCatTotal:      ad.total_sales        // 品类占比的区域分母
+    });
+  }
+
   var fns = [
     ['renderKpi', renderKpi],
     ['renderGap', renderGap],
@@ -4206,8 +4228,8 @@ function renderAll() {
     ['renderBulk', renderBulk],
     ['renderHiddenSummary', renderHiddenSummary],
     ['renderAreaCompletion', renderAreaCompletion],
-    ['renderRanking', function(){ renderRanking(d.stores); }],
-    ['renderCategory', function(){ renderCategory(d.category_breakdown, d.total_sales); }],
+    ['renderRanking', function(){ renderRanking(dv.stores); }],
+    ['renderCategory', function(){ renderCategory(dv.category_breakdown, dv._areaCatTotal || dv.total_sales); }],
     ['renderAlerts', renderAlerts],
     ['renderSuggestions', renderSuggestions],
     ['renderTrendChart', renderTrendChart],
@@ -4217,7 +4239,7 @@ function renderAll() {
     ['renderHourlyChart', renderHourlyChart],
     ['renderStoreDetail', renderStoreDetail],
     ['renderCategoryProfit', renderCategoryProfit],
-    ['renderL3', function(){ renderL3(d); }],
+    ['renderL3', function(){ renderL3(dv); }],
     ['renderRechargeRing', renderRechargeRing],
     ['renderMonthWarning', renderMonthWarning],
     ['renderPairTabs', renderPairTabs],
@@ -4227,11 +4249,30 @@ function renderAll() {
   ];
   for (var i=0; i<fns.length; i++) {
     try {
-      fns[i][1](d);
+      fns[i][1](dv);
     } catch(e) {
       console.error('renderAll ['+fns[i][0]+'] error:', e);
     }
   }
+  // 给跟随面板的标题旁挂一个独立「口径角标」，避免与全盘口径混淆。
+  // 用兄弟节点而非改 panel-title.textContent —— 后者会被 renderTrendChart/renderHourlyChart 重写。
+  (function(){
+    var ids = ['catStructTitle','catChartTitle','dailyRevTitle','hourlyPanelTitle','profitTitle','l3Title','trendTitle'];
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el || !el.parentNode) return;
+      var tag = el.parentNode.querySelector('.area-scope-tag');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'area-scope-tag';
+        tag.style.cssText = 'margin-left:8px;font-size:11px;font-weight:600;color:#2563eb;'
+          + 'background:rgba(37,99,235,.12);padding:1px 8px;border-radius:8px;';
+        el.parentNode.appendChild(tag);
+      }
+      tag.textContent = _areaLbl ? (currentArea + '口径 · 跟随区域') : '';
+      tag.style.display = _areaLbl ? '' : 'none';
+    });
+  })();
 }
 
 function switchPeriod(period) {
