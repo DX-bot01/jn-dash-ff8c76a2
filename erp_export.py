@@ -211,22 +211,46 @@ def exp_recharge(erp, start, end, out_dir, prefix):
     return write_csv(os.path.join(out_dir, prefix + '充值销售汇总.csv'), hdr, body), rows
 
 
-def exp_detail(erp, start, end, out_dir, prefix):
-    """拉 437 逐日明细，再按三种维度汇总，产出 商品/类别/三级 三张表"""
+def exp_detail(erp, start, end, out_dir, prefix, workers=6):
+    """拉 437 逐日明细，再按三种维度汇总，产出 商品/类别/三级 三张表。
+    单天约 2 万行/28s，整月串行要 14 分钟 → 用线程池并发拉多天（默认 6 并发）。
+    注意：report() 内部按页翻，各天独立请求，互不依赖，可安全并行。"""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    import threading
+
     d0 = datetime.date.fromisoformat(start)
     d1 = datetime.date.fromisoformat(end)
-    all_rows = []
+    days = []
     day = d0
     while day <= d1:
-        ds = day.isoformat()
+        days.append(day)
+        day += datetime.timedelta(days=1)
+
+    def fetch(day_):
+        ds = day_.isoformat()
         params = {'from_type': None, 'org_code': None, 'start_date': ds, 'end_date': ds, 'date_type': 'date',
                   'logistics_center_code': None, 'cate_code': None, 'store_no': None, 'sku_no': None,
                   'back_cate_lv1_code': None, 'back_cate_lv2_code': None, 'back_cate_lv3_code': None,
                   'back_cate_lv4_code': None, 'back_cate_lv5_code': None, 'index_column_name': None}
-        rows = erp.report(437, params, page_size=2000)
-        print('   %s 明细 %d 行' % (ds, len(rows)))
-        all_rows.extend(rows)
-        day += datetime.timedelta(days=1)
+        # 每天独立 Erp 实例共享同一 token（token 只读，线程安全）
+        return day_, erp.report(437, params, page_size=2000)
+
+    day_rows = {}
+    lock = threading.Lock()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(fetch, d): d for d in days}
+        for fut in as_completed(futs):
+            try:
+                d_, rows = fut.result()
+            except Exception as e:
+                raise RuntimeError('明细拉取失败(%s): %s' % (futs[fut], e))
+            day_rows[d_] = rows
+            with lock:
+                print('   %s 明细 %d 行' % (d_.isoformat(), len(rows)))
+
+    all_rows = []
+    for d_ in days:                       # 按日期顺序拼接，保证输出稳定
+        all_rows.extend(day_rows.get(d_, []))
 
     def sale_date(r):
         t = (r.get('pay_time') or '').strip()

@@ -93,6 +93,8 @@ def export_span(start, end, label=''):
 
 def main():
     os.makedirs(DATA, exist_ok=True)
+    import time
+    t0 = time.time()
     today = bj_today()
     yesterday = today - datetime.timedelta(days=1)
     cur = month_start(today)
@@ -105,18 +107,18 @@ def main():
         ok = export_span(datetime.date.fromisoformat(fs), datetime.date.fromisoformat(fe), '[强制]')
         sys.exit(0 if ok else 1)
 
-    # ① 历史月缺失：最多补 1 个（避免单次超时）
-    backfilled = 0
+    # 时间预算：整月约 13 分钟/个；总预算 45 分钟，留足后续链路+发布
+    BUDGET_SEC = int(os.environ.get('EXPORT_BUDGET_SEC', '2700'))
+
+    # ① 历史月（上上月、上月）：缓存未命中时逐个补齐，受时间预算约束
     for m in (p2, p1):
-        if backfilled >= 1:
-            break
-        if not month_complete(m):
-            end = month_end(m)
-            # 上月若还没结束（理论上不会），截到昨天
-            end = min(end, yesterday)
-            if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
-                sys.exit(1)
-            backfilled += 1
+        if month_complete(m):
+            print('  %s 已完整（缓存命中），跳过' % ym_prefix(m)); continue
+        if time.time() - t0 > BUDGET_SEC:
+            print('  ⏳ 已达导出时间预算，剩余历史月留待下次运行补齐'); break
+        end = min(month_end(m), yesterday)
+        if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
+            sys.exit(1)
 
     # ② 当月增量：从「已导出最大日期+1」到昨天
     mx = max_exported_date()
