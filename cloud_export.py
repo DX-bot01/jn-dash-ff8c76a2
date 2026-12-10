@@ -124,18 +124,21 @@ def main():
             sys.exit(1)
 
     # ② 当月：erp_export.py 是「覆盖写」当月文件，单日增量会把 1 号起的旧日期冲掉，
-    #    所以只要发现缺日期，就整月重导 cur ~ 昨天，保证当月文件始终完整。
-    if yesterday < cur:
+    #    所以只要发现缺日期，就整月重导 cur ~ end，保证当月文件始终完整。
+    #    ERP 客单报表在北京时间 17:00 左右日结，之前跑只到昨天，之后跑可纳入当天。
+    bj_hour = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).hour
+    cur_end = today if bj_hour >= 17 else yesterday
+    if cur_end < cur:
         print('  当月暂无完整日期可补'); return
     have = exported_dates()
-    need = [cur + datetime.timedelta(days=i) for i in range((yesterday - cur).days + 1)]
+    need = [cur + datetime.timedelta(days=i) for i in range((cur_end - cur).days + 1)]
     missing = [x for x in need if x not in have]
     if not missing:
-        print('  当月已完整覆盖 %s ~ %s（%d 天）' % (cur, yesterday, len(need)))
+        print('  当月已完整覆盖 %s ~ %s（%d 天）' % (cur, cur_end, len(need)))
         return
     print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
-          % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, yesterday))
-    if not export_span(cur, yesterday, '[当月整月]'):
+          % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, cur_end))
+    if not export_span(cur, cur_end, '[当月整月]'):
         sys.exit(1)
 
 
