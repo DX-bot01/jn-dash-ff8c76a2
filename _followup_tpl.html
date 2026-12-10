@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>济南区域 · 11月任务跟进台</title>
+<style>
+:root{
+  --deep:#1F3864; --deep2:#2c4a7c; --ink:#1a1f2b; --ink2:#41495a; --ink3:#77808f;
+  --line:#e2e7ef; --line2:#eef1f6; --soft:#f6f8fc; --bg:#eef1f6;
+  --red:#c0392b; --redbg:#fdf952; --redbg:#fdf1ef;
+  --amber:#b57614; --amberbg:#fdf8ec; --green:#1e7a4b; --greenbg:#eef8f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);
+  color:var(--ink);font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px 60px}
+
+/* ===== header ===== */
+header{background:linear-gradient(135deg,#1F3864 0%,#2c4a7c 60%,#35558f 100%);color:#fff;
+  padding:20px 0 18px;margin-bottom:18px;box-shadow:0 2px 12px rgba(20,32,56,.18)}
+header .wrap{padding-bottom:0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+h1{font-size:19px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+h1 span{font-weight:400;opacity:.7;font-size:13px;margin-left:8px}
+.hstat{margin-left:auto;display:flex;gap:22px;font-size:12px;align-items:center;flex-wrap:wrap}
+.hstat b{display:block;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.hstat .lb{opacity:.62;font-size:11px}
+.btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;
+  padding:7px 14px;border-radius:5px;font-size:12px;cursor:pointer;font-family:inherit;
+  transition:.18s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.24)}
+.btn.pri{background:#fff;color:var(--deep);border-color:#fff;font-weight:600}
+.btn.pri:hover{background:#e8eefb}
+
+/* ===== KPI ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:8px;padding:15px 16px;border:1px solid var(--line);
+  position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(20,32,56,.04)}
+.kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--deep)}
+.kpi.r::before{background:var(--red)} .kpi.a::before{background:var(--amber)} .kpi.g::before{background:var(--green)}
+.kpi .t{font-size:11.5px;color:var(--ink3);letter-spacing:.2px;display:flex;justify-content:space-between}
+.kpi .v{font-size:22px;font-weight:700;letter-spacing:-.6px;margin:3px 0 2px;color:var(--deep);font-variant-numeric:tabular-nums}
+.kpi.r .v{color:var(--red)} .kpi.a .v{color:var(--amber)} .kpi.g .v{color:var(--green)}
+.kpi .s{font-size:11.5px;color:var(--ink3)}
+.kpi .s b{font-weight:700}
+.bar{height:5px;background:var(--line2);border-radius:3px;margin-top:9px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--deep)}
+.bar i.r{background:var(--red)} .bar i.g{background:var(--green)} .bar i.a{background:var(--amber)}
+.bar .mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#94a3ba}
+
+/* ===== 提示区 ===== */
+.alert{background:#fff;border-radius:8px;border:1px solid var(--line);padding:14px 16px;margin-bottom:14px;
+  box-shadow:0 1px 3px rgba(20,32,56,.04)}
+.alert h3{font-size:13px;color:var(--deep);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.alert h3::before{content:'';width:3px;height:13px;background:var(--deep);border-radius:2px}
+.alert ul{list-style:none}
+.alert li{font-size:12.5px;padding:5px 0 5px 20px;position:relative;color:var(--ink2);border-bottom:1px dashed var(--line2)}
+.alert li:last-child{border-bottom:none}
+.alert li::before{content:'';position:absolute;left:6px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--deep)}
+.alert li.r::before{background:var(--red)} .alert li.a::before{background:var(--amber)} .alert li.g::before{background:var(--green)}
+.alert li b{color:var(--ink);font-weight:700}
+
+/* ===== tabs ===== */
+.tabs{display:flex;gap:2px;background:#fff;border-radius:8px 8px 0 0;padding:0 8px;
+  border:1px solid var(--line);border-bottom:none;overflow-x:auto}
+.tabs button{background:none;border:none;font-family:inherit;font-size:13px;color:var(--ink3);
+  padding:12px 16px;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:.15s;font-weight:500}
+.tabs button:hover{color:var(--deep)}
+.tabs button.on{color:var(--deep);border-bottom-color:var(--deep);font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0 0 8px 8px;padding:16px;display:none}
+.panel.on{display:block}
+
+/* ===== table ===== */
+table{width:100%;border-collapse:collapse;font-size:12.2px}
+th{background:var(--soft);color:var(--ink2);font-weight:600;padding:8px 7px;text-align:left;
+  border-bottom:1.5px solid var(--line);font-size:11.5px;white-space:nowrap;position:sticky;top:0;z-index:2;cursor:pointer;user-select:none}
+th:hover{background:#e8edf7;color:var(--deep)}
+th.no{cursor:default} th.no:hover{background:var(--soft);color:var(--ink2)}
+td{padding:7px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:hover{background:#f8fafd}
+tbody tr.tot{background:#eef1f8!important;font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cen{text-align:center}
+.r{color:var(--red);font-weight:600} .g{color:var(--green);font-weight:600} .a{color:var(--amber);font-weight:600}
+.mute{color:var(--ink3)}
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--amber)}
+.pill.g{background:var(--greenbg);color:var(--green)} .pill.n{background:var(--line2);color:var(--ink3)}
+.mini{height:6px;background:var(--line2);border-radius:3px;overflow:hidden;min-width:46px;display:inline-block;vertical-align:middle}
+.mini i{display:block;height:100%;background:var(--deep)}
+.mini i.r{background:var(--red)} .mini i.g{background:var(--green)} .mini i.a{background:var(--amber)}
+.scroll{max-height:640px;overflow:auto;border-radius:5px}
+
+/* ===== upload ===== */
+.drop{border:2px dashed #c3cede;border-radius:8px;padding:18px;text-align:center;color:var(--ink3);
+  background:var(--soft);transition:.2s;cursor:pointer;font-size:12.5px}
+.drop:hover,.drop.over{border-color:var(--deep);color:var(--deep);background:#eff3fb}
+.drop b{color:var(--deep)}
+.uprow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;background:var(--greenbg);color:var(--green);font-weight:600}
+.tag.w{background:var(--amberbg);color:var(--amber)}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:7px;line-height:1.65}
+.hint code{background:var(--line2);padding:1px 5px;border-radius:3px;font-size:11px;color:var(--deep2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:680px){.kpis{grid-template-columns:1fr}.hstat{margin-left:0;gap:14px}}
+
+/* 打印 */
+@media print{
+  body{background:#fff} header{background:#1F3864!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tabs,.uprow,.btn{display:none!important} .panel{display:block!important;border:none;padding:0}
+  .panel:not(.on){display:none!important}
+  .scroll{max-height:none;overflow:visible} table{font-size:9.5px} th,td{padding:4px 5px}
+}
+input[type=text]{border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-family:inherit;font-size:12px;width:180px}
+input[type=text]:focus{outline:2px solid #cfdcf5;border-color:var(--deep)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>济南区域 · 11月任务跟进台<span>销售 / 单品 / 储值 三线并轨</span></h1>
+    <div class="hstat">
+      <div><div class="lb">数据截止</div><b id="hThrough">—</b></div>
+      <div><div class="lb">时间进度</div><b id="hTime">—</b></div>
+      <div><div class="lb">销售完成</div><b id="hRate">—</b></div>
+    </div>
+    <button class="btn pri" onclick="document.getElementById('file').click()">导入今日数据</button>
+    <button class="btn" onclick="window.print()">打印</button>
+    <input type="file" id="file" accept=".csv,.txt" multiple style="display:none">
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- KPI -->
+  <div class="kpis">
+    <div class="kpi" id="kSales">
+      <div class="t"><span>销售任务</span><span id="kSalesTag"></span></div>
+      <div class="v" id="kSalesV">—</div>
+      <div class="s" id="kSalesS"></div>
+      <div class="bar"><i id="kSalesB"></i><span class="mark" id="kSalesM"></span></div>
+    </div>
+    <div class="kpi" id="kSku">
+      <div class="t"><span>单品任务（12 组）</span><span id="kSkuTag"></span></div>
+      <div class="v" id="kSkuV">—</div>
+      <div class="s" id="kSkuS"></div>
+      <div class="bar"><i id="kSkuB"></i><span class="mark" id="kSkuM"></span></div>
+    </div>
+    <div class="kpi" id="kChg">
+      <div class="t"><span>储值任务</span><span id="kChgTag"></span></div>
+      <div class="v" id="kChgV">—</div>
+      <div class="s" id="kChgS"></div>
+      <div class="bar"><i id="kChgB"></i><span class="mark" id="kChgM"></span></div>
+    </div>
+    <div class="kpi" id="kNeed">
+      <div class="t"><span>剩余日均需达（销售）</span></div>
+      <div class="v" id="kNeedV">—</div>
+      <div class="s" id="kNeedS"></div>
+    </div>
+  </div>
+
+  <!-- 自动提示 -->
+  <div class="alert">
+    <h3>系统判断 · 今日要盯的事</h3>
+    <ul id="alerts"><li class="mute">加载中…</li></ul>
+  </div>
+
+  <!-- tabs -->
+  <div class="tabs">
+    <button class="on" data-t="ov">总览</button>
+    <button data-t="st">门店 31</button>
+    <button data-t="sku">单品 12</button>
+    <button data-t="chg">储值</button>
+    <button data-t="day">逐日 / 导入</button>
+  </div>
+
+  <!-- 总览 -->
+  <div class="panel on" id="p-ov">
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th class="no">区域 / 负责人</th><th class="no num">店</th><th class="no num">销售任务</th>
+          <th class="no num">累计</th><th class="no num">达成</th><th class="no num">缺口</th><th class="no num">剩余日均</th></tr></thead>
+          <tbody id="tbArea"></tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th class="no">区域</th><th class="no num">储值任务</th><th class="no num">累计充值</th>
+          <th class="no num">达成</th><th class="no num">渗透率</th><th class="no num">目标渗透</th></tr></thead>
+          <tbody id="tbAreaChg"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:14px">
+      口径：达成 = 累计 ÷ 月任务；剩余日均 = （任务 − 累计）÷ 剩余天数；时间进度 = 已过天数 ÷ 30。
+      <b>达成率低于时间进度即为落后。</b>储值渗透率 = 充值 ÷ 销售实收。
+    </div>
+  </div>
+
+  <!-- 门店 -->
+  <div class="panel" id="p-st">
+    <div class="uprow">
+      <input type="text" id="q" placeholder="搜索门店 / 区域…" oninput="renderStores()">
+      <span class="tag" id="stCount">31 家</span>
+      <span class="hint" style="margin:0">点表头可排序　·　红=落后时间进度 5pp 以上</span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr>
+        <th data-k="short">门店</th><th data-k="area">区</th><th data-k="target" class="num">销售任务</th>
+        <th data-k="cum" class="num">销售累计</th><th data-k="rate" class="num">达成</th>
+        <th data-k="gap" class="num">缺口</th><th data-k="need" class="num">剩余日均需</th>
+        <th data-k="pressure" class="num">压力</th>
+        <th data-k="chgT" class="num">储值任务</th><th data-k="chg" class="num">充值累计</th>
+        <th data-k="chgRate" class="num">储值达成</th><th data-k="pen" class="num">渗透率</th>
+      </tr></thead>
+      <tbody id="tbStore"></tbody>
+    </table></div>
+  </div>
+
+  <!-- 单品 -->
+  <div class="panel" id="p-sku">
+    <div class="uprow">
+      <span class="tag" id="skuCount">12 组</span>
+      <span class="hint" style="margin:0">单品累计来自「商品销售分析」CSV 自动匹配；未导入时用内置 <b id="skuThrough">—</b> 累计</span>
+    </div>
+    <table>
+      <thead><tr>
+        <th class="no">#</th><th class="no">单品 / 组合</th><th class="no num">11月目标</th>
+        <th class="no num">10月基线</th><th class="no num">需增</th><th class="no num">累计</th>
+        <th class="no num">达成</th><th class="no num">缺口</th><th class="no num">剩余日均需</th>
+        <th class="no">进度</th><th class="no">动作</th>
+      </tr></thead>
+      <tbody id="tbSku"></tbody>
+    </table>
+  </div>
+
+  <!-- 储值 -->
+  <div class="panel" id="p-chg">
+    <div class="uprow">
+      <span class="tag" id="chgCount">—</span>
+      <span class="hint" style="margin:0">储值任务 = 11月销售任务 × 该店目标渗透率（梯度：当前渗透率低的店目标提得多）</span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr>
+        <th class="no">门店</th><th class="no">区</th><th class="no num">销售任务</th>
+        <th class="no num">储值任务</th><th class="no num">10月充值</th><th class="no num">当前渗透</th>
+        <th class="no num">目标渗透</th><th class="no num">需提</th><th class="no num">累计充值</th>
+        <th class="no num">达成</th><th class="no num">缺口</th><th class="no">优先级</th>
+      </tr></thead>
+      <tbody id="tbChg"></tbody>
+    </table></div>
+  </div>
+
+  <!-- 逐日 -->
+  <div class="panel" id="p-day">
+    <div class="uprow">
+      <span class="tag" id="dayCount">—</span>
+      <span class="hint" style="margin:0">拖入当日 CSV 自动识别类型并重算（支持客单 / 充值 / 商品销售 / 类别销售）</span>
+    </div>
+    <div class="drop" id="drop">
+      <b>把 ERP 导出的 CSV 拖到这里</b>　或点击选择文件（可一次拖多个）<br>
+      <span style="font-size:11.5px">客单分析报表 → 门店销售 ｜ 充值销售汇总 → 储值 ｜ 商品销售分析 → 单品 ｜ 类别销售分析 → 品类</span>
+    </div>
+    <div id="log" class="hint" style="margin-top:12px"></div>
+    <table style="margin-top:14px">
+      <thead><tr><th class="no">日期</th><th class="no num">销售实收</th><th class="no num">较前日</th>
+      <th class="no num">累计销售</th><th class="no num">应达</th><th class="no num">当日达成</th>
+      <th class="no num">充值</th><th class="no num">渗透率</th></tr></thead>
+      <tbody id="tbDay"></tbody>
+    </table>
+  </div>
+
+  <div class="hint" style="margin-top:16px;text-align:center">
+    数据源：ERP 五表（客单 / 类别 / 商品 / 充值 / 时段）｜任务：三档增长法 targets-2026-11 ｜
+    储值：渗透率梯度法（基础 12.50% / 冲刺 13.50%）｜
+    <span id="footTime"></span>
+  </div>
+</div>
+
+<script type="application/json" id="seed">__SEED__</script>
+<script>
+/* ============================================================
+   0. 基础工具
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const nf = (v, d = 0) => (v == null || isNaN(v)) ? '—' : Number(v).toLocaleString('zh-CN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const money = v => (v == null || isNaN(v)) ? '—' : '¥' + nf(v, 0);
+const money2 = v => (v == null || isNaN(v)) ? '—' : '¥' + nf(v, 2);
+const pct = (v, d = 1) => (v == null || isNaN(v) || !isFinite(v)) ? '—' : v.toFixed(d) + '%';
+const sgnPct = v => (v == null || isNaN(v)) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+
+/* 门店名归一化 —— 必须与 build_followup.py 的 norm() 完全一致 */
+function normStore(n) {
+  if (!n) return '';
+  let s = String(n).trim();
+  s = s.replace(/（停用）|\(停用\)/g, '').replace(/（一）|\(一\)/g, '');
+  s = s.replace(/济南/g, '');
+  if (s.endsWith('店')) s = s.slice(0, -1);
+  return s;
+}
+
+/* CSV 解析（支持引号内逗号） */
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; } else q = false;
+      } else cur += c;
+    } else {
+      if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c === '\r') { /* skip */ }
+      else cur += c;
+    }
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.length > 1 && r.some(x => String(x).trim() !== ''));
+}
+
+/* 解码：先 UTF-8，乱码率高则 GBK */
+async function readText(file) {
+  const buf = await file.arrayBuffer();
+  let t = new TextDecoder('utf-8', {fatal: false}).decode(buf);
+  const bad = (t.match(/\uFFFD/g) || []).length;
+  if (bad > 3 || (bad > 0 && bad / t.length > 0.001)) {
+    try { t = new TextDecoder('gbk', {fatal: false}).decode(buf); } catch (e) {}
+  }
+  return t;
+}
+
+/* 表头定位（跳过标题行、重复表头） */
+function findHeader(rows, mustHave) {
+  for (let i = 0; i < Math.min(rows.length, 8); i++) {
+    const r = rows[i].map(x => String(x).trim());
+    if (mustHave.every(k => r.includes(k))) return {idx: i, header: r};
+  }
+  return null;
+}
+
+/* ============================================================
+   1. 状态
+   ============================================================ */
+const SEED = JSON.parse($('#seed').textContent);
+const S = {
+  meta: {...SEED.meta},
+  areas: SEED.areas.map(a => ({...a})),
+  stores: SEED.stores.map(s => ({...s, cum: 0, chg: 0})),
+  skus: SEED.skus.map(t => ({...t, live: t.nov_amt || 0, liveQty: t.nov_qty || 0})),
+  daily: SEED.daily.map(d => ({...d})),
+  extraDays: 0,
+  log: []
+};
+
+/* 用 daily 初始化累计 */
+(function initFromDaily() {
+  const byShort = {};
+  S.stores.forEach(s => byShort[s.short] = s);
+  S.daily.forEach(d => {
+    Object.entries(d.stores || {}).forEach(([k, v]) => { if (byShort[k]) byShort[k].cum += v; });
+    Object.entries(d.charges || {}).forEach(([k, v]) => { if (byShort[k]) byShort[k].chg += v; });
+  });
+})();
+
+/* ============================================================
+   2. 计算
+   ============================================================ */
+function calc() {
+  const m = S.meta;
+  const days = m.days || 30;
+  const elapsed = S.daily.length;
+  const remain = Math.max(days - elapsed, 0);
+  const timeRate = elapsed / days * 100;
+
+  let cum = 0, chg = 0, tgt = 0, chgT = 0;
+  S.stores.forEach(s => {
+    cum += s.cum; chg += s.chg; tgt += s.target; chgT += s.charge_target;
+    s.rate = s.target ? s.cum / s.target * 100 : 0;
+    s.gap = s.target - s.cum;
+    s.need = remain > 0 ? s.gap / remain : s.gap;
+    s.dailyT = s.target / days;
+    s.pressure = s.dailyT > 0 ? s.need / s.dailyT : 0;
+    s.chgRate = s.charge_target ? s.chg / s.charge_target * 100 : 0;
+    s.chgGap = s.charge_target - s.chg;
+    s.pen = s.cum > 0 ? s.chg / s.cum * 100 : 0;
+    s.lag = s.rate - timeRate;
+  });
+
+  S.areas.forEach(a => {
+    const ss = S.stores.filter(s => s.area === a.name);
+    a.cum = ss.reduce((x, s) => x + s.cum, 0);
+    a.chg = ss.reduce((x, s) => x + s.chg, 0);
+    a.rate = a.target ? a.cum / a.target * 100 : 0;
+    a.gap = a.target - a.cum;
+    a.need = remain > 0 ? a.gap / remain : a.gap;
+    a.chgRate = a.charge_target ? a.chg / a.charge_target * 100 : 0;
+    a.pen = a.cum > 0 ? a.chg / a.cum * 100 : 0;
+    a.tgtPen = a.target ? a.charge_target / a.target * 100 : 0;
+    a.lag = a.rate - timeRate;
+  });
+
+  let skuT = 0, skuLive = 0;
+  S.skus.forEach(t => {
+    skuT += t.target_amt; skuLive += t.live;
+    t.rate = t.target_amt ? t.live / t.target_amt * 100 : 0;
+    t.gap = t.target_amt - t.live;
+    t.need = remain > 0 ? t.gap / remain : t.gap;
+    t.liveDaily = elapsed > 0 ? t.live / elapsed : 0;
+    t.lag = t.rate - timeRate;
+  });
+
+  return {
+    days, elapsed, remain, timeRate, cum, chg, tgt, chgT,
+    rate: tgt ? cum / tgt * 100 : 0,
+    gap: tgt - cum,
+    need: remain > 0 ? (tgt - cum) / remain : (tgt - cum),
+    dailyT: tgt / days,
+    pressure: (tgt / days) > 0 ? ((tgt - cum) / Math.max(remain, 1)) / (tgt / days) : 0,
+    chgRate: chgT ? chg / chgT * 100 : 0,
+    chgGap: chgT - chg,
+    pen: cum > 0 ? chg / cum * 100 : 0,
+    tgtPen: chgT / tgt * 100,
+    skuT, skuLive,
+    skuRate: skuT ? skuLive / skuT * 100 : 0
+  };
+}
+
+/* ============================================================
+   3. 渲染
+   ============================================================ */
+function cls(v, good, warn) { return v >= good ? 'g' : (v >= warn ? 'a' : 'r'); }
+
+function renderHead(K) {
+  $('#hThrough').textContent = (S.meta.through || '—') + '（' + K.elapsed + ' 天）';
+  $('#hTime').textContent = K.elapsed + '/' + K.days + ' 天 · ' + pct(K.timeRate);
+  const shouldNow = K.dailyT * K.elapsed;
+  const prg = shouldNow > 0 ? K.cum / shouldNow * 100 : 0;
+  $('#hRate').textContent = pct(prg);
+  $('#hRate').style.color = prg >= 100 ? '#8ff0b5' : (prg >= 95 ? '#ffd98a' : '#ffb3a7');
+
+  // 销售
+  const kr = $('#kSales');
+  kr.className = 'kpi ' + (K.rate >= K.timeRate ? 'g' : (K.rate >= K.timeRate - 8 ? 'a' : 'r'));
+  $('#kSalesV').textContent = pct(K.rate);
+  $('#kSalesS').innerHTML = '累计 <b>' + money(K.cum) + '</b> / 任务 ' + money(K.tgt) +
+    '<br>进度达成 <b class="' + (prg >= 100 ? 'g' : (prg >= 95 ? 'a' : 'r')) + '">' + pct(prg) +
+    '</b>（应达 ' + money(shouldNow) + '）';
+  const sb = $('#kSalesB'); sb.style.width = Math.min(K.rate, 100) + '%';
+  sb.className = K.rate >= K.timeRate ? 'g' : (K.rate >= K.timeRate - 8 ? 'a' : 'r');
+  $('#kSalesM').style.left = Math.min(K.timeRate, 100) + '%';
+  $('#kSalesTag').innerHTML = K.rate >= K.timeRate ? '<span class="pill g">领先</span>' : '<span class="pill r">落后 ' + (K.timeRate - K.rate).toFixed(1) + 'pp</span>';
+
+  // 单品
+  $('#kSkuV').textContent = pct(K.skuRate);
+  $('#kSkuS').innerHTML = '累计 <b>' + money(K.skuLive) + '</b> / 目标 ' + money(K.skuT) +
+    '<br>占大盘 ' + pct(K.skuT / K.tgt * 100) + '（12 组抓手）';
+  const kb = $('#kSkuB'); kb.style.width = Math.min(K.skuRate, 100) + '%';
+  kb.className = K.skuRate >= K.timeRate ? 'g' : (K.skuRate >= K.timeRate - 8 ? 'a' : 'r');
+  $('#kSkuM').style.left = Math.min(K.timeRate, 100) + '%';
+
+  // 储值
+  $('#kChgV').textContent = pct(K.chgRate);
+  $('#kChgS').innerHTML = '累计 <b>' + money(K.chg) + '</b> / 任务 ' + money(K.chgT) +
+    '<br>渗透率 <b>' + pct(K.pen, 2) + '</b>（目标 ' + pct(K.tgtPen, 2) + '）　冲刺 ' + money(S.meta.charge_sprint || 0);
+  const cb = $('#kChgB'); cb.style.width = Math.min(K.chgRate, 100) + '%';
+  cb.className = K.chgRate >= K.timeRate ? 'g' : (K.chgRate >= K.timeRate - 8 ? 'a' : 'r');
+  $('#kChgM').style.left = Math.min(K.timeRate, 100) + '%';
+
+  // 剩余日均
+  $('#kNeedV').textContent = money(K.need);
+  $('#kNeedV').className = 'v ' + (K.pressure > 1.15 ? 'r' : (K.pressure > 1.0 ? 'a' : 'g'));
+  $('#kNeedS').innerHTML = '任务日均 ' + money(K.dailyT) + '　压力 <b class="' + (K.pressure > 1.15 ? 'r' : (K.pressure > 1 ? 'a' : 'g')) + '">×' + K.pressure.toFixed(2) + '</b>';
+}
+
+function renderAlerts(K) {
+  const out = [];
+  const pp = K.timeRate;
+
+  // 1. 大盘
+  if (K.rate < pp) {
+    out.push(['r', '大盘<b>落后时间进度 ' + (pp - K.rate).toFixed(2) + 'pp</b>，剩余 ' + K.remain +
+      ' 天日均需 <b>' + money(K.need) + '</b>，比任务日均高 <b>×' + K.pressure.toFixed(2) + '</b>']);
+  } else {
+    out.push(['g', '大盘<b>领先时间进度 ' + (K.rate - pp).toFixed(2) + 'pp</b>，剩余日均需 ' + money(K.need) + '（×' + K.pressure.toFixed(2) + '）']);
+  }
+
+  // 2. 最差区域
+  const worst = [...S.areas].sort((a, b) => a.lag - b.lag)[0];
+  const best = [...S.areas].sort((a, b) => b.lag - a.lag)[0];
+  if (worst) out.push([worst.lag < 0 ? 'r' : 'a', '<b>' + worst.name + '（' + worst.mgr + '）</b>达成 ' + pct(worst.rate) +
+    '，落后 ' + Math.abs(worst.lag).toFixed(2) + 'pp，待完成 <b>' + money(worst.gap) + '</b>，剩余日均需 ' + money(worst.need) +
+    (best && best.lag > worst.lag ? '　｜　最好的是 <b>' + best.name + '</b>（' + pct(best.rate) + '）' : '')]);
+
+  // 3. 落后门店 Top3
+  const bad3 = [...S.stores].filter(s => s.lag < -2).sort((a, b) => a.lag - b.lag).slice(0, 3);
+  if (bad3.length) {
+    out.push(['r', '落后最多的门店：' + bad3.map(s =>
+      '<b>' + s.short + '</b>（' + pct(s.rate) + '，待完成 ' + money(s.gap) + '）').join('　')]);
+  } else {
+    out.push(['g', '暂无落后超过 2pp 的门店']);
+  }
+
+  // 4. 单品最差
+  const badSku = [...S.skus].filter(t => t.lag < -5).sort((a, b) => a.lag - b.lag).slice(0, 3);
+  if (badSku.length) {
+    out.push(['a', '单品要追：' + badSku.map(t =>
+      '<b>' + t.label.split('（')[0] + '</b>（' + pct(t.rate) + '，还差 ' + money(t.gap) + '）').join('　')]);
+  } else {
+    out.push(['g', '12 组单品进度均不落后 5pp 以上']);
+  }
+
+  // 5. 储值
+  const penGap = K.tgtPen - K.pen;
+  const lowPen = [...S.stores].filter(s => s.oct_pen < 8 && s.cum > 0)
+    .sort((a, b) => (a.chg / a.cum * 100) - (b.chg / b.cum * 100)).slice(0, 3);
+  out.push([penGap > 0 ? 'a' : 'g', '储值达成 ' + pct(K.chgRate) + '，渗透率 <b>' + pct(K.pen, 2) + '</b>' +
+    (penGap > 0 ? '，距目标 <b>' + penGap.toFixed(2) + 'pp</b>' : '，已超目标') +
+    (penGap > 0 ? '' : '<span class="mute">（月初充值集中，渗透率前高后低，月末才是真实水平）</span>') +
+    (lowPen.length ? '　｜　低渗透店先抓：' + lowPen.map(s => '<b>' + s.short + '</b>（' + pct(s.chg / s.cum * 100, 1) + '）').join('　') : '')]);
+
+  // 6. 剩余天数提醒
+  if (K.remain <= 10) {
+    out.push(['r', '只剩 <b>' + K.remain + ' 天</b>，日均缺口放大，必须按日打分 — 建议每天 9:00 前复盘昨日']);
+  }
+
+  $('#alerts').innerHTML = out.map(([c, t]) => '<li class="' + c + '">' + t + '</li>').join('');
+}
+
+function renderOverview(K) {
+  $('#tbArea').innerHTML = S.areas.map(a => {
+    const c = cls(a.rate, K.timeRate, K.timeRate - 8);
+    return '<tr><td><b>' + a.name + '</b> <span class="mute">' + a.mgr + '</span></td>' +
+      '<td class="num">' + a.n + '</td>' +
+      '<td class="num">' + money(a.target) + '</td>' +
+      '<td class="num">' + money(a.cum) + '</td>' +
+      '<td class="num ' + c + '">' + pct(a.rate) + '</td>' +
+      '<td class="num ' + (a.gap > 0 ? 'r' : 'g') + '">' + money(a.gap) + '</td>' +
+      '<td class="num">' + money(a.need) + '</td></tr>';
+  }).join('') + '<tr class="tot"><td>合计</td><td class="num">' + S.stores.length + '</td>' +
+    '<td class="num">' + money(K.tgt) + '</td><td class="num">' + money(K.cum) + '</td>' +
+    '<td class="num">' + pct(K.rate) + '</td><td class="num">' + money(K.gap) + '</td>' +
+    '<td class="num">' + money(K.need) + '</td></tr>';
+
+  $('#tbAreaChg').innerHTML = S.areas.map(a => {
+    const c = cls(a.chgRate, K.timeRate, K.timeRate - 8);
+    return '<tr><td><b>' + a.name + '</b></td>' +
+      '<td class="num">' + money(a.charge_target) + '</td>' +
+      '<td class="num">' + money(a.chg) + '</td>' +
+      '<td class="num ' + c + '">' + pct(a.chgRate) + '</td>' +
+      '<td class="num">' + pct(a.pen, 2) + '</td>' +
+      '<td class="num mute">' + pct(a.tgtPen, 2) + '</td></tr>';
+  }).join('') + '<tr class="tot"><td>合计</td><td class="num">' + money(K.chgT) + '</td>' +
+    '<td class="num">' + money(K.chg) + '</td><td class="num">' + pct(K.chgRate) + '</td>' +
+    '<td class="num">' + pct(K.pen, 2) + '</td><td class="num">' + pct(K.tgtPen, 2) + '</td></tr>';
+}
+
+let sortKey = 'lag', sortDir = 1;
+function renderStores() {
+  const K = calc();
+  const q = ($('#q').value || '').trim();
+  let list = S.stores.filter(s => !q || s.short.includes(q) || s.area.includes(q));
+  list.sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    if (sortKey === 'short' || sortKey === 'area') return String(x).localeCompare(String(y), 'zh') * sortDir;
+    return ((x ?? 0) - (y ?? 0)) * sortDir;
+  });
+  $('#stCount').textContent = list.length + ' 家';
+
+  $('#tbStore').innerHTML = list.map(s => {
+    const c = cls(s.rate, K.timeRate, K.timeRate - 8);
+    const cc = cls(s.chgRate, K.timeRate, K.timeRate - 8);
+    return '<tr>' +
+      '<td><b>' + s.short + '</b></td>' +
+      '<td class="mute">' + s.area + '</td>' +
+      '<td class="num">' + money(s.target) + '</td>' +
+      '<td class="num">' + money(s.cum) + '</td>' +
+      '<td class="num ' + c + '">' + pct(s.rate) + '</td>' +
+      '<td class="num ' + (s.gap > 0 ? 'r' : 'g') + '">' + money(s.gap) + '</td>' +
+      '<td class="num">' + money(s.need) + '</td>' +
+      '<td class="num ' + (s.pressure > 1.15 ? 'r' : (s.pressure > 1 ? 'a' : 'g')) + '">×' + s.pressure.toFixed(2) + '</td>' +
+      '<td class="num">' + money(s.charge_target) + '</td>' +
+      '<td class="num">' + money(s.chg) + '</td>' +
+      '<td class="num ' + cc + '">' + pct(s.chgRate) + '</td>' +
+      '<td class="num">' + pct(s.pen, 2) + '</td></tr>';
+  }).join('');
+}
+
+function renderSku(K) {
+  $('#skuCount').textContent = S.skus.length + ' 组';
+  $('#tbSku').innerHTML = S.skus.map((t, i) => {
+    const c = cls(t.rate, K.timeRate, K.timeRate - 8);
+    const w = Math.min(t.rate, 100);
+    const barCls = t.rate >= K.timeRate ? 'g' : (t.rate >= K.timeRate - 8 ? 'a' : 'r');
+    return '<tr>' +
+      '<td class="cen mute">' + (i + 1) + '</td>' +
+      '<td><b>' + t.label + '</b></td>' +
+      '<td class="num">' + money(t.target_amt) + '</td>' +
+      '<td class="num mute">' + money(t.oct_amt) + '</td>' +
+      '<td class="num ' + ((t.target_ratio ?? 0) > 50 ? 'r' : ((t.target_ratio ?? 0) > 15 ? 'a' : 'g')) + '">' + ((t.target_ratio == null) ? '—' : (t.target_ratio >= 0 ? '+' : '') + t.target_ratio.toFixed(1) + '%') + '</td>' +
+      '<td class="num">' + money(t.live) + '</td>' +
+      '<td class="num ' + c + '">' + pct(t.rate) + '</td>' +
+      '<td class="num ' + (t.gap > 0 ? 'r' : 'g') + '">' + money(t.gap) + '</td>' +
+      '<td class="num">' + money(t.need) + '</td>' +
+      '<td><span class="mini"><i class="' + barCls + '" style="width:' + w + '%"></i></span></td>' +
+      '<td class="mute" style="font-size:11px;line-height:1.45">' + (t.note || '') + '</td></tr>';
+  }).join('');
+}
+
+function renderChg(K) {
+  const list = [...S.stores].sort((a, b) => {
+    // 优先级：缺口大 + 渗透率低 优先
+    const pa = a.chgGap / Math.max(a.charge_target, 1) * 100 + (a.oct_pen < 8 ? 20 : 0);
+    const pb = b.chgGap / Math.max(b.charge_target, 1) * 100 + (b.oct_pen < 8 ? 20 : 0);
+    return pb - pa;
+  });
+  $('#chgCount').textContent = '缺口 ' + money(K.chgGap) + ' · 渗透率 ' + pct(K.pen, 2);
+  $('#tbChg').innerHTML = list.map(s => {
+    const c = cls(s.chgRate, K.timeRate, K.timeRate - 8);
+    const needUp = s.tgt_pen - s.oct_pen;
+    let pri = '<span class="pill n">一般</span>';
+    if (s.chgGap / Math.max(s.charge_target, 1) > 0.5) pri = '<span class="pill r">最高</span>';
+    else if (s.chgGap / Math.max(s.charge_target, 1) > 0.25) pri = '<span class="pill a">关注</span>';
+    return '<tr>' +
+      '<td><b>' + s.short + '</b></td><td class="mute">' + s.area + '</td>' +
+      '<td class="num">' + money(s.target) + '</td>' +
+      '<td class="num">' + money(s.charge_target) + '</td>' +
+      '<td class="num mute">' + money(s.oct_charge) + '</td>' +
+      '<td class="num">' + pct(s.oct_pen, 2) + '</td>' +
+      '<td class="num">' + pct(s.tgt_pen, 2) + '</td>' +
+      '<td class="num ' + (needUp > 3 ? 'r' : 'a') + '">+' + needUp.toFixed(2) + 'pp</td>' +
+      '<td class="num">' + money(s.chg) + '</td>' +
+      '<td class="num ' + c + '">' + pct(s.chgRate) + '</td>' +
+      '<td class="num ' + (s.chgGap > 0 ? 'r' : 'g') + '">' + money(s.chgGap) + '</td>' +
+      '<td>' + pri + '</td></tr>';
+  }).join('');
+}
+
+function renderDaily(K) {
+  $('#dayCount').textContent = S.daily.length + ' 天';
+  let acc = 0;
+  const rows = S.daily.map((d, i) => {
+    const prev = i > 0 ? S.daily[i - 1].sales : null;
+    const delta = prev ? (d.sales / prev - 1) * 100 : null;
+    acc += d.sales;
+    const should = K.dailyT * (i + 1);
+    const rate = should ? acc / should * 100 : 0;
+    const pen = d.sales ? d.charge / d.sales * 100 : 0;
+    return '<tr><td>' + d.date + '</td>' +
+      '<td class="num">' + money(d.sales) + '</td>' +
+      '<td class="num ' + (delta == null ? 'mute' : (delta >= 0 ? 'g' : 'r')) + '">' + (delta == null ? '—' : sgnPct(delta)) + '</td>' +
+      '<td class="num">' + money(acc) + '</td>' +
+      '<td class="num mute">' + money(should) + '</td>' +
+      '<td class="num ' + cls(rate, 100, 95) + '">' + pct(rate) + '</td>' +
+      '<td class="num">' + money(d.charge) + '</td>' +
+      '<td class="num">' + pct(pen, 2) + '</td></tr>';
+  });
+  $('#tbDay').innerHTML = rows.join('') || '<tr><td colspan="8" class="mute cen">暂无数据</td></tr>';
+}
+
+function renderAll() {
+  const K = calc();
+  renderHead(K);
+  renderAlerts(K);
+  renderOverview(K);
+  renderStores();
+  renderSku(K);
+  renderChg(K);
+  renderDaily(K);
+  const st = $('#skuThrough');
+  if (st) st.textContent = S.meta.month + '-01 ~ ' + (S.meta.through || '—');
+  $('#footTime').textContent = '最后刷新 ' + new Date().toLocaleString('zh-CN');
+}
+
+/* ============================================================
+   4. 导入 CSV
+   ============================================================ */
+function detectType(header) {
+  const h = header.join('|');
+  if (header.includes('sku货号')) return 'sku';
+  if (header.includes('实付金额')) return 'charge';
+  if (header.includes('客单价') || header.includes('订单数')) return 'order';
+  if (header.includes('二级类别')) return 'cat';
+  return null;
+}
+
+async function handleFiles(files) {
+  const logs = [];
+  for (const f of files) {
+    try {
+      const text = await readText(f);
+      const rows = parseCSV(text);
+      if (!rows.length) { logs.push(['r', f.name + '：空文件']); continue; }
+
+      // 找表头
+      let hd = null;
+      for (const must of [['sku货号', '商品名称', '实收金额'], ['实付金额', '门店名称'], ['客单价', '门店名称'], ['二级类别', '门店名称']]) {
+        hd = findHeader(rows, must);
+        if (hd) break;
+      }
+      if (!hd) f: { logs.push(['r', f.name + '：无法识别表头（不是 ERP 五表之一？）']); continue; }
+
+      const type = detectType(hd.header);
+      const body = rows.slice(hd.idx + 1).filter(r => {
+        r = r.map(x => String(x).trim());
+        return r.length > 3 && r[0] && r[0] !== '日期' && r[0] !== '时间' && r[0] !== '客单分析报表';
+      });
+      const idx = k => hd.header.indexOf(k);
+
+      if (type === 'order') {
+        const res = ingestSales(body, idx);
+        logs.push([res.miss.length ? 'a' : 'g',
+          f.name + ' → <b>客单</b>：识别 ' + res.hit + ' 店，累计 ' + money(res.total) + '，覆盖 ' + res.days + ' 天' +
+          (res.miss.length ? '（未匹配 ' + res.miss.length + '：' + res.miss.slice(0, 4).join('、') + '）' : '')]);
+
+      } else if (type === 'charge') {
+        const res = ingestCharge(body, idx);
+        logs.push([res.miss.length ? 'a' : 'g',
+          f.name + ' → <b>充值</b>：识别 ' + res.hit + ' 店，累计 ' + money(res.total) + '，覆盖 ' + res.days + ' 天' +
+          (res.miss.length ? '（未匹配 ' + res.miss.length + '：' + res.miss.slice(0, 4).join('、') + '）' : '')]);
+
+      } else if (type === 'sku') {
+        const res = ingestSku(body, idx);
+        logs.push(['g', f.name + ' → <b>商品销售</b>：' + res.n + ' 行，匹配 ' + res.hitSku + ' 组，累计 ' + money(res.total)]);
+
+      } else if (type === 'cat') {
+        const res = ingestCat(body, idx);
+        logs.push(['g', f.name + ' → <b>类别销售</b>：' + res.n + ' 行，累计 ' + money(res.total) + '（仅校验，不参与任务计算）']);
+      } else {
+        logs.push(['a', f.name + '：类型未识别']);
+      }
+    } catch (e) {
+      logs.push(['r', f.name + '：解析失败 — ' + e.message]);
+    }
+  }
+  S.log = logs.concat(S.log).slice(0, 12);
+  $('#log').innerHTML = S.log.map(([c, t]) =>
+    '<div style="padding:4px 0;border-bottom:1px dashed var(--line2)"><span class="pill ' + c + '">' +
+    (c === 'g' ? '成功' : c === 'a' ? '注意' : '失败') + '</span> ' + t + '</div>').join('');
+  renderAll();
+}
+
+/* 客单：按天×店累计，替换原有 daily 销售 */
+function ingestSales(body, idx) {
+  const iDate = idx('时间') >= 0 ? idx('时间') : idx('日期');
+  const iName = idx('门店名称'), iAmt = idx('实收金额');
+  const dayMap = {}, miss = new Set();
+  const byShort = {}; S.stores.forEach(s => byShort[s.short] = s);
+  S.stores.forEach(s => s.cum = 0);
+  let hit = 0, total = 0;
+
+  body.forEach(r => {
+    const d = String(r[iDate] || '').trim().replace(/\//g, '-');
+    const nm = String(r[iName] || '').trim();
+    const amt = parseFloat(r[iAmt]) || 0;
+    if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(d)) return;
+    const key = d.split('-').map((x, i) => i === 0 ? x : String(x).padStart(2, '0')).join('-');
+    const short = normStore(nm);
+    const st = byShort[short];
+    if (!st) { miss.add(nm); return; }
+    hit++; total += amt;
+    dayMap[key] = dayMap[key] || {sales: 0, stores: {}, charge: 0, charges: {}};
+    dayMap[key].sales += amt;
+    dayMap[key].stores[short] = (dayMap[key].stores[short] || 0) + amt;
+    st.cum += amt;
+  });
+
+  // 与已有 daily 合并（保留充值列）
+  const old = {}; S.daily.forEach(d => old[d.date] = d);
+  const dates = [...new Set([...Object.keys(old), ...Object.keys(dayMap)])].sort();
+  S.daily = dates.map(d => {
+    const o = old[d] || {charge: 0, charges: {}};
+    const n = dayMap[d] || {sales: 0, stores: {}};
+    return {
+      date: d,
+      sales: n.sales || o.sales || 0,
+      charge: o.charge || 0,
+      stores: n.stores || o.stores || {},
+      charges: o.charges || {},
+    };
+  });
+  S.meta.through = dates[dates.length - 1] || S.meta.through;
+  return {hit, total, days: Object.keys(dayMap).length, miss: [...miss]};
+}
+
+/* 充值：按天×店累计 */
+function ingestCharge(body, idx) {
+  const iDate = idx('日期'), iName = idx('门店名称'), iAmt = idx('实付金额');
+  const byShort = {}; S.stores.forEach(s => byShort[s.short] = s);
+  S.stores.forEach(s => s.chg = 0);
+  const dayMap = {}; const miss = new Set();
+  let hit = 0, total = 0;
+
+  body.forEach(r => {
+    const d = String(r[iDate] || '').trim().replace(/\//g, '-');
+    const nm = String(r[iName] || '').trim();
+    const amt = parseFloat(r[iAmt]) || 0;
+    if (!/^\d{4}-\d{1,2}-\d{1,2}$/.test(d)) return;
+    const key = d.split('-').map((x, i) => i === 0 ? x : String(x).padStart(2, '0')).join('-');
+    const short = normStore(nm);
+    const st = byShort[short];
+    if (!st) { miss.add(nm); return; }
+    hit++; total += amt;
+    dayMap[key] = dayMap[key] || {sales: 0, stores: {}, charge: 0, charges: {}};
+    dayMap[key].charge += amt;
+    dayMap[key].charges[short] = (dayMap[key].charges[short] || 0) + amt;
+    st.chg += amt;
+  });
+
+  const old = {}; S.daily.forEach(d => old[d.date] = d);
+  const dates = [...new Set([...Object.keys(old), ...Object.keys(dayMap)])].sort();
+  S.daily = dates.map(d => {
+    const o = old[d] || {sales: 0, stores: {}};
+    const n = dayMap[d] || {charge: 0, charges: {}};
+    return {
+      date: d,
+      sales: o.sales || 0,
+      charge: n.charge || o.charge || 0,
+      stores: o.stores || {},
+      charges: n.charges || o.charges || {},
+    };
+  });
+  return {hit, total, days: Object.keys(dayMap).length, miss: [...miss]};
+}
+
+/* 商品销售：按 SKU / 关键词匹配到 12 组 */
+function ingestSku(body, idx) {
+  const iSku = idx('sku货号'), iName = idx('商品名称'), iAmt = idx('实收金额');
+  const iQty = idx('销售数量');
+  const acc = {}; S.skus.forEach(t => acc[t.id] = {amt: 0, qty: 0});
+  let total = 0, n = 0, hitSku = 0;
+
+  body.forEach(r => {
+    const code = String(r[iSku] || '').trim();
+    const nm = String(r[iName] || '').trim();
+    const amt = parseFloat(r[iAmt]) || 0;
+    const qty = iQty >= 0 ? (parseFloat(r[iQty]) || 0) : 0;
+    if (!code && !nm) return;
+    n++; total += amt;
+    // 与 build_followup.py 完全一致的匹配顺序
+    for (const t of S.skus) {
+      let ok;
+      if (t.kind === 'sku') {
+        ok = code === t.code;
+      } else {
+        if ((t.exclude || []).includes(code)) ok = false;
+        else if ((t.exclude_kws || []).some(k => nm.includes(k))) ok = false;
+        else ok = (t.kws || []).some(k => nm.includes(k));
+      }
+      if (ok) { acc[t.id].amt += amt; acc[t.id].qty += qty; hitSku++; break; }
+    }
+  });
+
+  S.skus.forEach(t => { t.live = acc[t.id].amt; t.liveQty = acc[t.id].qty; });
+  return {n, total, hitSku};
+}
+
+function ingestCat(body, idx) {
+  const iAmt = idx('实收金额');
+  let total = 0;
+  body.forEach(r => total += parseFloat(r[iAmt]) || 0);
+  return {n: body.length, total};
+}
+
+/* ============================================================
+   5. 交互绑定
+   ============================================================ */
+$$('.tabs button').forEach(b => b.onclick = () => {
+  $$('.tabs button').forEach(x => x.classList.remove('on'));
+  $$('.panel').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $('#p-' + b.dataset.t).classList.add('on');
+});
+
+$$('#p-st th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k;
+  if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1; }
+  renderStores();
+});
+
+$('#file').onchange = e => { if (e.target.files.length) handleFiles([...e.target.files]); };
+
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); e.stopPropagation(); drop.classList.add('over');
+}));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); e.stopPropagation(); drop.classList.remove('over');
+}));
+drop.addEventListener('drop', e => {
+  const fs = [...(e.dataTransfer?.files || [])];
+  if (fs.length) handleFiles(fs);
+});
+drop.addEventListener('click', () => $('#file').click());
+
+/* 启动 */
+renderAll();
+</script>
+</body>
+</html>

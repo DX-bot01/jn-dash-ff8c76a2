@@ -1,0 +1,401 @@
+{
+  "recharge_analysis": {
+    "total_paid": 180518.97,
+    "total_received": 187881.03,
+    "arrival_rate": 104.08,
+    "last_total_paid": 13011.8,
+    "last_total_received": 13588.2,
+    "stores": [
+      {
+        "name": "济南文贤居店",
+        "area": "二区",
+        "paid": 26183.0,
+        "received": 27417.0,
+        "arrival_rate": 104.71
+      },
+      {
+        "name": "济南绿地国际花都店",
+        "area": "二区",
+        "paid": 20796.64,
+        "received": 22203.36,
+        "arrival_rate": 106.76
+      },
+      {
+        "name": "济南天鸿万卷府店",
+        "area": "一区",
+        "paid": 15400.0,
+        "received": 15800.0,
+        "arrival_rate": 102.6
+      },
+      {
+        "name": "济南保利和塘悦色店",
+        "area": "一区",
+        "paid": 13599.58,
+        "received": 14000.42,
+        "arrival_rate": 102.95
+      },
+      {
+        "name": "济南白马南路店",
+        "area": "二区",
+        "paid": 12900.0,
+        "received": 12900.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南香溢澜庭店",
+        "area": "一区",
+        "paid": 11400.0,
+        "received": 11600.0,
+        "arrival_rate": 101.75
+      },
+      {
+        "name": "济南万科城店（一）",
+        "area": "二区",
+        "paid": 9460.23,
+        "received": 9739.77,
+        "arrival_rate": 102.95
+      },
+      {
+        "name": "济南鲁建小区店",
+        "area": "二区",
+        "paid": 8495.98,
+        "received": 9304.02,
+        "arrival_rate": 109.51
+      },
+      {
+        "name": "济南中海云著店",
+        "area": "二区",
+        "paid": 8439.1,
+        "received": 8560.9,
+        "arrival_rate": 101.44
+      },
+      {
+        "name": "济南城投伴山居店",
+        "area": "二区",
+        "paid": 8200.0,
+        "received": 8400.0,
+        "arrival_rate": 102.44
+      },
+      {
+        "name": "济南中建新悦城店",
+        "area": "一区",
+        "paid": 6488.84,
+        "received": 7511.16,
+        "arrival_rate": 115.76
+      },
+      {
+        "name": "济南梁王新城",
+        "area": "一区",
+        "paid": 6700.0,
+        "received": 6700.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南城市之星店",
+        "area": "一区",
+        "paid": 5665.2,
+        "received": 6334.8,
+        "arrival_rate": 111.82
+      },
+      {
+        "name": "济南仁华居店",
+        "area": "一区",
+        "paid": 5424.8,
+        "received": 5575.2,
+        "arrival_rate": 102.77
+      },
+      {
+        "name": "济南海信九麓府店",
+        "area": "二区",
+        "paid": 5300.0,
+        "received": 5300.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南北徐花园店",
+        "area": "二区",
+        "paid": 4900.0,
+        "received": 5100.0,
+        "arrival_rate": 104.08
+      },
+      {
+        "name": "济南天鸿万象东方店",
+        "area": "一区",
+        "paid": 3900.0,
+        "received": 3900.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南御山首府店",
+        "area": "一区",
+        "paid": 3200.0,
+        "received": 3200.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南祥泰城店",
+        "area": "一区",
+        "paid": 2000.0,
+        "received": 2000.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南中海山湖壹号店（一）",
+        "area": "一区",
+        "paid": 1600.0,
+        "received": 1600.0,
+        "arrival_rate": 100.0
+      },
+      {
+        "name": "济南御景台店",
+        "area": "一区",
+        "paid": 465.6,
+        "received": 734.4,
+        "arrival_rate": 157.73
+      }
+    ]
+  },
+  "avg_bill_trend": {
+    "dates": [
+      "06/01",
+      "06/02",
+      "06/03",
+      "06/04",
+      "06/05",
+      "06/06",
+      "06/07",
+      "06/08",
+      "06/09",
+      "06/10",
+      "06/11",
+      "06/12",
+      "06/13",
+      "06/14",
+      "06/15",
+      "06/16",
+      "06/17",
+      "06/18",
+      "06/19",
+      "06/20",
+      "06/21"
+    ],
+    "一区": [
+      13.29,
+      13.64,
+      14.38,
+      14.65,
+      15.67,
+      17.38,
+      15.57,
+      13.57,
+      13.55,
+      13.32,
+      13.92,
+      13.08,
+      13.72,
+      13.6,
+      13.47,
+      13.51,
+      12.92,
+      14.15,
+      15.63,
+      14.12,
+      14.59
+    ],
+    "二区": [
+      13.77,
+      13.7,
+      13.58,
+      13.8,
+      14.44,
+      17.48,
+      15.45,
+      13.47,
+      13.55,
+      14.02,
+      13.13,
+      13.34,
+      14.94,
+      13.69,
+      13.46,
+      13.3,
+      14.38,
+      14.52,
+      17.42,
+      15.37,
+      14.68
+    ]
+  },
+  "category_change": [
+    {
+      "name": "酒水饮料",
+      "cur_sales": 906821.11,
+      "prev_sales": 1075536.15,
+      "cur_share": 40.59,
+      "prev_share": 34.38,
+      "share_change": 6.21,
+      "growth": -15.69
+    },
+    {
+      "name": "休闲食品",
+      "cur_sales": 302632.46,
+      "prev_sales": 479657.47,
+      "cur_share": 13.54,
+      "prev_share": 15.33,
+      "share_change": -1.79,
+      "growth": -36.91
+    },
+    {
+      "name": "乳制品",
+      "cur_sales": 245573.8,
+      "prev_sales": 323030.63,
+      "cur_share": 10.99,
+      "prev_share": 10.32,
+      "share_change": 0.67,
+      "growth": -23.98
+    },
+    {
+      "name": "冻品",
+      "cur_sales": 214006.88,
+      "prev_sales": 281656.07,
+      "cur_share": 9.58,
+      "prev_share": 9.0,
+      "share_change": 0.58,
+      "growth": -24.02
+    },
+    {
+      "name": "洗化百货",
+      "cur_sales": 125075.04,
+      "prev_sales": 229301.97,
+      "cur_share": 5.6,
+      "prev_share": 7.33,
+      "share_change": -1.73,
+      "growth": -45.45
+    },
+    {
+      "name": "方便食品",
+      "cur_sales": 114383.93,
+      "prev_sales": 174650.59,
+      "cur_share": 5.12,
+      "prev_share": 5.58,
+      "share_change": -0.46,
+      "growth": -34.51
+    },
+    {
+      "name": "调味干货",
+      "cur_sales": 104938.28,
+      "prev_sales": 179360.69,
+      "cur_share": 4.7,
+      "prev_share": 5.73,
+      "share_change": -1.03,
+      "growth": -41.49
+    },
+    {
+      "name": "米面粮油",
+      "cur_sales": 74365.14,
+      "prev_sales": 119522.32,
+      "cur_share": 3.33,
+      "prev_share": 3.82,
+      "share_change": -0.49,
+      "growth": -37.78
+    },
+    {
+      "name": "烘焙",
+      "cur_sales": 45895.89,
+      "prev_sales": 71546.27,
+      "cur_share": 2.05,
+      "prev_share": 2.29,
+      "share_change": -0.24,
+      "growth": -35.85
+    },
+    {
+      "name": "蛋品",
+      "cur_sales": 41749.08,
+      "prev_sales": 146997.33,
+      "cur_share": 1.87,
+      "prev_share": 4.7,
+      "share_change": -2.83,
+      "growth": -71.6
+    },
+    {
+      "name": "低温食品",
+      "cur_sales": 20232.83,
+      "prev_sales": 23155.92,
+      "cur_share": 0.91,
+      "prev_share": 0.74,
+      "share_change": 0.17,
+      "growth": -12.62
+    },
+    {
+      "name": "香烟中类",
+      "cur_sales": 17839.0,
+      "prev_sales": 3721.0,
+      "cur_share": 0.8,
+      "prev_share": 0.12,
+      "share_change": 0.68,
+      "growth": 379.41
+    },
+    {
+      "name": "槟榔",
+      "cur_sales": 9044.26,
+      "prev_sales": 5871.43,
+      "cur_share": 0.4,
+      "prev_share": 0.19,
+      "share_change": 0.21,
+      "growth": 54.04
+    },
+    {
+      "name": "出清",
+      "cur_sales": 6243.51,
+      "prev_sales": 6281.71,
+      "cur_share": 0.28,
+      "prev_share": 0.2,
+      "share_change": 0.08,
+      "growth": -0.61
+    },
+    {
+      "name": "抖音套餐",
+      "cur_sales": 4411.65,
+      "prev_sales": 6903.24,
+      "cur_share": 0.2,
+      "prev_share": 0.22,
+      "share_change": -0.02,
+      "growth": -36.09
+    },
+    {
+      "name": "耗材",
+      "cur_sales": 1139.5,
+      "prev_sales": 1600.52,
+      "cur_share": 0.05,
+      "prev_share": 0.05,
+      "share_change": 0.0,
+      "growth": -28.8
+    },
+    {
+      "name": "设备",
+      "cur_sales": 0.0,
+      "prev_sales": 0,
+      "cur_share": 0.0,
+      "prev_share": 0.0,
+      "share_change": 0.0,
+      "growth": 0
+    }
+  ],
+  "store_health": {
+    "二区": {
+      "完成率": 59.2,
+      "客单价": 14.37,
+      "订单环比": -19.5,
+      "储值占比": 10.17,
+      "销售环比": -23.5
+    },
+    "一区": {
+      "完成率": 57.1,
+      "客单价": 14.18,
+      "订单环比": -27.2,
+      "储值占比": 6.78,
+      "销售环比": -32.7
+    }
+  },
+  "generated": "2026-06-21"
+}

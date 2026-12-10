@@ -1,6 +1,6 @@
 """
 济南仪表盘 — 一键部署到 GitHub Pages
-- 固定网址: https://dx-bot01.github.io/jinan-dashboard/
+- 固定网址: https://dx-bot01.github.io/jn-dash-ff8c76a2/
 - 通过 GitHub API 直接推送，绕过公司网络 git 限制
 """
 import base64
@@ -16,12 +16,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DATA_DIR = ROOT / "data"
-DOCS_DIR = ROOT / "docs"
+DOCS_DIR = ROOT / "docs"        # GitHub Pages 用（deploy.py 直接推送 docs/ 到仓库）
+CS_DIR = ROOT / "cs-site"       # CloudStudio 部署用（见下方 build_docs 中的说明）
 CONVERT = ROOT / "convert.py"
 INDEX = ROOT / "index.html"
 
 REPO_OWNER = "DX-bot01"
-REPO_NAME = "jinan-dashboard"
+REPO_NAME = "jn-dash-ff8c76a2"
 BRANCH = "main"
 PAGES_URL = f"https://{REPO_OWNER.lower()}.github.io/{REPO_NAME}/"
 
@@ -45,7 +46,33 @@ def find_github_token():
             return token
     except Exception:
         pass
-    # 3. git credential store
+    # 3. Windows Credential Manager (avoids hanging on git credential fill)
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            from ctypes import wintypes
+            advapi32 = ctypes.windll.advapi32
+            class _CRED(ctypes.Structure):
+                _fields_ = [
+                    ("Flags", wintypes.DWORD), ("Type", wintypes.DWORD),
+                    ("TargetName", wintypes.LPWSTR), ("Comment", wintypes.LPWSTR),
+                    ("LastWritten", wintypes.FILETIME), ("CredentialBlobSize", wintypes.DWORD),
+                    ("CredentialBlob", ctypes.POINTER(wintypes.BYTE)),
+                    ("Persist", wintypes.DWORD), ("AttributeCount", wintypes.DWORD),
+                    ("Attributes", ctypes.c_void_p), ("TargetAlias", wintypes.LPWSTR),
+                    ("UserName", wintypes.LPWSTR),
+                ]
+            pcred = ctypes.POINTER(_CRED)()
+            if advapi32.CredReadW("git:https://github.com", 1, 0, ctypes.byref(pcred)):
+                cred = pcred.contents
+                blob = ctypes.string_at(cred.CredentialBlob, cred.CredentialBlobSize)
+                token = blob.decode('utf-16-le')
+                advapi32.CredFree(pcred)
+                if token:
+                    return token
+        except Exception:
+            pass
+    # 4. git credential fill (may hang on some Windows setups)
     try:
         result = subprocess.run(
             ["git", "credential", "fill"],
@@ -107,6 +134,31 @@ def build_docs():
         else:
             print(f"  ⚠ data/{fname} 不存在")
 
+    # vendor：ECharts 本地化（2026-11-17）
+    # 原 index.html 从 cdn.jsdelivr.net 加载 ECharts，国内常被墙 → 图表全空、
+    # 「时段对比」看起来消失。改同源 vendor/ 后必须把 JS 一起发布。
+    vendor_src = ROOT / "vendor" / "echarts.min.js"
+    if vendor_src.exists():
+        docs_vendor = DOCS_DIR / "vendor"
+        docs_vendor.mkdir(exist_ok=True)
+        shutil.copy2(vendor_src, docs_vendor / "echarts.min.js")
+        print(f"  ✓ vendor/echarts.min.js ({vendor_src.stat().st_size/1024:.1f} KB)")
+    else:
+        print("  ⚠ vendor/echarts.min.js 不存在 —— 线上图表会依赖 CDN，国内可能空白！")
+        print("     补：mkdir -p vendor && curl -sL "
+              "https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js "
+              "-o vendor/echarts.min.js")
+
+    # 同步一份到 cs-site/，供 CloudStudio 部署使用
+    # ⚠️ 2026-09-23：docs/ 路径在 CloudStudio 部署工具中已失效
+    #    （工具内部把该路径映射到已挂掉的旧沙箱 → 持续 upload failed 400；
+    #      同一批文件换到 cs-site/ 路径即一次部署成功）
+    #    故 CloudStudio 一律部署 cs-site/，内容与 docs/ 保持完全一致
+    if CS_DIR.exists():
+        shutil.rmtree(CS_DIR)
+    shutil.copytree(DOCS_DIR, CS_DIR)
+    print(f"  ✓ 已同步 → cs-site/（CloudStudio 部署专用）")
+
 
 def read_file_b64(filepath: Path):
     """读取文件并返回 base64"""
@@ -138,7 +190,7 @@ def deploy_github(token):
     for root, dirs, files in os.walk(DOCS_DIR):
         for fname in files:
             fpath = Path(root) / fname
-            rel_path = str(fpath.relative_to(DOCS_DIR)).replace("\\", "/")
+            rel_path = "docs/" + str(fpath.relative_to(DOCS_DIR)).replace("\\", "/")
 
             content_b64 = read_file_b64(fpath)
             blob = github_api("POST", "/git/blobs", token=token, data={

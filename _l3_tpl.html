@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>济南11月 三级类别两周对比 · 11.02-11.08 vs 11.09-11.15</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b13;--card:rgba(17,26,42,.66);--line:rgba(148,163,184,.16);
+  --txt:#dbe4f0;--dim:#8fa3bb;--dim2:#6b7f96;
+  --cy:#22d3ee;--bl:#60a5fa;--pu:#a78bfa;--gn:#34d399;--rd:#fb7185;--am:#fbbf24;
+}
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 600px at 8% -10%,rgba(34,211,238,.13),transparent 60%),
+                   radial-gradient(900px 500px at 92% 4%,rgba(167,139,250,.11),transparent 58%);
+  background-attachment:fixed;padding:0 0 70px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ---------- header ---------- */
+.hd{position:relative;padding:44px 0 26px;margin-bottom:8px}
+.hd:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,#22d3ee,#a78bfa,#60a5fa,transparent)}
+.hd h1{font-size:28px;font-weight:800;letter-spacing:.4px;
+  background:linear-gradient(96deg,#e0f7ff,#7dd3fc 42%,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .sub{margin-top:8px;font-size:13.5px;color:var(--dim)}
+.hd .meta{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap}
+.hd .meta span{padding:5px 13px;border-radius:20px;background:rgba(148,163,184,.12);
+  border:1px solid rgba(148,163,184,.2);color:#c7d5e8;font-size:12.5px}
+.hd .meta span em{font-style:normal;color:var(--cy);font-weight:700}
+
+/* ---------- section ---------- */
+h2{font-size:18px;margin:40px 0 14px;padding-left:13px;border-left:3px solid var(--cy);
+  color:#e6f3ff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .en{font-size:10.5px;color:#5f7288;font-weight:400;letter-spacing:1.3px}
+h2 .tagx{font-size:11px;padding:2px 10px;border-radius:20px;font-weight:700;
+  background:rgba(34,211,238,.15);color:#67e8f9;border:1px solid rgba(34,211,238,.3)}
+
+/* ---------- KPI ---------- */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px}
+@media(max-width:860px){.kpi{grid-template-columns:repeat(2,1fr)}}
+.kp{position:relative;border-radius:16px;padding:18px 20px;overflow:hidden;
+  background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);
+  transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .28s,box-shadow .28s}
+.kp:before{content:"";position:absolute;left:0;right:0;top:0;height:2px}
+.kp.c1:before{background:linear-gradient(90deg,#22d3ee,#60a5fa)}
+.kp.c2:before{background:linear-gradient(90deg,#34d399,#22d3ee)}
+.kp.c3:before{background:linear-gradient(90deg,#a78bfa,#fb7185)}
+.kp.c4:before{background:linear-gradient(90deg,#fbbf24,#fb7185)}
+.kp:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.4);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.kp .k{font-size:12.5px;color:var(--dim)}
+.kp .v{font-size:27px;font-weight:800;margin:6px 0 4px;letter-spacing:-.6px;
+  font-variant-numeric:tabular-nums;color:#7dd3fc;text-shadow:0 0 20px rgba(34,211,238,.4)}
+.kp .v .sm{font-size:14px;color:var(--dim);font-weight:600}
+.kp .n{font-size:12.5px;color:var(--dim)}
+.kp .n b{color:#e2e8f0}
+
+/* ---------- 结论条 ---------- */
+.take{margin:20px 0 4px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(120deg,rgba(34,211,238,.1),rgba(167,139,250,.07));
+  border:1px solid rgba(34,211,238,.26)}
+.take h3{font-size:14px;color:#7dd3fc;margin-bottom:9px;letter-spacing:.3px}
+.take ol{margin-left:18px;font-size:13.5px;color:#c7d5e8}
+.take li{margin:6px 0}
+.take li b{color:#fff}
+.take .hl{color:#fcd34d;font-weight:700}
+.take .bad{color:#fb7185;font-weight:700}
+.take .good{color:#34d399;font-weight:700}
+
+/* ---------- 提示 ---------- */
+.note{padding:13px 17px;border-radius:12px;font-size:13px;margin:14px 0;
+  background:rgba(251,191,36,.075);border:1px solid rgba(251,191,36,.28);color:#fcd34d}
+.note b{color:#fbbf24}
+.note.blue{background:rgba(96,165,250,.075);border-color:rgba(96,165,250,.26);color:#a9c4dc}
+.note.blue b{color:#93c5fd}
+
+/* ---------- 表 ---------- */
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--line);
+  background:rgba(13,20,33,.55);backdrop-filter:blur(10px);margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:12.8px;min-width:860px}
+thead th{position:sticky;top:0;z-index:2;background:#0f1a2b;padding:11px 10px;
+  font-weight:700;color:#9fb3cc;font-size:11.8px;text-align:right;white-space:nowrap;
+  border-bottom:1px solid rgba(148,163,184,.24)}
+thead th:first-child{text-align:left;padding-left:16px}
+tbody td{padding:9px 10px;border-bottom:1px solid rgba(148,163,184,.09);
+  text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:#c3d2e5}
+tbody td.nm{text-align:left;padding-left:16px;color:#e2e8f0;font-weight:600}
+tbody td.sub{padding-left:34px;font-weight:400;color:#9fb3cc}
+tbody tr:hover{background:rgba(34,211,238,.055)}
+tr.grp{background:rgba(34,211,238,.085)}
+tr.grp td{font-weight:800;color:#7dd3fc;border-top:1px solid rgba(34,211,238,.24)}
+tr.grp:hover{background:rgba(34,211,238,.13)}
+.num.up{color:#34d399}.num.dn{color:#fb7185}.num.flat{color:#8fa3bb}
+.num.new{color:#a78bfa;font-size:11.5px}
+tfoot td{padding:12px 10px;font-weight:800;background:#0f1a2b;color:#7dd3fc;
+  border-top:2px solid rgba(34,211,238,.3);font-variant-numeric:tabular-nums}
+tfoot td:first-child{text-align:left;padding-left:16px}
+
+/* ---------- 榜单 ---------- */
+.ranks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:800px){.ranks{grid-template-columns:1fr}}
+.rank-box{border-radius:14px;border:1px solid var(--line);background:rgba(13,20,33,.55);
+  padding:16px 18px;backdrop-filter:blur(10px)}
+.rank-box h4{font-size:13.5px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.rank-box h4 .dot{width:7px;height:7px;border-radius:50%}
+.rank-box.up h4{color:#34d399}.rank-box.up h4 .dot{background:#34d399;box-shadow:0 0 10px #34d399}
+.rank-box.dn h4{color:#fb7185}.rank-box.dn h4 .dot{background:#fb7185;box-shadow:0 0 10px #fb7185}
+.rk{display:flex;justify-content:space-between;align-items:center;padding:8px 0;
+  border-bottom:1px dashed rgba(148,163,184,.11)}
+.rk:last-child{border-bottom:none}
+.rk-n{font-size:12.8px;color:#dbe4f0;font-weight:600}
+.rk-s{font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums;margin-top:2px}
+.rk-r{text-align:right}
+.rk-v{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rk-v.up{color:#34d399}.rk-v.dn{color:#fb7185}
+.rk-w{font-size:11.5px;color:var(--dim2);font-variant-numeric:tabular-nums;margin-top:2px}
+
+/* ---------- 预警 ---------- */
+.warn-box{border-radius:14px;border:1px solid rgba(251,191,36,.3);
+  background:rgba(251,191,36,.06);padding:15px 18px;margin-top:14px}
+.warn-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:9px 0;border-bottom:1px dashed rgba(251,191,36,.18);font-size:12.8px;flex-wrap:wrap}
+.warn-row:last-child{border-bottom:none}
+.w-n{color:#e2e8f0;font-weight:600}
+.w-v{font-variant-numeric:tabular-nums;font-weight:700}
+.w-v.dn{color:#fb7185}
+.w-a{color:var(--dim2);font-variant-numeric:tabular-nums;font-size:12px}
+
+/* ---------- chart ---------- */
+.chart{height:250px;margin-top:16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(13,20,33,.5);padding:8px}
+
+/* ---------- actions ---------- */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.acts{grid-template-columns:1fr}}
+.act{border-radius:14px;padding:16px 18px;border:1px solid var(--line);
+  background:rgba(13,20,33,.55);border-left:3px solid var(--cy)}
+.act.mid{border-left-color:var(--am)}
+.act.low{border-left-color:var(--rd)}
+.act .t{font-size:13.5px;font-weight:700;color:#e6f3ff;margin-bottom:7px}
+.act .b{font-size:12.8px;color:#a9bcd2;line-height:1.7}
+.act .b b{color:#fff}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.8px;color:#5f7288;text-align:center;line-height:1.9}
+@media print{
+  body{background:#fff;color:#111;background-image:none}
+  .hd h1{color:#1F3864;-webkit-text-fill-color:#1F3864}
+  .kp,.tw,.rank-box,.warn-box,.act,.chart{background:#fff;border-color:#d5dce6}
+  thead th{background:#f2f5f9;color:#1F3864}
+  tfoot td{background:#f2f5f9;color:#1F3864}
+  tbody td{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hd">
+    <h1>济南区域 · 三级类别两周对比</h1>
+    <div class="sub">11 月第 45 周（11.02–11.08） vs 第 46 周（11.09–11.15） ｜ 数据源：ERP《门店毛利率分析》 ｜ 31 家门店合计</div>
+    <div class="meta">
+      <span>对比区间 <em>2026-11-02 ~ 11-15</em></span>
+      <span>三级类别 <em>@@l3_n@@</em> 个 / 二级 <em>@@l2_n@@</em> 个</span>
+      <span>含 <em>毛利额 / 毛利率</em> 维度</span>
+    </div>
+  </div>
+
+  <!-- ============ 结论 ============ -->
+  <div class="take">
+    <h3>一句话结论</h3>
+    <ol>
+      <li>总实收 <b>@@t2@@</b> 元，环比 <span class="good">@@tchg@@</span>（+@@twchg@@ 元）——<b>账面上是涨的</b>。</li>
+      <li>但这个涨幅 <span class="hl">有 37.8% 是一笔单日大单</span>：<b>@@bulk_store@@ @@bulk_date@@</b> 单日实收 ¥@@bulk_amt@@、@@bulk_qty@@ 件、却只有 <b>@@bulk_orders@@ 单</b>，客单价从常态 ¥@@bulk_med@@ 飙到 <b>¥@@bulk_ticket@@（@@bulk_ratio@@ 倍）</b>，虚增约 <b>¥@@bulk_excess@@</b>。<b>剔除后大盘只有 @@all_chg_adj@@</b>，不是 +2.33%。</li>
+      <li>毛利率 <b>@@rm1@@ → @@rm2@@</b>（@@rchg@@），<span class="bad">增收不增利</span>。拆开后 <b>93% 是结构问题</b>（−0.0883pp）而非价格问题（−0.0068pp）。</li>
+      <li>结构问题的根源是<b>季节换挡</b>：啤酒 −11,272 元（毛利率 16.22%）退场，碳酸饮料 +12,278 元（毛利率 9.95%→8.11%）补位——<b>用低毛利品类接替高毛利品类</b>。</li>
+      <li>碳酸饮料那个 <b>@@cy_chg@@</b> 也基本是虚的：剔除这笔大单后只剩 <b>@@cy_chg_adj@@</b>，与大盘同步，<span class="hl">别把它当成增长亮点汇报</span>。</li>
+      <li>真正在长的是<b>高毛利即食类</b>：糖巧 +3,651（21.25%）、调味品 +3,647（16.47%）、饼干糕点 +3,080（20.55%）、热煎烤类 +1,822（31.03%）。<b>这条线才是毛利率的解药</b>，且无大单干扰。</li>
+      <li>要盯的滑坡：<b>速冻米面制品 −2,821（−13.8%）</b>、<b>米面杂粮 −2,453（−6.4%）</b>、<b>冰品 −1,286（−13.2%）</b>、火锅丸子 −1,154，冻品系整体 @@l2_frozen_chg@@。</li>
+    </ol>
+  </div>
+
+  <!-- ============ 总盘 ============ -->
+  <h2>一、总盘两周对比 <span class="en">TOTAL COMPARISON</span> <span class="tagx">7 天对齐</span></h2>
+  <div class="kpi">
+    <div class="kp c1"><div class="k">实收金额（W45 → W46）</div>
+      <div class="v">@@t2@@</div>
+      <div class="n">上周 @@t1@@ ｜ <b class="up">@@tchg@@</b></div></div>
+    <div class="kp c2"><div class="k">毛利额</div>
+      <div class="v">@@g2@@</div>
+      <div class="n">上周 @@g1@@ ｜ <b>@@gchg@@ 元</b></div></div>
+    <div class="kp c3"><div class="k">综合毛利率</div>
+      <div class="v">@@rm2@@</div>
+      <div class="n">上周 @@rm1@@ ｜ <b>@@rchg@@</b></div></div>
+    <div class="kp c4"><div class="k">销售数量</div>
+      <div class="v">@@q2@@ <span class="sm">件</span></div>
+      <div class="n">上周 @@q1@@ ｜ <b>@@qchg@@</b></div></div>
+  </div>
+
+  <div class="note">
+    <b>⚠️ 这笔大单已确认到店：</b>
+    <b>@@bulk_store@@ @@bulk_date@@</b> —— 当日实收 <b>¥@@bulk_amt@@</b>、销量 <b>@@bulk_qty@@ 件</b>、订单仅 <b>@@bulk_orders@@ 单</b>（平日 170–220 单，当天反而更少）、客单价 <b>¥@@bulk_ticket@@</b>（中位 ¥@@bulk_med@@，<b>@@bulk_ratio@@ 倍</b>）、件均价 ¥@@bulk_unit@@（该店平时 ¥@@bulk_unit_med@@）。
+    <b>订单没涨、客单暴涨 = 单笔/少数几笔大宗采购，不是客流</b>，占当日碳酸饮料实收的 @@bulk_share_day@@。
+    <br><b>另有重复发生迹象：</b>11/16 再现两笔（春华居 ¥13,567、狮子张 ¥7,404），会直接抬高下周报表口径。
+  </div>
+
+  <div class="chart" id="dayChart"></div>
+
+  <!-- ============ 二级 ============ -->
+  <h2>二、二级类别对比（17 个） <span class="en">LEVEL-2</span></h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>二级类别</th><th>W45 实收</th><th>W46 实收</th><th>环比</th>
+        <th>W45 占比</th><th>W46 占比</th><th>占比变化</th>
+        <th>W45 毛利</th><th>W46 毛利</th><th>毛利变化</th>
+        <th>W45 毛利率</th><th>W46 毛利率</th><th>毛利率变化</th>
+      </tr></thead>
+      <tbody>@@TR_L2@@</tbody>
+    </table>
+  </div>
+  <div class="note blue">
+    <b>读法：</b>酒水饮料占 32.61% 是绝对大盘，但它毛利率只有 14.11% 且<b>还在降</b>（−0.35pp）。真正撑住毛利率的是休闲食品（20.46%，+4.83%）、调味干货（16.47%，+7.46%）、洗化百货（16.01%，+0.66pp）。
+  </div>
+
+  <!-- ============ 三级 ============ -->
+  <h2>三、三级类别明细（49 个，按二级分组） <span class="en">LEVEL-3 DETAIL</span></h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>三级类别</th><th>W45 实收</th><th>W46 实收</th><th>环比</th>
+        <th>W45 占比</th><th>W46 占比</th><th>占比变化</th>
+        <th>毛利变化</th><th>W46 毛利率</th><th>毛利率变化</th>
+      </tr></thead>
+      <tbody>@@TR_L3@@</tbody>
+    </table>
+  </div>
+
+  <!-- ============ 榜单 ============ -->
+  <h2>四、增量 Top / 拖累 Top <span class="en">CONTRIBUTORS</span></h2>
+  <div class="ranks">
+    <div class="rank-box up">
+      <h4><span class="dot"></span>增量贡献 Top 8（金额口径）</h4>
+      @@top_up@@
+    </div>
+    <div class="rank-box dn">
+      <h4><span class="dot"></span>拖累 Top 8（金额口径）</h4>
+      @@top_dn@@
+    </div>
+  </div>
+
+  <div class="note">
+    <b>最值得警惕的一对：</b>碳酸饮料 +12,278 与啤酒 −11,272 几乎完全对冲（净 +1,006）。
+    <b>但碳酸毛利率 8.11% 只有啤酒 16.85% 的一半</b> —— 卖得一样多，赚的钱少一半。这是 11 月换季最典型的"假增长"。
+    <br><b>更要注意：</b>碳酸这 +12,278 里有 <b>¥@@bulk_excess@@ 来自 @@bulk_store@@ 一笔大单</b>（占 78%），
+    剔除后碳酸只剩 <b>@@cy_chg_adj@@</b>。真正干净的增量在右侧榜单的第 2–4 名：糖巧、调味品、饼干糕点。
+  </div>
+
+  <!-- ============ 毛利率预警 ============ -->
+  <h2>五、毛利率恶化预警（大额品类，降幅 &gt; 0.5pp） <span class="en">MARGIN ALERT</span></h2>
+  <div class="warn-box">
+    @@gp_warn@@
+  </div>
+  <div class="note blue">
+    <b>归因结论：</b>整体毛利率 @@rchg@@ 中，<b>结构效应 −0.0883pp（占 93%）</b>、<b>内部效应 −0.0068pp（占 7%）</b>。
+    说明问题不在"降价卖"，而在"<b>卖的东西变了</b>"——高毛利品类退场、低毛利品类补位。补法只有两个：拉回高毛利品类占比，或抬高现有品类的毛利结构。
+  </div>
+
+  <!-- ============ 动作 ============ -->
+  <h2>六、本周动作建议 <span class="en">ACTIONS</span></h2>
+  <div class="acts">
+    <div class="act">
+      <div class="t">🔴 立刻查：碳酸大单是谁、为什么</div>
+      <div class="b">11/10、11/16 两天各 1.4 万、毛利率 4.3%。<b>连做两次说明是常规动作</b>。要确认：是团购批发？还是清临期？如果是清临期，正确做法是<b>控制量</b>并搭配高毛利关联品；如果是固定团购，应<b>重谈价格</b>，4.41% 基本等于白干（还不含人工水电）。</div>
+    </div>
+    <div class="act mid">
+      <div class="t">🟠 冻品系整体止跌</div>
+      <div class="b">速冻米面 −13.8%、火锅丸子 −7.0%、冰品 −13.2%，冻品大类 @@l2_frozen_chg@@。入冬本该是冻品旺季，<b>这个跌幅不正常</b>。优先查：库存深度、陈列位是否被换、是否缺主推 SKU。</div>
+    </div>
+    <div class="act low">
+      <div class="t">🟢 放大高毛利即食</div>
+      <div class="b">热煎烤类毛利率 <b>31.03%</b>（全品类最高），本周 +11.6%；短保面包 15.93%、+9.6%；糖巧 21.25%、+12.2%。<b>这三类每多做 1 万，相当于碳酸饮料做 3.5 万</b>。把它做成主推位和话术，是拉升整体毛利率最快的一条路。</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    济南区域运营部 ｜ 数据区间 2026-11-02 ~ 2026-11-15（各 7 天） ｜ 31 家门店<br>
+    同比口径：本周 vs 上周自然周；占比 = 该品类实收 ÷ 当期全品类实收；毛利率 = 毛利金额 ÷ 实收金额<br>
+    数据源：ERP《门店毛利率分析》导出（日期 × 二级类别 × 三级类别）｜ 合计与客单分析报表完全一致（¥2,455,843.99）
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var raw = @@day_json@@;
+  var el = document.getElementById('dayChart');
+  if(!el || !window.echarts) return;
+  var ch = echarts.init(el,null,{renderer:'canvas'});
+  var shortDays = raw.days.map(function(d){return d.slice(5).replace('-','/');});
+  ch.setOption({
+    backgroundColor:'transparent',
+    grid:{left:56,right:22,top:34,bottom:30},
+    tooltip:{trigger:'axis',backgroundColor:'rgba(15,26,43,.95)',borderColor:'rgba(34,211,238,.35)',
+      textStyle:{color:'#dbe4f0',fontSize:12},
+      formatter:function(p){return p[0].axisValue+'<br/>实收 <b>'+p[0].value.toLocaleString()+'</b> 元';}},
+    xAxis:{type:'category',data:shortDays,axisLine:{lineStyle:{color:'rgba(148,163,184,.28)'}},
+      axisLabel:{color:'#8fa3bb',fontSize:10.5,interval:0,rotate:0}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'rgba(148,163,184,.09)'}},
+      axisLabel:{color:'#6b7f96',fontSize:10.5,formatter:function(v){return (v/10000).toFixed(0)+'万';}}},
+    series:[{
+      type:'line',data:raw.v,smooth:true,symbol:'circle',symbolSize:6,
+      lineStyle:{width:2.6,color:'#22d3ee',shadowColor:'rgba(34,211,238,.5)',shadowBlur:14},
+      itemStyle:{color:'#22d3ee',borderColor:'#070b13',borderWidth:2},
+      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[
+        {offset:0,color:'rgba(34,211,238,.3)'},{offset:1,color:'rgba(34,211,238,0)'}])},
+      markArea:{silent:true,itemStyle:{color:'rgba(251,113,133,.1)'},
+        label:{color:'#fb7185',fontSize:10,position:'insideTop'},
+        data:[[{xAxis:shortDays[8],name:'W46'},{xAxis:shortDays[shortDays.length-1]}]]}
+    }]
+  });
+  window.addEventListener('resize',function(){ch.resize();});
+});
+</script>
+</body>
+</html>

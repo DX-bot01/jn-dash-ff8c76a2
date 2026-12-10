@@ -1,0 +1,1744 @@
+{
+  "date": "2026-09-06",
+  "compare_date": "2026-08-30",
+  "is_month": false,
+  "total_sales": 173367.26,
+  "last_period_sales": 204205.46,
+  "target_amount": 163632.32,
+  "sprint_amount": 175422.25,
+  "avg_bill": 13.64,
+  "last_period_avg_bill": 15.4,
+  "total_customers": 12710,
+  "achieved_stores": 25,
+  "last_period_achieved": 28,
+  "sprint_achieved": 25,
+  "last_sprint_achieved": 0,
+  "total_stores": 30,
+  "active_total_stores": 30,
+  "month_target": 4908969.48,
+  "month_sprint_target": 5262667.69,
+  "month_completed": 930424.49,
+  "month_remaining_days": 24,
+  "stores": [
+    {
+      "name": "济南城投伴山居店",
+      "area": "四区",
+      "sales": 6954.96,
+      "target": 6436.73,
+      "sprint": 6951.66,
+      "customers": 632,
+      "avg_bill": 11.0,
+      "prev_rank": 1,
+      "last_sales": 6749.91,
+      "last_orders": 562,
+      "last_avg_bill": 12.01,
+      "recharge": 200.0,
+      "last_recharge": 100.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南万科城店（一）",
+      "area": "四区",
+      "sales": 7840.36,
+      "target": 7179.78,
+      "sprint": 7754.17,
+      "customers": 669,
+      "avg_bill": 11.72,
+      "prev_rank": 2,
+      "last_sales": 8623.46,
+      "last_orders": 656,
+      "last_avg_bill": 13.15,
+      "recharge": 300.0,
+      "last_recharge": 700.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南白马南路店",
+      "area": "一区",
+      "sales": 8354.52,
+      "target": 8775.21,
+      "sprint": 9477.23,
+      "customers": 642,
+      "avg_bill": 13.01,
+      "prev_rank": 3,
+      "last_sales": 10821.96,
+      "last_orders": 734,
+      "last_avg_bill": 14.74,
+      "recharge": 100.0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "📉 环比下滑",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南文庄新居店",
+      "area": "一区",
+      "sales": 9882.82,
+      "target": 9596.42,
+      "sprint": 10364.13,
+      "customers": 722,
+      "avg_bill": 13.69,
+      "prev_rank": 4,
+      "last_sales": 12492.89,
+      "last_orders": 672,
+      "last_avg_bill": 18.59,
+      "recharge": 0,
+      "last_recharge": 300.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "📉 环比下滑",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南伟东新都店",
+      "area": "一区",
+      "sales": 2716.93,
+      "target": 4064.52,
+      "sprint": 4064.52,
+      "customers": 200,
+      "avg_bill": 13.58,
+      "prev_rank": 5,
+      "last_sales": 4372.07,
+      "last_orders": 254,
+      "last_avg_bill": 17.21,
+      "recharge": 0,
+      "last_recharge": 52.63,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "📉 环比大跌",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南文贤居店（一）",
+      "area": "一区",
+      "sales": 3850.84,
+      "target": 3479.67,
+      "sprint": 3758.04,
+      "customers": 245,
+      "avg_bill": 15.72,
+      "prev_rank": 6,
+      "last_sales": 4106.79,
+      "last_orders": 263,
+      "last_avg_bill": 15.62,
+      "recharge": 100.0,
+      "last_recharge": 400.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南狮子张店",
+      "area": "二区",
+      "sales": 3044.61,
+      "target": 3649.71,
+      "sprint": 3941.68,
+      "customers": 230,
+      "avg_bill": 13.24,
+      "prev_rank": 7,
+      "last_sales": 3695.76,
+      "last_orders": 220,
+      "last_avg_bill": 16.8,
+      "recharge": 100.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟡 需要提速",
+        "📉 环比下滑"
+      ]
+    },
+    {
+      "name": "济南海信九麓府店（一）",
+      "area": "一区",
+      "sales": 6818.54,
+      "target": 5441.15,
+      "sprint": 5876.44,
+      "customers": 508,
+      "avg_bill": 13.42,
+      "prev_rank": 8,
+      "last_sales": 6962.16,
+      "last_orders": 440,
+      "last_avg_bill": 15.82,
+      "recharge": 0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南梁王新城",
+      "area": "三区",
+      "sales": 8859.42,
+      "target": 7452.45,
+      "sprint": 8048.64,
+      "customers": 565,
+      "avg_bill": 15.68,
+      "prev_rank": 9,
+      "last_sales": 8707.64,
+      "last_orders": 509,
+      "last_avg_bill": 17.11,
+      "recharge": 400.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南保利和塘悦色店",
+      "area": "三区",
+      "sales": 5476.63,
+      "target": 4560.75,
+      "sprint": 4925.61,
+      "customers": 399,
+      "avg_bill": 13.73,
+      "prev_rank": 10,
+      "last_sales": 5765.46,
+      "last_orders": 435,
+      "last_avg_bill": 13.25,
+      "recharge": 200.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南御山首府店",
+      "area": "二区",
+      "sales": 8064.52,
+      "target": 6824.25,
+      "sprint": 7370.19,
+      "customers": 546,
+      "avg_bill": 14.77,
+      "prev_rank": 11,
+      "last_sales": 7662.5,
+      "last_orders": 500,
+      "last_avg_bill": 15.32,
+      "recharge": 200.0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南天鸿万象东方店",
+      "area": "三区",
+      "sales": 5465.16,
+      "target": 4346.51,
+      "sprint": 4694.23,
+      "customers": 443,
+      "avg_bill": 12.34,
+      "prev_rank": 12,
+      "last_sales": 5084.98,
+      "last_orders": 424,
+      "last_avg_bill": 11.99,
+      "recharge": 500.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南中建新悦城店",
+      "area": "三区",
+      "sales": 5038.93,
+      "target": 5172.62,
+      "sprint": 5586.43,
+      "customers": 326,
+      "avg_bill": 15.46,
+      "prev_rank": 13,
+      "last_sales": 6028.69,
+      "last_orders": 386,
+      "last_avg_bill": 15.62,
+      "recharge": 200.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "📉 环比下滑"
+      ]
+    },
+    {
+      "name": "济南北徐花园店",
+      "area": "二区",
+      "sales": 3006.2,
+      "target": 3778.37,
+      "sprint": 4080.64,
+      "customers": 189,
+      "avg_bill": 15.91,
+      "prev_rank": 14,
+      "last_sales": 3255.52,
+      "last_orders": 198,
+      "last_avg_bill": 16.44,
+      "recharge": 200.0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟡 需要提速"
+      ]
+    },
+    {
+      "name": "济南祝甸东方花园店",
+      "area": "四区",
+      "sales": 5574.1,
+      "target": 3643.94,
+      "sprint": 3935.46,
+      "customers": 355,
+      "avg_bill": 15.7,
+      "prev_rank": 15,
+      "last_sales": 4445.36,
+      "last_orders": 322,
+      "last_avg_bill": 13.81,
+      "recharge": 400.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南香溢紫郡店",
+      "area": "三区",
+      "sales": 7872.13,
+      "target": 7399.12,
+      "sprint": 7991.05,
+      "customers": 567,
+      "avg_bill": 13.88,
+      "prev_rank": 16,
+      "last_sales": 8608.78,
+      "last_orders": 592,
+      "last_avg_bill": 14.54,
+      "recharge": 300.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南春华居店",
+      "area": "二区",
+      "sales": 5064.5,
+      "target": 5171.73,
+      "sprint": 5585.47,
+      "customers": 406,
+      "avg_bill": 12.47,
+      "prev_rank": 17,
+      "last_sales": 5047.48,
+      "last_orders": 357,
+      "last_avg_bill": 14.14,
+      "recharge": 0,
+      "last_recharge": 1100.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南中海山湖壹号店（一）",
+      "area": "二区",
+      "sales": 7925.68,
+      "target": 6357.99,
+      "sprint": 6866.63,
+      "customers": 550,
+      "avg_bill": 14.41,
+      "prev_rank": 18,
+      "last_sales": 7776.56,
+      "last_orders": 546,
+      "last_avg_bill": 14.24,
+      "recharge": 600.0,
+      "last_recharge": 1200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南香溢澜庭店（一）",
+      "area": "三区",
+      "sales": 6395.79,
+      "target": 5426.49,
+      "sprint": 5860.61,
+      "customers": 545,
+      "avg_bill": 11.74,
+      "prev_rank": 19,
+      "last_sales": 7159.69,
+      "last_orders": 599,
+      "last_avg_bill": 11.95,
+      "recharge": 200.0,
+      "last_recharge": 1900.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南市南全福店",
+      "area": "四区",
+      "sales": 7587.65,
+      "target": 7070.76,
+      "sprint": 7636.42,
+      "customers": 514,
+      "avg_bill": 14.76,
+      "prev_rank": 20,
+      "last_sales": 7494.32,
+      "last_orders": 521,
+      "last_avg_bill": 14.38,
+      "recharge": 100.0,
+      "last_recharge": 1700.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南中海云著店（一）",
+      "area": "二区",
+      "sales": 4330.69,
+      "target": 4101.51,
+      "sprint": 4429.64,
+      "customers": 342,
+      "avg_bill": 12.66,
+      "prev_rank": 21,
+      "last_sales": 4753.7,
+      "last_orders": 349,
+      "last_avg_bill": 13.62,
+      "recharge": 100.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南仁华居店（一）",
+      "area": "二区",
+      "sales": 5137.96,
+      "target": 4410.56,
+      "sprint": 4763.41,
+      "customers": 314,
+      "avg_bill": 16.36,
+      "prev_rank": 22,
+      "last_sales": 5599.65,
+      "last_orders": 341,
+      "last_avg_bill": 16.42,
+      "recharge": 500.0,
+      "last_recharge": 300.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南祥泰城店（一）",
+      "area": "四区",
+      "sales": 4842.8,
+      "target": 4056.29,
+      "sprint": 4380.79,
+      "customers": 384,
+      "avg_bill": 12.61,
+      "prev_rank": 23,
+      "last_sales": 4452.03,
+      "last_orders": 368,
+      "last_avg_bill": 12.1,
+      "recharge": 100.0,
+      "last_recharge": 1300.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南锦绣泉城店",
+      "area": "四区",
+      "sales": 7129.27,
+      "target": 4064.52,
+      "sprint": 4064.52,
+      "customers": 481,
+      "avg_bill": 14.82,
+      "prev_rank": 24,
+      "last_sales": 27980.09,
+      "last_orders": 1055,
+      "last_avg_bill": 26.52,
+      "recharge": 0,
+      "last_recharge": 5700.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "📉 环比大跌",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南御景台店（一）",
+      "area": "二区",
+      "sales": 4513.48,
+      "target": 3602.0,
+      "sprint": 3890.16,
+      "customers": 375,
+      "avg_bill": 12.04,
+      "prev_rank": 25,
+      "last_sales": 4369.78,
+      "last_orders": 333,
+      "last_avg_bill": 13.12,
+      "recharge": 0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南天鸿万卷府店（一）",
+      "area": "三区",
+      "sales": 7390.98,
+      "target": 5877.12,
+      "sprint": 6347.29,
+      "customers": 505,
+      "avg_bill": 14.64,
+      "prev_rank": 26,
+      "last_sales": 7151.23,
+      "last_orders": 498,
+      "last_avg_bill": 14.36,
+      "recharge": 400.0,
+      "last_recharge": 1200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南绿地国际花都店",
+      "area": "一区",
+      "sales": 7241.87,
+      "target": 6636.33,
+      "sprint": 7167.23,
+      "customers": 514,
+      "avg_bill": 14.09,
+      "prev_rank": 27,
+      "last_sales": 7448.31,
+      "last_orders": 573,
+      "last_avg_bill": 13.0,
+      "recharge": 400.0,
+      "last_recharge": 1000.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南鲁建小区店",
+      "area": "一区",
+      "sales": 6985.92,
+      "target": 6926.78,
+      "sprint": 7480.92,
+      "customers": 542,
+      "avg_bill": 12.89,
+      "prev_rank": 28,
+      "last_sales": 7588.69,
+      "last_orders": 552,
+      "last_avg_bill": 13.75,
+      "recharge": 100.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南袁柳小区店",
+      "area": "一区",
+      "sales": 0,
+      "target": 4064.52,
+      "sprint": 4064.52,
+      "customers": 0,
+      "avg_bill": 0,
+      "prev_rank": 29,
+      "last_sales": 0,
+      "last_orders": 0,
+      "last_avg_bill": 0,
+      "recharge": 0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🔴 完成率<50%，紧急跟进",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南泰悦赫府店",
+      "area": "四区",
+      "sales": 0,
+      "target": 4064.52,
+      "sprint": 4064.52,
+      "customers": 0,
+      "avg_bill": 0,
+      "prev_rank": 30,
+      "last_sales": 0,
+      "last_orders": 0,
+      "last_avg_bill": 0,
+      "recharge": 0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🔴 完成率<50%，紧急跟进",
+        "储值转化弱"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "name": "一区",
+      "manager": "刘志远",
+      "color": "#4F46E5",
+      "sales": 45851.44,
+      "stores": 8,
+      "active_stores": 8,
+      "target": 48984.6,
+      "sprint_target": 52253.02999999999,
+      "last_sales": 53792.87
+    },
+    {
+      "name": "二区",
+      "manager": "古子箴",
+      "color": "#0891B2",
+      "sales": 41087.64,
+      "stores": 8,
+      "active_stores": 8,
+      "target": 37896.119999999995,
+      "sprint_target": 40927.82000000001,
+      "last_sales": 42160.95
+    },
+    {
+      "name": "三区",
+      "manager": "高硕",
+      "color": "#0D9488",
+      "sales": 46499.04,
+      "stores": 7,
+      "active_stores": 7,
+      "target": 40235.060000000005,
+      "sprint_target": 43453.86,
+      "last_sales": 48506.47
+    },
+    {
+      "name": "四区",
+      "manager": "张韩",
+      "color": "#DC2626",
+      "sales": 39929.14,
+      "stores": 7,
+      "active_stores": 7,
+      "target": 36516.54,
+      "sprint_target": 38787.53999999999,
+      "last_sales": 59745.17
+    }
+  ],
+  "category_breakdown": [
+    {
+      "name": "酒水饮料",
+      "sales": 69891.73,
+      "share": 40.3,
+      "last_sales": 70136.09,
+      "last_share": 34.3
+    },
+    {
+      "name": "休闲食品",
+      "sales": 21965.19,
+      "share": 12.7,
+      "last_sales": 27832.3,
+      "last_share": 13.6
+    },
+    {
+      "name": "乳制品",
+      "sales": 21101.61,
+      "share": 12.2,
+      "last_sales": 23778.18,
+      "last_share": 11.6
+    },
+    {
+      "name": "冻品",
+      "sales": 13255.32,
+      "share": 7.6,
+      "last_sales": 14476.03,
+      "last_share": 7.1
+    },
+    {
+      "name": "洗化百货",
+      "sales": 12591.46,
+      "share": 7.3,
+      "last_sales": 23796.83,
+      "last_share": 11.7
+    },
+    {
+      "name": "方便食品",
+      "sales": 7756.5,
+      "share": 4.5,
+      "last_sales": 8974.22,
+      "last_share": 4.4
+    },
+    {
+      "name": "调味干货",
+      "sales": 7666.87,
+      "share": 4.4,
+      "last_sales": 9127.88,
+      "last_share": 4.5
+    },
+    {
+      "name": "米面粮油",
+      "sales": 5254.02,
+      "share": 3.0,
+      "last_sales": 7442.58,
+      "last_share": 3.6
+    },
+    {
+      "name": "烘焙",
+      "sales": 3729.78,
+      "share": 2.2,
+      "last_sales": 4165.63,
+      "last_share": 2.0
+    },
+    {
+      "name": "香烟中类",
+      "sales": 3361.0,
+      "share": 1.9,
+      "last_sales": 5896.0,
+      "last_share": 2.9
+    },
+    {
+      "name": "低温食品",
+      "sales": 2082.59,
+      "share": 1.2,
+      "last_sales": 2042.23,
+      "last_share": 1.0
+    },
+    {
+      "name": "蛋品",
+      "sales": 1936.29,
+      "share": 1.1,
+      "last_sales": 4088.03,
+      "last_share": 2.0
+    },
+    {
+      "name": "出清",
+      "sales": 1171.7,
+      "share": 0.7,
+      "last_sales": 762.4,
+      "last_share": 0.4
+    },
+    {
+      "name": "抖音套餐",
+      "sales": 1088.3,
+      "share": 0.6,
+      "last_sales": 1091.66,
+      "last_share": 0.5
+    },
+    {
+      "name": "槟榔",
+      "sales": 445.0,
+      "share": 0.3,
+      "last_sales": 534.4,
+      "last_share": 0.3
+    },
+    {
+      "name": "耗材",
+      "sales": 69.9,
+      "share": 0.0,
+      "last_sales": 61.0,
+      "last_share": 0.0
+    }
+  ],
+  "recharge": {
+    "current": 5700.0,
+    "last": 22652.63
+  },
+  "category_profit": [
+    {
+      "name": "酒水饮料",
+      "revenue": 69891.73,
+      "cost": 59185.44,
+      "profit": 10706.29,
+      "margin": 15.32,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "休闲食品",
+      "revenue": 21965.19,
+      "cost": 17359.83,
+      "profit": 4605.36,
+      "margin": 20.97,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "冻品",
+      "revenue": 13255.32,
+      "cost": 9667.25,
+      "profit": 3588.07,
+      "margin": 27.07,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "洗化百货",
+      "revenue": 12591.46,
+      "cost": 10728.3,
+      "profit": 1863.16,
+      "margin": 14.8,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "乳制品",
+      "revenue": 21101.61,
+      "cost": 19359.34,
+      "profit": 1742.27,
+      "margin": 8.26,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "方便食品",
+      "revenue": 7756.5,
+      "cost": 6448.88,
+      "profit": 1307.62,
+      "margin": 16.86,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "调味干货",
+      "revenue": 7666.87,
+      "cost": 6421.01,
+      "profit": 1245.86,
+      "margin": 16.25,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "烘焙",
+      "revenue": 3729.78,
+      "cost": 3112.81,
+      "profit": 616.97,
+      "margin": 16.54,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "米面粮油",
+      "revenue": 5254.02,
+      "cost": 4740.6,
+      "profit": 513.42,
+      "margin": 9.77,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "香烟中类",
+      "revenue": 3361.0,
+      "cost": 2940.89,
+      "profit": 420.11,
+      "margin": 12.5,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "低温食品",
+      "revenue": 2082.59,
+      "cost": 1720.57,
+      "profit": 362.02,
+      "margin": 17.38,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "蛋品",
+      "revenue": 1936.29,
+      "cost": 1850.2,
+      "profit": 86.09,
+      "margin": 4.45,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "抖音套餐",
+      "revenue": 1088.3,
+      "cost": 1007.85,
+      "profit": 80.45,
+      "margin": 7.39,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "槟榔",
+      "revenue": 445.0,
+      "cost": 405.0,
+      "profit": 40.0,
+      "margin": 8.99,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "出清",
+      "revenue": 1171.7,
+      "cost": 1171.7,
+      "profit": 0.0,
+      "margin": 0.0,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    },
+    {
+      "name": "耗材",
+      "revenue": 69.9,
+      "cost": 82.47,
+      "profit": -12.57,
+      "margin": -17.98,
+      "last_revenue": 0,
+      "last_cost": 0,
+      "last_profit": 0,
+      "last_margin": 0
+    }
+  ],
+  "recharge_detail": [
+    {
+      "store": "济南中海山湖壹号店（一）",
+      "area": "二区",
+      "received": 600.0,
+      "last_received": 1200.0
+    },
+    {
+      "store": "济南天鸿万象东方店",
+      "area": "三区",
+      "received": 500.0,
+      "last_received": 500.0
+    },
+    {
+      "store": "济南仁华居店（一）",
+      "area": "二区",
+      "received": 500.0,
+      "last_received": 300.0
+    },
+    {
+      "store": "济南祝甸东方花园店",
+      "area": "四区",
+      "received": 400.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南天鸿万卷府店（一）",
+      "area": "三区",
+      "received": 400.0,
+      "last_received": 1200.0
+    },
+    {
+      "store": "济南绿地国际花都店",
+      "area": "一区",
+      "received": 400.0,
+      "last_received": 1000.0
+    },
+    {
+      "store": "济南梁王新城",
+      "area": "三区",
+      "received": 400.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南万科城店（一）",
+      "area": "四区",
+      "received": 300.0,
+      "last_received": 700.0
+    },
+    {
+      "store": "济南香溢紫郡店",
+      "area": "三区",
+      "received": 300.0,
+      "last_received": 500.0
+    },
+    {
+      "store": "济南保利和塘悦色店",
+      "area": "三区",
+      "received": 200.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南香溢澜庭店（一）",
+      "area": "三区",
+      "received": 200.0,
+      "last_received": 1900.0
+    },
+    {
+      "store": "济南御山首府店",
+      "area": "二区",
+      "received": 200.0,
+      "last_received": 0
+    },
+    {
+      "store": "济南城投伴山居店",
+      "area": "四区",
+      "received": 200.0,
+      "last_received": 100.0
+    },
+    {
+      "store": "济南中建新悦城店",
+      "area": "三区",
+      "received": 200.0,
+      "last_received": 500.0
+    },
+    {
+      "store": "济南北徐花园店",
+      "area": "二区",
+      "received": 200.0,
+      "last_received": 600.0
+    },
+    {
+      "store": "济南市南全福店",
+      "area": "四区",
+      "received": 100.0,
+      "last_received": 1700.0
+    },
+    {
+      "store": "济南中海云著店（一）",
+      "area": "二区",
+      "received": 100.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南白马南路店",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 600.0
+    },
+    {
+      "store": "济南祥泰城店（一）",
+      "area": "四区",
+      "received": 100.0,
+      "last_received": 1300.0
+    },
+    {
+      "store": "济南文贤居店（一）",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 400.0
+    },
+    {
+      "store": "济南狮子张店",
+      "area": "二区",
+      "received": 100.0,
+      "last_received": 500.0
+    },
+    {
+      "store": "济南鲁建小区店",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 500.0
+    }
+  ],
+  "trend": {
+    "dates": [
+      "09/01",
+      "09/02",
+      "09/03",
+      "09/04",
+      "09/05",
+      "09/06"
+    ],
+    "sales_amounts": [
+      141714.66,
+      146375.3,
+      141981.0,
+      152955.84,
+      174030.43,
+      173367.26
+    ],
+    "completion_rates": [
+      86.6,
+      89.5,
+      86.8,
+      93.5,
+      106.4,
+      105.9
+    ],
+    "daily_targets": [
+      163632.32,
+      163632.32,
+      163632.32,
+      163632.32,
+      163632.32,
+      163632.32
+    ]
+  },
+  "daily_revenue": null,
+  "product_top50": [
+    {
+      "rank": 1,
+      "name": "云冈云感亲护12卷卫生纸3kg",
+      "sku": "10621020",
+      "cur_receipt": 5215.19,
+      "cur_amount": 5233.7,
+      "cur_qty": 263,
+      "prev_receipt": 13661.94,
+      "prev_amount": 13711.1,
+      "prev_qty": 689,
+      "change": -8446.75,
+      "change_pct": -61.83
+    },
+    {
+      "rank": 2,
+      "name": "蒙牛小枕240ml*16",
+      "sku": "10101020",
+      "cur_receipt": 3283.27,
+      "cur_amount": 3286.8,
+      "cur_qty": 132,
+      "prev_receipt": 3675.99,
+      "prev_amount": 3710.1,
+      "prev_qty": 149,
+      "change": -392.72,
+      "change_pct": -10.68
+    },
+    {
+      "rank": 3,
+      "name": "普利思纯净水533ml量贩装",
+      "sku": "10311004",
+      "cur_receipt": 1925.37,
+      "cur_amount": 1925.7,
+      "cur_qty": 393,
+      "prev_receipt": 1682.69,
+      "prev_amount": 1705.2,
+      "prev_qty": 348,
+      "change": 242.68,
+      "change_pct": 14.42
+    },
+    {
+      "rank": 4,
+      "name": "青岛啤酒经典瓶500ml",
+      "sku": "10351004",
+      "cur_receipt": 1829.62,
+      "cur_amount": 1854.1,
+      "cur_qty": 379,
+      "prev_receipt": 1881.75,
+      "prev_amount": 1938.6,
+      "prev_qty": 396,
+      "change": -52.13,
+      "change_pct": -2.77
+    },
+    {
+      "rank": 5,
+      "name": "汾酒清香型白酒53度475ml",
+      "sku": "10211051",
+      "cur_receipt": 1756.0,
+      "cur_amount": 1756.0,
+      "cur_qty": 40,
+      "prev_receipt": 2195.0,
+      "prev_amount": 2195.0,
+      "prev_qty": 50,
+      "change": -439.0,
+      "change_pct": -20.0
+    },
+    {
+      "rank": 6,
+      "name": "娃哈哈饮用纯净水596ml",
+      "sku": "10311019",
+      "cur_receipt": 1685.19,
+      "cur_amount": 2299.5,
+      "cur_qty": 1950,
+      "prev_receipt": 1827.75,
+      "prev_amount": 2502.6,
+      "prev_qty": 2123,
+      "change": -142.56,
+      "change_pct": -7.8
+    },
+    {
+      "rank": 7,
+      "name": "雪花啤酒劲畅8度听500ml",
+      "sku": "10351010",
+      "cur_receipt": 1667.39,
+      "cur_amount": 1671.6,
+      "cur_qty": 840,
+      "prev_receipt": 1769.44,
+      "prev_amount": 1781.05,
+      "prev_qty": 895,
+      "change": -102.05,
+      "change_pct": -5.77
+    },
+    {
+      "rank": 8,
+      "name": "伊利金典纯牛奶250ml*12",
+      "sku": "10101028",
+      "cur_receipt": 1624.3,
+      "cur_amount": 1624.3,
+      "cur_qty": 37,
+      "prev_receipt": 1788.83,
+      "prev_amount": 1799.9,
+      "prev_qty": 41,
+      "change": -164.53,
+      "change_pct": -9.2
+    },
+    {
+      "rank": 9,
+      "name": "崂山啤酒劲爽听500ml",
+      "sku": "10351006",
+      "cur_receipt": 1499.22,
+      "cur_amount": 1525.0,
+      "cur_qty": 610,
+      "prev_receipt": 1391.45,
+      "prev_amount": 1414.8,
+      "prev_qty": 566,
+      "change": 107.77,
+      "change_pct": 7.75
+    },
+    {
+      "rank": 10,
+      "name": "青岛啤酒经典听500ml",
+      "sku": "10191031",
+      "cur_receipt": 1405.06,
+      "cur_amount": 1409.4,
+      "cur_qty": 261,
+      "prev_receipt": 1527.12,
+      "prev_amount": 1544.4,
+      "prev_qty": 286,
+      "change": -122.06,
+      "change_pct": -7.99
+    },
+    {
+      "rank": 11,
+      "name": "农夫山泉东方树叶茉莉花茶500ml",
+      "sku": "10321002",
+      "cur_receipt": 1405.05,
+      "cur_amount": 1557.0,
+      "cur_qty": 346,
+      "prev_receipt": 1278.9,
+      "prev_amount": 1404.0,
+      "prev_qty": 312,
+      "change": 126.15,
+      "change_pct": 9.86
+    },
+    {
+      "rank": 12,
+      "name": "蒙牛特仑苏纯牛奶250ml*12",
+      "sku": "10101021",
+      "cur_receipt": 1302.1,
+      "cur_amount": 1302.1,
+      "cur_qty": 29,
+      "prev_receipt": 2216.96,
+      "prev_amount": 2245.0,
+      "prev_qty": 50,
+      "change": -914.86,
+      "change_pct": -41.27
+    },
+    {
+      "rank": 13,
+      "name": "可口可乐500ml",
+      "sku": "10131007",
+      "cur_receipt": 1264.9,
+      "cur_amount": 1265.64,
+      "cur_qty": 636,
+      "prev_receipt": 1007.9,
+      "prev_amount": 1018.88,
+      "prev_qty": 512,
+      "change": 257.0,
+      "change_pct": 25.5
+    },
+    {
+      "rank": 14,
+      "name": "康师傅冰红茶1L",
+      "sku": "10161058",
+      "cur_receipt": 1148.65,
+      "cur_amount": 1151.5,
+      "cur_qty": 329,
+      "prev_receipt": 983.29,
+      "prev_amount": 987.0,
+      "prev_qty": 282,
+      "change": 165.36,
+      "change_pct": 16.82
+    },
+    {
+      "rank": 15,
+      "name": "崂山啤酒精品500ml",
+      "sku": "10351003",
+      "cur_receipt": 1139.6,
+      "cur_amount": 1151.6,
+      "cur_qty": 376,
+      "prev_receipt": 1029.82,
+      "prev_amount": 1048.88,
+      "prev_qty": 331,
+      "change": 109.78,
+      "change_pct": 10.66
+    },
+    {
+      "rank": 16,
+      "name": "完达山一斤纯牛奶500g",
+      "sku": "10281136",
+      "cur_receipt": 1136.32,
+      "cur_amount": 1138.8,
+      "cur_qty": 292,
+      "prev_receipt": 898.32,
+      "prev_amount": 904.8,
+      "prev_qty": 232,
+      "change": 238.0,
+      "change_pct": 26.49
+    },
+    {
+      "rank": 17,
+      "name": "正大鲜鸡蛋30枚1.59kg",
+      "sku": "10701002",
+      "cur_receipt": 1047.99,
+      "cur_amount": 1054.7,
+      "cur_qty": 53,
+      "prev_receipt": 3997.03,
+      "prev_amount": 3999.9,
+      "prev_qty": 201,
+      "change": -2949.04,
+      "change_pct": -73.78
+    },
+    {
+      "rank": 18,
+      "name": "青岛啤酒白啤听500ml",
+      "sku": "10351005",
+      "cur_receipt": 1035.9,
+      "cur_amount": 1046.5,
+      "cur_qty": 161,
+      "prev_receipt": 719.44,
+      "prev_amount": 728.0,
+      "prev_qty": 112,
+      "change": 316.46,
+      "change_pct": 43.99
+    },
+    {
+      "rank": 19,
+      "name": "汾酒清香型白酒42度475ml",
+      "sku": "10371012",
+      "cur_receipt": 1029.6,
+      "cur_amount": 1029.6,
+      "cur_qty": 24,
+      "prev_receipt": 1029.6,
+      "prev_amount": 1029.6,
+      "prev_qty": 24,
+      "change": 0.0,
+      "change_pct": 0.0
+    },
+    {
+      "rank": 20,
+      "name": "娃哈哈AD钙奶220ml*4",
+      "sku": "10181035",
+      "cur_receipt": 1025.41,
+      "cur_amount": 1098.9,
+      "cur_qty": 161,
+      "prev_receipt": 1571.35,
+      "prev_amount": 1750.2,
+      "prev_qty": 258,
+      "change": -545.94,
+      "change_pct": -34.74
+    },
+    {
+      "rank": 21,
+      "name": "蓝带啤酒500ml",
+      "sku": "10191041",
+      "cur_receipt": 1011.43,
+      "cur_amount": 1017.8,
+      "cur_qty": 262,
+      "prev_receipt": 1229.54,
+      "prev_amount": 1244.9,
+      "prev_qty": 321,
+      "change": -218.11,
+      "change_pct": -17.74
+    },
+    {
+      "rank": 22,
+      "name": "农夫山泉东方树叶茉莉花茶900ml",
+      "sku": "10321015",
+      "cur_receipt": 963.68,
+      "cur_amount": 1007.5,
+      "cur_qty": 155,
+      "prev_receipt": 1060.53,
+      "prev_amount": 1111.5,
+      "prev_qty": 171,
+      "change": -96.85,
+      "change_pct": -9.13
+    },
+    {
+      "rank": 23,
+      "name": "五得利五星特精面粉5KG",
+      "sku": "10511010",
+      "cur_receipt": 932.07,
+      "cur_amount": 935.3,
+      "cur_qty": 47,
+      "prev_receipt": 1419.39,
+      "prev_amount": 1492.5,
+      "prev_qty": 75,
+      "change": -487.32,
+      "change_pct": -34.33
+    },
+    {
+      "rank": 24,
+      "name": "折扣牛爆汁肉肠黑胡椒味60g",
+      "sku": "10441007",
+      "cur_receipt": 897.65,
+      "cur_amount": 898.7,
+      "cur_qty": 473,
+      "prev_receipt": 818.34,
+      "prev_amount": 822.7,
+      "prev_qty": 433,
+      "change": 79.31,
+      "change_pct": 9.69
+    },
+    {
+      "rank": 25,
+      "name": "伊利安慕希酸奶黄桃燕麦味200g*10",
+      "sku": "10271004",
+      "cur_receipt": 880.0,
+      "cur_amount": 880.0,
+      "cur_qty": 16,
+      "prev_receipt": 961.85,
+      "prev_amount": 990.0,
+      "prev_qty": 18,
+      "change": -81.85,
+      "change_pct": -8.51
+    },
+    {
+      "rank": 26,
+      "name": "燕京啤酒U8 500ml",
+      "sku": "10191047",
+      "cur_receipt": 849.1,
+      "cur_amount": 861.9,
+      "cur_qty": 169,
+      "prev_receipt": 1182.11,
+      "prev_amount": 1201.2,
+      "prev_qty": 236,
+      "change": -333.01,
+      "change_pct": -28.17
+    },
+    {
+      "rank": 27,
+      "name": "泰山白将军",
+      "sku": "10801130",
+      "cur_receipt": 842.0,
+      "cur_amount": 842.0,
+      "cur_qty": 62,
+      "prev_receipt": 696.0,
+      "prev_amount": 696.0,
+      "prev_qty": 52,
+      "change": 146.0,
+      "change_pct": 20.98
+    },
+    {
+      "rank": 28,
+      "name": "习酒银习53度500ml",
+      "sku": "10371017",
+      "cur_receipt": 840.0,
+      "cur_amount": 840.0,
+      "cur_qty": 8,
+      "prev_receipt": 105.0,
+      "prev_amount": 105.0,
+      "prev_qty": 1,
+      "change": 735.0,
+      "change_pct": 700.0
+    },
+    {
+      "rank": 29,
+      "name": "【小区乐专享】娃哈哈纯净水596ml*12瓶",
+      "sku": "11021034",
+      "cur_receipt": 831.6,
+      "cur_amount": 831.6,
+      "cur_qty": 84,
+      "prev_receipt": 768.24,
+      "prev_amount": 772.2,
+      "prev_qty": 78,
+      "change": 63.36,
+      "change_pct": 8.25
+    },
+    {
+      "rank": 30,
+      "name": "鲜鸡蛋30枚",
+      "sku": "10701001",
+      "cur_receipt": 787.5,
+      "cur_amount": 787.5,
+      "cur_qty": 45,
+      "prev_receipt": 52.5,
+      "prev_amount": 52.5,
+      "prev_qty": 3,
+      "change": 735.0,
+      "change_pct": 1400.0
+    },
+    {
+      "rank": 31,
+      "name": "雪花啤酒经典老雪640ml",
+      "sku": "10191020",
+      "cur_receipt": 710.77,
+      "cur_amount": 754.8,
+      "cur_qty": 111,
+      "prev_receipt": 875.45,
+      "prev_amount": 958.8,
+      "prev_qty": 141,
+      "change": -164.68,
+      "change_pct": -18.81
+    },
+    {
+      "rank": 32,
+      "name": "佳宝全脂纯牛奶1L",
+      "sku": "10271010",
+      "cur_receipt": 708.0,
+      "cur_amount": 708.0,
+      "cur_qty": 120,
+      "prev_receipt": 983.24,
+      "prev_amount": 985.3,
+      "prev_qty": 167,
+      "change": -275.24,
+      "change_pct": -27.99
+    },
+    {
+      "rank": 33,
+      "name": "折扣牛爆汁肉肠原味60g",
+      "sku": "10441006",
+      "cur_receipt": 706.51,
+      "cur_amount": 706.8,
+      "cur_qty": 372,
+      "prev_receipt": 606.44,
+      "prev_amount": 609.9,
+      "prev_qty": 321,
+      "change": 100.07,
+      "change_pct": 16.5
+    },
+    {
+      "rank": 34,
+      "name": "康师傅热带冰红茶1L",
+      "sku": "10321014",
+      "cur_receipt": 703.17,
+      "cur_amount": 707.0,
+      "cur_qty": 202,
+      "prev_receipt": 531.13,
+      "prev_amount": 535.5,
+      "prev_qty": 153,
+      "change": 172.04,
+      "change_pct": 32.39
+    },
+    {
+      "rank": 35,
+      "name": "欣和味达美味极鲜1.8L",
+      "sku": "10541003",
+      "cur_receipt": 688.38,
+      "cur_amount": 689.7,
+      "cur_qty": 33,
+      "prev_receipt": 1154.55,
+      "prev_amount": 1212.2,
+      "prev_qty": 58,
+      "change": -466.17,
+      "change_pct": -40.38
+    },
+    {
+      "rank": 36,
+      "name": "可口可乐听330ml",
+      "sku": "10131015",
+      "cur_receipt": 684.0,
+      "cur_amount": 691.51,
+      "cur_qty": 389,
+      "prev_receipt": 696.79,
+      "prev_amount": 709.3,
+      "prev_qty": 398,
+      "change": -12.79,
+      "change_pct": -1.84
+    },
+    {
+      "rank": 37,
+      "name": "牛栏山陈酿白酒42°500ml",
+      "sku": "10371004",
+      "cur_receipt": 681.1,
+      "cur_amount": 681.1,
+      "cur_qty": 49,
+      "prev_receipt": 444.8,
+      "prev_amount": 444.8,
+      "prev_qty": 32,
+      "change": 236.3,
+      "change_pct": 53.12
+    },
+    {
+      "rank": 38,
+      "name": "元气森林外星人电解质青柠味600ml",
+      "sku": "10301010",
+      "cur_receipt": 661.97,
+      "cur_amount": 728.0,
+      "cur_qty": 140,
+      "prev_receipt": 614.39,
+      "prev_amount": 665.6,
+      "prev_qty": 128,
+      "change": 47.58,
+      "change_pct": 7.74
+    },
+    {
+      "rank": 39,
+      "name": "佳宝双歧因子酸牛奶180g",
+      "sku": "10281090",
+      "cur_receipt": 651.22,
+      "cur_amount": 652.5,
+      "cur_qty": 225,
+      "prev_receipt": 203.0,
+      "prev_amount": 203.0,
+      "prev_qty": 70,
+      "change": 448.22,
+      "change_pct": 220.8
+    },
+    {
+      "rank": 40,
+      "name": "雪花啤酒冰山勇闯天涯瓶500ml",
+      "sku": "10351011",
+      "cur_receipt": 649.44,
+      "cur_amount": 651.68,
+      "cur_qty": 218,
+      "prev_receipt": 874.66,
+      "prev_amount": 882.05,
+      "prev_qty": 295,
+      "change": -225.22,
+      "change_pct": -25.75
+    },
+    {
+      "rank": 41,
+      "name": "隐春天然饮用水550ml",
+      "sku": "10151006",
+      "cur_receipt": 639.23,
+      "cur_amount": 889.0,
+      "cur_qty": 889,
+      "prev_receipt": 617.8,
+      "prev_amount": 898.0,
+      "prev_qty": 898,
+      "change": 21.43,
+      "change_pct": 3.47
+    },
+    {
+      "rank": 42,
+      "name": "百事可乐500ml",
+      "sku": "10131017",
+      "cur_receipt": 588.3,
+      "cur_amount": 589.04,
+      "cur_qty": 296,
+      "prev_receipt": 505.81,
+      "prev_amount": 509.44,
+      "prev_qty": 256,
+      "change": 82.49,
+      "change_pct": 16.31
+    },
+    {
+      "rank": 43,
+      "name": "鲁祥加碘精制盐400g",
+      "sku": "10541007",
+      "cur_receipt": 574.66,
+      "cur_amount": 575.0,
+      "cur_qty": 1150,
+      "prev_receipt": 75.38,
+      "prev_amount": 77.5,
+      "prev_qty": 155,
+      "change": 499.28,
+      "change_pct": 662.35
+    },
+    {
+      "rank": 44,
+      "name": "可口可乐2L",
+      "sku": "10131011",
+      "cur_receipt": 567.75,
+      "cur_amount": 572.0,
+      "cur_qty": 104,
+      "prev_receipt": 759.6,
+      "prev_amount": 770.0,
+      "prev_qty": 140,
+      "change": -191.85,
+      "change_pct": -25.26
+    },
+    {
+      "rank": 45,
+      "name": "海之蓝52度480ml",
+      "sku": "10211063",
+      "cur_receipt": 552.0,
+      "cur_amount": 552.0,
+      "cur_qty": 4,
+      "prev_receipt": 414.0,
+      "prev_amount": 414.0,
+      "prev_qty": 3,
+      "change": 138.0,
+      "change_pct": 33.33
+    },
+    {
+      "rank": 46,
+      "name": "君乐宝简醇0添加蔗糖酸奶150g*6",
+      "sku": "10281021",
+      "cur_receipt": 520.95,
+      "cur_amount": 522.0,
+      "cur_qty": 36,
+      "prev_receipt": 445.15,
+      "prev_amount": 449.5,
+      "prev_qty": 31,
+      "change": 75.8,
+      "change_pct": 17.03
+    },
+    {
+      "rank": 47,
+      "name": "今麦郎凉白开熟水饮用水550ml",
+      "sku": "10311012",
+      "cur_receipt": 520.91,
+      "cur_amount": 757.5,
+      "cur_qty": 645,
+      "prev_receipt": 392.69,
+      "prev_amount": 552.6,
+      "prev_qty": 488,
+      "change": 128.22,
+      "change_pct": 32.65
+    },
+    {
+      "rank": 48,
+      "name": "泰山颜悦",
+      "sku": "10801090",
+      "cur_receipt": 520.0,
+      "cur_amount": 520.0,
+      "cur_qty": 26,
+      "prev_receipt": 480.0,
+      "prev_amount": 480.0,
+      "prev_qty": 24,
+      "change": 40.0,
+      "change_pct": 8.33
+    },
+    {
+      "rank": 49,
+      "name": "泰山原浆啤酒8°听500ml",
+      "sku": "10351020",
+      "cur_receipt": 502.05,
+      "cur_amount": 511.7,
+      "cur_qty": 119,
+      "prev_receipt": 458.44,
+      "prev_amount": 464.4,
+      "prev_qty": 108,
+      "change": 43.61,
+      "change_pct": 9.51
+    },
+    {
+      "rank": 50,
+      "name": "东鹏特饮维生素功能饮料500ml",
+      "sku": "10141028",
+      "cur_receipt": 496.77,
+      "cur_amount": 531.0,
+      "cur_qty": 118,
+      "prev_receipt": 662.98,
+      "prev_amount": 720.0,
+      "prev_qty": 160,
+      "change": -166.21,
+      "change_pct": -25.07
+    }
+  ]
+}

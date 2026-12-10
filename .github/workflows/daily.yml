@@ -1,0 +1,91 @@
+name: 济南看板每日数据自动更新
+
+# 每天北京时间 10:07 触发（UTC 02:07，错峰避免整点拥堵）
+# 也可在 Actions 页面手动 Run workflow
+on:
+  schedule:
+    - cron: '7 2 * * *'
+  workflow_dispatch:
+    inputs:
+      full_start:
+        description: '强制导出区间-起（YYYY-MM-DD，留空=增量）'
+        required: false
+      full_end:
+        description: '强制导出区间-止（YYYY-MM-DD，留空=增量）'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jinan-dashboard-daily
+  cancel-in-progress: false
+
+env:
+  # 云端路径：全部指向 runner 工作区，脱离本机 D:/zkn
+  ZKN_DATA_DIR: ${{ github.workspace }}/_runtime/data
+  ZKN_TASK_DIR: ${{ github.workspace }}/task_config
+  ZKN_LOG_DIR: ${{ github.workspace }}/_runtime/log
+  ZKN_PROJ_ROOT: ${{ github.workspace }}
+  ZKN_CONF_PATH: ${{ github.workspace }}/_runtime/nonexistent_conf.json
+  ZKN_CLOUD: '1'
+  PYTHONIOENCODING: 'utf-8'
+  TZ: 'Asia/Shanghai'
+  # deploy.py 通过环境变量拿到 token（GitHub Actions 内置，自动可用）
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 恢复历史数据缓存
+        # 缓存 CSV 明细（约 40MB），避免每天重拉历史月。
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: _runtime/data
+          key: zkn-data-${{ github.run_id }}
+          restore-keys: |
+            zkn-data-
+
+      - name: 准备目录
+        run: mkdir -p "$ZKN_DATA_DIR" "$ZKN_LOG_DIR"
+
+      - name: ERP 增量导出（当月补缺 + 补齐缺失历史月）
+        # cloud_export.py：并发拉取 + 时间预算保护；月缓存命中后日常只补当天增量
+        env:
+          ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
+          ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
+          ERP_PASSWORD_MD5: ${{ secrets.ERP_PASSWORD_MD5 }}
+          FULL_START: ${{ github.event.inputs.full_start }}
+          FULL_END: ${{ github.event.inputs.full_end }}
+        run: python cloud_export.py
+
+      - name: 保存数据缓存（即使后续失败也保留已导出数据）
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: _runtime/data
+          key: zkn-data-${{ github.run_id }}
+
+      - name: 运行全链路（体检→转换→聚合→跟进台→内部版→发布）
+        run: python auto_update.py --skip-export
+
+      - name: 汇总
+        if: always()
+        run: |
+          echo "=== 数据目录 ==="
+          ls -lh "$ZKN_DATA_DIR" 2>/dev/null | tail -20 || true
+          echo "=== 发布产物 ==="
+          ls -lh docs/ docs/data/ 2>/dev/null || true
+          echo "=== 今日日志 ==="
+          cat "$ZKN_LOG_DIR"/auto_*.log 2>/dev/null | tail -40 || true

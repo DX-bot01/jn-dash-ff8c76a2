@@ -19,3 +19,24 @@ data_gap_analysis.md
 # IDE
 .vscode/
 .idea/
+
+# 本地预览临时目录
+_pv/
+
+# 云端运行时数据/日志（GitHub Actions 生成，不入库）
+_runtime/
+_setup_secrets.py
+_push_cloud.py
+_check.js
+
+# 本地调试脚本 / 备份 / 参考稿（不入库）
+*.bak
+*.bak-*
+*.bak_*
+_test_*
+_dbg*.html
+_ref_*
+_probe.py
+backup-*/
+index_preview.html
+index-light-v1-backup.html

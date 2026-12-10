@@ -1,0 +1,910 @@
+{
+  "date": "2026-06-22",
+  "compare_date": "2026-06-15",
+  "is_month": false,
+  "total_sales": 119564.89,
+  "last_period_sales": 90560.47,
+  "target_amount": 120212.45,
+  "avg_bill": 16.78,
+  "last_period_avg_bill": 13.46,
+  "total_customers": 7126,
+  "achieved_stores": 9,
+  "last_period_achieved": 8,
+  "total_stores": 22,
+  "month_target": 3846373.29,
+  "month_completed": 2353917.25,
+  "month_remaining_days": 8,
+  "stores": [
+    {
+      "name": "济南城投伴山居店",
+      "area": "二区",
+      "sales": 6444.37,
+      "target": 8074.36,
+      "customers": 569,
+      "avg_bill": 11.33,
+      "prev_rank": 2,
+      "last_sales": 6064.4,
+      "last_orders": 547,
+      "last_avg_bill": 11.09,
+      "recharge": 200.0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟡 需要提速"
+      ]
+    },
+    {
+      "name": "济南万科城店（一）",
+      "area": "二区",
+      "sales": 4488.46,
+      "target": 7688.16,
+      "customers": 375,
+      "avg_bill": 11.97,
+      "prev_rank": 1,
+      "last_sales": 5691.73,
+      "last_orders": 478,
+      "last_avg_bill": 11.91,
+      "recharge": 0,
+      "last_recharge": 400.0,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "📉 环比下滑",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南白马南路店",
+      "area": "二区",
+      "sales": 7593.66,
+      "target": 8523.73,
+      "customers": 520,
+      "avg_bill": 14.6,
+      "prev_rank": 3,
+      "last_sales": 8393.21,
+      "last_orders": 561,
+      "last_avg_bill": 14.96,
+      "recharge": 100.0,
+      "last_recharge": 500.0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南文贤居店",
+      "area": "二区",
+      "sales": 3517.88,
+      "target": 5695.39,
+      "customers": 253,
+      "avg_bill": 13.9,
+      "prev_rank": 4,
+      "last_sales": 4732.19,
+      "last_orders": 321,
+      "last_avg_bill": 14.74,
+      "recharge": 600.0,
+      "last_recharge": 2100.0,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "📉 环比下滑"
+      ]
+    },
+    {
+      "name": "济南海信九麓府店",
+      "area": "二区",
+      "sales": 3977.98,
+      "target": 5599.44,
+      "customers": 297,
+      "avg_bill": 13.39,
+      "prev_rank": 5,
+      "last_sales": 4868.46,
+      "last_orders": 347,
+      "last_avg_bill": 14.03,
+      "recharge": 300.0,
+      "last_recharge": 100.0,
+      "suggestions": [
+        "🟡 需要提速",
+        "📉 环比下滑"
+      ]
+    },
+    {
+      "name": "济南梁王新城",
+      "area": "一区",
+      "sales": 6787.99,
+      "target": 7528.28,
+      "customers": 445,
+      "avg_bill": 15.25,
+      "prev_rank": 6,
+      "last_sales": 6083.3,
+      "last_orders": 419,
+      "last_avg_bill": 14.52,
+      "recharge": 600.0,
+      "last_recharge": 400.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南仁华居店",
+      "area": "一区",
+      "sales": 3154.94,
+      "target": 4791.13,
+      "customers": 228,
+      "avg_bill": 13.84,
+      "prev_rank": 7,
+      "last_sales": 5205.31,
+      "last_orders": 319,
+      "last_avg_bill": 16.32,
+      "recharge": 326.0,
+      "last_recharge": 400.0,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "📉 环比大跌"
+      ]
+    },
+    {
+      "name": "济南中海云著店",
+      "area": "二区",
+      "sales": 3397.05,
+      "target": 4054.17,
+      "customers": 244,
+      "avg_bill": 13.92,
+      "prev_rank": 8,
+      "last_sales": 3399.44,
+      "last_orders": 251,
+      "last_avg_bill": 13.54,
+      "recharge": 200.0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟡 需要提速"
+      ]
+    },
+    {
+      "name": "济南香溢澜庭店",
+      "area": "一区",
+      "sales": 4761.35,
+      "target": 6920.2,
+      "customers": 391,
+      "avg_bill": 12.18,
+      "prev_rank": 9,
+      "last_sales": 5602.54,
+      "last_orders": 431,
+      "last_avg_bill": 13.0,
+      "recharge": 200.0,
+      "last_recharge": 1400.0,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "📉 环比下滑"
+      ]
+    },
+    {
+      "name": "济南天鸿万卷府店",
+      "area": "一区",
+      "sales": 5755.9,
+      "target": 6559.56,
+      "customers": 418,
+      "avg_bill": 13.77,
+      "prev_rank": 10,
+      "last_sales": 5285.85,
+      "last_orders": 427,
+      "last_avg_bill": 12.38,
+      "recharge": 1500.0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南保利和塘悦色店",
+      "area": "一区",
+      "sales": 3397.52,
+      "target": 5246.78,
+      "customers": 284,
+      "avg_bill": 11.96,
+      "prev_rank": 11,
+      "last_sales": 3800.96,
+      "last_orders": 282,
+      "last_avg_bill": 13.48,
+      "recharge": 600.0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟠 完成率偏低"
+      ]
+    },
+    {
+      "name": "济南祥泰城店",
+      "area": "一区",
+      "sales": 3504.75,
+      "target": 4179.01,
+      "customers": 301,
+      "avg_bill": 11.64,
+      "prev_rank": 12,
+      "last_sales": 3512.63,
+      "last_orders": 293,
+      "last_avg_bill": 11.99,
+      "recharge": 142.12,
+      "last_recharge": 100.0,
+      "suggestions": [
+        "🟡 需要提速"
+      ]
+    },
+    {
+      "name": "济南御山首府店",
+      "area": "一区",
+      "sales": 4304.36,
+      "target": 4768.92,
+      "customers": 296,
+      "avg_bill": 14.54,
+      "prev_rank": 13,
+      "last_sales": 4156.82,
+      "last_orders": 297,
+      "last_avg_bill": 14.0,
+      "recharge": 100.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南御景台店",
+      "area": "一区",
+      "sales": 2380.9,
+      "target": 2668.04,
+      "customers": 220,
+      "avg_bill": 10.82,
+      "prev_rank": 14,
+      "last_sales": 2578.24,
+      "last_orders": 244,
+      "last_avg_bill": 10.57,
+      "recharge": 100.0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "客单价<¥11"
+      ]
+    },
+    {
+      "name": "济南天鸿万象东方店",
+      "area": "一区",
+      "sales": 2928.36,
+      "target": 4069.95,
+      "customers": 269,
+      "avg_bill": 10.89,
+      "prev_rank": 15,
+      "last_sales": 3566.84,
+      "last_orders": 252,
+      "last_avg_bill": 14.15,
+      "recharge": 0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟡 需要提速",
+        "📉 环比下滑",
+        "客单价<¥11",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南中建新悦城店",
+      "area": "一区",
+      "sales": 3934.91,
+      "target": 3458.11,
+      "customers": 254,
+      "avg_bill": 15.49,
+      "prev_rank": 16,
+      "last_sales": 3546.17,
+      "last_orders": 252,
+      "last_avg_bill": 14.07,
+      "recharge": 100.0,
+      "last_recharge": 200.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南北徐花园店",
+      "area": "二区",
+      "sales": 28419.94,
+      "target": 4000.0,
+      "customers": 137,
+      "avg_bill": 207.44,
+      "prev_rank": 17,
+      "last_sales": 943.15,
+      "last_orders": 75,
+      "last_avg_bill": 12.58,
+      "recharge": 0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南中海山湖壹号店（一）",
+      "area": "一区",
+      "sales": 3675.3,
+      "target": 5700.34,
+      "customers": 291,
+      "avg_bill": 12.63,
+      "prev_rank": 22,
+      "last_sales": 0,
+      "last_orders": 0,
+      "last_avg_bill": 0,
+      "recharge": 0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟠 完成率偏低",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南绿地国际花都店",
+      "area": "二区",
+      "sales": 4851.36,
+      "target": 6216.48,
+      "customers": 349,
+      "avg_bill": 13.9,
+      "prev_rank": 18,
+      "last_sales": 5235.07,
+      "last_orders": 365,
+      "last_avg_bill": 14.34,
+      "recharge": 500.0,
+      "last_recharge": 400.56,
+      "suggestions": [
+        "🟡 需要提速"
+      ]
+    },
+    {
+      "name": "济南鲁建小区店",
+      "area": "二区",
+      "sales": 6491.18,
+      "target": 6470.4,
+      "customers": 473,
+      "avg_bill": 13.72,
+      "prev_rank": 19,
+      "last_sales": 6092.02,
+      "last_orders": 430,
+      "last_avg_bill": 14.17,
+      "recharge": 100.0,
+      "last_recharge": 600.0,
+      "suggestions": [
+        "🟢 节奏正常"
+      ]
+    },
+    {
+      "name": "济南梦世界店",
+      "area": "一区",
+      "sales": 3822.24,
+      "target": 4000.0,
+      "customers": 343,
+      "avg_bill": 11.14,
+      "prev_rank": 22,
+      "last_sales": 0,
+      "last_orders": 0,
+      "last_avg_bill": 0,
+      "recharge": 0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🟢 节奏正常",
+        "储值转化弱"
+      ]
+    },
+    {
+      "name": "济南城市之星店",
+      "area": "一区",
+      "sales": 1974.49,
+      "target": 4000.0,
+      "customers": 169,
+      "avg_bill": 11.68,
+      "prev_rank": 20,
+      "last_sales": 1802.14,
+      "last_orders": 136,
+      "last_avg_bill": 13.25,
+      "recharge": 500.0,
+      "last_recharge": 0,
+      "suggestions": [
+        "🔴 完成率<50%，紧急跟进"
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "name": "二区",
+      "manager": "古子箴",
+      "color": "#0891B2",
+      "sales": 69181.88,
+      "stores": 9,
+      "target": 56322.13,
+      "last_sales": 45419.67
+    },
+    {
+      "name": "一区",
+      "manager": "高硕",
+      "color": "#4F46E5",
+      "sales": 50383.01,
+      "stores": 13,
+      "target": 63890.31999999999,
+      "last_sales": 45140.8
+    }
+  ],
+  "category_breakdown": [
+    {
+      "name": "酒水饮料",
+      "sales": 64927.67,
+      "share": 54.3,
+      "last_sales": 39153.51
+    },
+    {
+      "name": "休闲食品",
+      "sales": 11948.08,
+      "share": 10.0,
+      "last_sales": 11672.98
+    },
+    {
+      "name": "乳制品",
+      "sales": 10399.49,
+      "share": 8.7,
+      "last_sales": 10298.83
+    },
+    {
+      "name": "冻品",
+      "sales": 9139.23,
+      "share": 7.6,
+      "last_sales": 8522.78
+    },
+    {
+      "name": "洗化百货",
+      "sales": 5809.03,
+      "share": 4.9,
+      "last_sales": 4802.31
+    },
+    {
+      "name": "方便食品",
+      "sales": 5104.72,
+      "share": 4.3,
+      "last_sales": 4706.9
+    },
+    {
+      "name": "调味干货",
+      "sales": 4178.16,
+      "share": 3.5,
+      "last_sales": 3778.31
+    },
+    {
+      "name": "米面粮油",
+      "sales": 2650.7,
+      "share": 2.2,
+      "last_sales": 2623.88
+    },
+    {
+      "name": "烘焙",
+      "sales": 1937.77,
+      "share": 1.6,
+      "last_sales": 1911.35
+    },
+    {
+      "name": "低温食品",
+      "sales": 939.7,
+      "share": 0.8,
+      "last_sales": 923.1
+    },
+    {
+      "name": "香烟中类",
+      "sales": 853.0,
+      "share": 0.7,
+      "last_sales": 567.0
+    },
+    {
+      "name": "槟榔",
+      "sales": 674.76,
+      "share": 0.6,
+      "last_sales": 526.16
+    },
+    {
+      "name": "蛋品",
+      "sales": 637.1,
+      "share": 0.5,
+      "last_sales": 567.16
+    },
+    {
+      "name": "出清",
+      "sales": 200.18,
+      "share": 0.2,
+      "last_sales": 342.1
+    },
+    {
+      "name": "抖音套餐",
+      "sales": 118.8,
+      "share": 0.1,
+      "last_sales": 118.8
+    },
+    {
+      "name": "耗材",
+      "sales": 46.5,
+      "share": 0.0,
+      "last_sales": 45.3
+    }
+  ],
+  "recharge": {
+    "current": 6168.12,
+    "last": 8200.56
+  },
+  "category_profit": [
+    {
+      "name": "酒水饮料",
+      "revenue": 64927.67,
+      "cost": 56479.54,
+      "profit": 8448.13,
+      "margin": 13.01,
+      "last_revenue": 39153.51,
+      "last_cost": 33775.24,
+      "last_profit": 5378.27,
+      "last_margin": 13.74
+    },
+    {
+      "name": "冻品",
+      "revenue": 9139.23,
+      "cost": 6944.73,
+      "profit": 2194.5,
+      "margin": 24.01,
+      "last_revenue": 8522.78,
+      "last_cost": 6546.22,
+      "last_profit": 1976.56,
+      "last_margin": 23.19
+    },
+    {
+      "name": "休闲食品",
+      "revenue": 11948.08,
+      "cost": 9787.17,
+      "profit": 2160.91,
+      "margin": 18.09,
+      "last_revenue": 11672.98,
+      "last_cost": 9632.71,
+      "last_profit": 2040.27,
+      "last_margin": 17.48
+    },
+    {
+      "name": "洗化百货",
+      "revenue": 5809.03,
+      "cost": 4769.4,
+      "profit": 1039.63,
+      "margin": 17.9,
+      "last_revenue": 4802.31,
+      "last_cost": 3959.81,
+      "last_profit": 842.5,
+      "last_margin": 17.54
+    },
+    {
+      "name": "方便食品",
+      "revenue": 5104.72,
+      "cost": 4337.18,
+      "profit": 767.54,
+      "margin": 15.04,
+      "last_revenue": 4706.9,
+      "last_cost": 4005.78,
+      "last_profit": 701.12,
+      "last_margin": 14.9
+    },
+    {
+      "name": "乳制品",
+      "revenue": 10399.49,
+      "cost": 9729.73,
+      "profit": 669.76,
+      "margin": 6.44,
+      "last_revenue": 10298.83,
+      "last_cost": 9878.27,
+      "last_profit": 420.56,
+      "last_margin": 4.08
+    },
+    {
+      "name": "调味干货",
+      "revenue": 4178.16,
+      "cost": 3595.66,
+      "profit": 582.5,
+      "margin": 13.94,
+      "last_revenue": 3778.31,
+      "last_cost": 3301.86,
+      "last_profit": 476.45,
+      "last_margin": 12.61
+    },
+    {
+      "name": "米面粮油",
+      "revenue": 2650.7,
+      "cost": 2367.87,
+      "profit": 282.83,
+      "margin": 10.67,
+      "last_revenue": 2623.88,
+      "last_cost": 2340.87,
+      "last_profit": 283.01,
+      "last_margin": 10.79
+    },
+    {
+      "name": "烘焙",
+      "revenue": 1937.77,
+      "cost": 1732.47,
+      "profit": 205.3,
+      "margin": 10.59,
+      "last_revenue": 1911.35,
+      "last_cost": 1721.25,
+      "last_profit": 190.1,
+      "last_margin": 9.95
+    },
+    {
+      "name": "香烟中类",
+      "revenue": 853.0,
+      "cost": 740.37,
+      "profit": 112.63,
+      "margin": 13.2,
+      "last_revenue": 567.0,
+      "last_cost": 480.81,
+      "last_profit": 86.19,
+      "last_margin": 15.2
+    },
+    {
+      "name": "槟榔",
+      "revenue": 674.76,
+      "cost": 604.98,
+      "profit": 69.78,
+      "margin": 10.34,
+      "last_revenue": 526.16,
+      "last_cost": 471.53,
+      "last_profit": 54.63,
+      "last_margin": 10.38
+    },
+    {
+      "name": "低温食品",
+      "revenue": 939.7,
+      "cost": 891.27,
+      "profit": 48.43,
+      "margin": 5.15,
+      "last_revenue": 923.1,
+      "last_cost": 859.15,
+      "last_profit": 63.95,
+      "last_margin": 6.93
+    },
+    {
+      "name": "抖音套餐",
+      "revenue": 118.8,
+      "cost": 103.03,
+      "profit": 15.77,
+      "margin": 13.27,
+      "last_revenue": 118.8,
+      "last_cost": 102.86,
+      "last_profit": 15.94,
+      "last_margin": 13.42
+    },
+    {
+      "name": "出清",
+      "revenue": 200.18,
+      "cost": 200.18,
+      "profit": 0.0,
+      "margin": 0.0,
+      "last_revenue": 342.1,
+      "last_cost": 342.1,
+      "last_profit": 0.0,
+      "last_margin": 0.0
+    },
+    {
+      "name": "耗材",
+      "revenue": 46.5,
+      "cost": 51.89,
+      "profit": -5.39,
+      "margin": -11.59,
+      "last_revenue": 45.3,
+      "last_cost": 50.93,
+      "last_profit": -5.63,
+      "last_margin": -12.43
+    },
+    {
+      "name": "蛋品",
+      "revenue": 637.1,
+      "cost": 799.67,
+      "profit": -162.57,
+      "margin": -25.52,
+      "last_revenue": 567.16,
+      "last_cost": 553.4,
+      "last_profit": 13.76,
+      "last_margin": 2.43
+    }
+  ],
+  "recharge_detail": [
+    {
+      "store": "济南天鸿万卷府店",
+      "area": "一区",
+      "received": 1500.0,
+      "last_received": 600.0
+    },
+    {
+      "store": "济南保利和塘悦色店",
+      "area": "一区",
+      "received": 600.0,
+      "last_received": 600.0
+    },
+    {
+      "store": "济南文贤居店",
+      "area": "二区",
+      "received": 600.0,
+      "last_received": 2100.0
+    },
+    {
+      "store": "济南梁王新城",
+      "area": "一区",
+      "received": 600.0,
+      "last_received": 400.0
+    },
+    {
+      "store": "济南绿地国际花都店",
+      "area": "二区",
+      "received": 500.0,
+      "last_received": 400.56
+    },
+    {
+      "store": "济南城市之星店",
+      "area": "一区",
+      "received": 500.0,
+      "last_received": 0
+    },
+    {
+      "store": "济南仁华居店",
+      "area": "一区",
+      "received": 326.0,
+      "last_received": 400.0
+    },
+    {
+      "store": "济南海信九麓府店",
+      "area": "二区",
+      "received": 300.0,
+      "last_received": 100.0
+    },
+    {
+      "store": "济南中海云著店",
+      "area": "二区",
+      "received": 200.0,
+      "last_received": 0
+    },
+    {
+      "store": "济南香溢澜庭店",
+      "area": "一区",
+      "received": 200.0,
+      "last_received": 1400.0
+    },
+    {
+      "store": "济南城投伴山居店",
+      "area": "二区",
+      "received": 200.0,
+      "last_received": 0
+    },
+    {
+      "store": "济南祥泰城店",
+      "area": "一区",
+      "received": 142.12,
+      "last_received": 100.0
+    },
+    {
+      "store": "济南白马南路店",
+      "area": "二区",
+      "received": 100.0,
+      "last_received": 500.0
+    },
+    {
+      "store": "济南御山首府店",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南御景台店",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 0
+    },
+    {
+      "store": "济南中建新悦城店",
+      "area": "一区",
+      "received": 100.0,
+      "last_received": 200.0
+    },
+    {
+      "store": "济南鲁建小区店",
+      "area": "二区",
+      "received": 100.0,
+      "last_received": 600.0
+    }
+  ],
+  "trend": {
+    "dates": [
+      "06/01",
+      "06/02",
+      "06/03",
+      "06/04",
+      "06/05",
+      "06/06",
+      "06/07",
+      "06/08",
+      "06/09",
+      "06/10",
+      "06/11",
+      "06/12",
+      "06/13",
+      "06/14",
+      "06/15",
+      "06/16",
+      "06/17",
+      "06/18",
+      "06/19",
+      "06/20",
+      "06/21",
+      "06/22"
+    ],
+    "sales_amounts": [
+      107880.6,
+      104806.77,
+      93623.31,
+      96925.18,
+      106598.87,
+      109324.79,
+      121859.06,
+      90926.81,
+      88048.71,
+      86730.18,
+      91502.95,
+      105833.32,
+      126060.49,
+      111716.18,
+      90560.47,
+      93475.7,
+      89436.95,
+      142951.71,
+      134939.81,
+      124782.71,
+      116367.79,
+      119564.89
+    ],
+    "completion_rates": [
+      84.1,
+      81.7,
+      73.0,
+      75.6,
+      83.1,
+      85.3,
+      95.0,
+      70.9,
+      68.7,
+      67.6,
+      71.4,
+      82.5,
+      98.3,
+      87.1,
+      70.6,
+      72.9,
+      69.8,
+      111.5,
+      105.2,
+      97.3,
+      90.8,
+      93.3
+    ],
+    "daily_targets": [
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44,
+      128212.44
+    ]
+  },
+  "daily_revenue": null
+}
