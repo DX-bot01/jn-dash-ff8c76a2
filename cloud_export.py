@@ -124,10 +124,9 @@ def main():
             sys.exit(1)
 
     # ② 当月：erp_export.py 是「覆盖写」当月文件，单日增量会把 1 号起的旧日期冲掉，
-    #    所以只要发现缺日期，就整月重导 cur ~ end，保证当月文件始终完整。
-    #    ERP 客单报表在北京时间 17:00 左右日结，之前跑只到昨天，之后跑可纳入当天。
-    bj_hour = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).hour
-    cur_end = today if bj_hour >= 17 else yesterday
+    #    所以只要发现缺日期，就整月重导 cur ~ 昨天，保证当月文件始终完整。
+    #    口径固定「截至昨天」：ERP 次日日结，看板只发布昨日及以前数据。
+    cur_end = yesterday
     if cur_end < cur:
         print('  当月暂无完整日期可补'); return
     have = exported_dates()
