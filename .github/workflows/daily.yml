@@ -4,8 +4,9 @@ name: 济南看板每日数据自动更新
 # 也可在 Actions 页面手动 Run workflow
 on:
   schedule:
-    - cron: '7 2 * * *'   # 北京 10:07 主跑
+    - cron: '7 2 * * *'   # 北京 10:07 主跑（出昨天数据）
     - cron: '7 3 * * *'   # 北京 11:07 兜底（主跑漏触发时补上）
+    - cron: '45 9 * * *'  # 北京 17:45 当日收盘（ERP 日结后出当天数据）
   workflow_dispatch:
     inputs:
       full_start:
