@@ -5,7 +5,7 @@
 策略：
   - 目标月份 = 上上月 / 上月 / 当月
   - 用 GitHub Actions cache 持久化 _runtime/data，历史月只补一次
-  - 每次 run：① 若当月数据缺失日期 → 只补「缺的那几天」；② 若历史月整月缺失 → 最多补 1 个缺失月（控制单次时长）
+  - 每次 run：① 历史月整月缺失 → 最多补 1 个；② 当月缺任意日期 → 整月重导（覆盖写，单日增量会丢历史日期）
   - 支持环境变量 FULL_START / FULL_END 强制拉指定区间（手动预热用）
 
 用法：
@@ -49,9 +49,9 @@ def month_complete(d):
     return all(os.path.exists(os.path.join(DATA, '%s_%s.csv' % (p, k))) for k in KINDS)
 
 
-def max_exported_date():
-    """从客单表读已覆盖的最大日期（兼容 2026/12/1 与 2026-12-01 两种格式，首行可能是大标题）"""
-    mx = None
+def exported_dates():
+    """从客单表读已覆盖的日期集合（兼容 2026/12/1 与 2026-12-01，首行可能是大标题）"""
+    out = set()
     for f in glob.glob(os.path.join(DATA, '*客单分析报表.csv')):
         try:
             raw = open(f, 'rb').read()
@@ -63,21 +63,24 @@ def max_exported_date():
             else:
                 txt = raw.decode('utf-8', 'ignore')
             import csv, io
-            rows = list(csv.reader(io.StringIO(txt)))
-            for r in rows:
+            for r in csv.reader(io.StringIO(txt)):
                 if not r: continue
                 ds = (r[0] or '').strip().replace('/', '-')
                 if len(ds) < 8 or not ds[:4].isdigit():
                     continue
                 try:
                     parts = ds.split('-')
-                    d = datetime.date(int(parts[0]), int(parts[1]), int(parts[2]))
-                    mx = d if mx is None or d > mx else mx
+                    out.add(datetime.date(int(parts[0]), int(parts[1]), int(parts[2])))
                 except Exception:
                     pass
         except Exception:
             pass
-    return mx
+    return out
+
+
+def max_exported_date():
+    xs = exported_dates()
+    return max(xs) if xs else None
 
 
 def export_span(start, end, label=''):
@@ -120,21 +123,20 @@ def main():
         if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
             sys.exit(1)
 
-    # ② 当月增量：从「已导出最大日期+1」到昨天
-    mx = max_exported_date()
-    if mx is None:
-        start = cur
-    elif mx < yesterday:
-        start = mx + datetime.timedelta(days=1)
-    else:
-        print('  当月数据已是最新（max=%s），无需增量' % mx); return
-    if start < cur:
-        start = cur
-    if start <= yesterday:
-        if not export_span(start, yesterday, '[当月增量]'):
-            sys.exit(1)
-    else:
-        print('  当月暂无新日期可补')
+    # ② 当月：erp_export.py 是「覆盖写」当月文件，单日增量会把 1 号起的旧日期冲掉，
+    #    所以只要发现缺日期，就整月重导 cur ~ 昨天，保证当月文件始终完整。
+    if yesterday < cur:
+        print('  当月暂无完整日期可补'); return
+    have = exported_dates()
+    need = [cur + datetime.timedelta(days=i) for i in range((yesterday - cur).days + 1)]
+    missing = [x for x in need if x not in have]
+    if not missing:
+        print('  当月已完整覆盖 %s ~ %s（%d 天）' % (cur, yesterday, len(need)))
+        return
+    print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
+          % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, yesterday))
+    if not export_span(cur, yesterday, '[当月整月]'):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
