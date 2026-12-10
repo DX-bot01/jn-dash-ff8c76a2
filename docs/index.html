@@ -1732,11 +1732,13 @@ function renderKpi(d) {
   } else if (d.areas) {
     var areaObj = d.areas.find(function(a){ return a.name === currentArea; });
     var _dtArea = (_dtRoot.areas || []).filter(function(x){ return x.name === currentArea; })[0];
+    // 区域全月任务必须在 cum_target 覆盖之前取值，否则会退回全盘任务额
+    if (areaObj && areaObj.target) monthTaskAmt = areaObj.target;
     if (currentPeriod === 'month' && _dtArea && _dtArea.cum_target != null) {
       targetAmt = _dtArea.cum_target;
       sprintAmt = targetAmt * 1.03;
     } else {
-      if (areaObj && areaObj.target) { targetAmt = areaObj.target; monthTaskAmt = areaObj.target; }
+      if (areaObj && areaObj.target) targetAmt = areaObj.target;
       if (areaObj && areaObj.sprint_target) sprintAmt = areaObj.sprint_target;
     }
   }
