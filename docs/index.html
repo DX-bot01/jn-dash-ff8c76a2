@@ -1103,6 +1103,7 @@
         </div>
         <div class="kpi-time-node" id="kpiTimeNode" style="display:none"></div>
         <div class="kpi-progress-node" id="kpiProgressNode" style="display:none"></div>
+        <div class="kpi-time-node" id="kpiTotalNode" style="display:none"></div>
         <div class="kpi-footer">
           <span class="kpi-trend" id="kpiCompTrend">--</span>
           <span class="kpi-sub" id="kpiCompSub">--</span>
@@ -1713,12 +1714,14 @@ function renderKpi(d) {
   // 日/周报仍用本期全额任务做分母（周期已完整，无「应达」概念）。
   var targetAmt = d.target_amount || 0;
   var sprintAmt = d.sprint_amount || 0;
+  var monthTaskAmt = targetAmt;   // 全月基础任务（月报里 targetAmt 会被换成 cum_target，先留底）
   var baseSales = totalSales;
   var sprintSales = totalSales;
   if (!isFiltered) {
     var trackedAreas = ['一区','二区','三区','四区','新增门店'];
     baseSales   = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
     sprintSales = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
+    monthTaskAmt = sumAreaTargets(d, trackedAreas, 'target');
     if (currentPeriod === 'month' && _dtRoot.total && _dtRoot.total.cum_target != null) {
       targetAmt = _dtRoot.total.cum_target;
       sprintAmt = targetAmt * 1.03;
@@ -1733,7 +1736,7 @@ function renderKpi(d) {
       targetAmt = _dtArea.cum_target;
       sprintAmt = targetAmt * 1.03;
     } else {
-      if (areaObj && areaObj.target) targetAmt = areaObj.target;
+      if (areaObj && areaObj.target) { targetAmt = areaObj.target; monthTaskAmt = areaObj.target; }
       if (areaObj && areaObj.sprint_target) sprintAmt = areaObj.sprint_target;
     }
   }
@@ -1828,6 +1831,19 @@ function renderKpi(d) {
       progNode.style.display = 'flex';
     } else {
       progNode.style.display = 'none';
+    }
+  }
+
+  // 累计完成度：实际销售 ÷ 全月基础任务（分母不是「应达」，用来看月度总盘做到哪）
+  var totNode = document.getElementById('kpiTotalNode');
+  if (totNode) {
+    if (currentPeriod === 'month' && monthTaskAmt > 0) {
+      var totPct = baseSales / monthTaskAmt * 100;
+      totNode.innerHTML = '📈 累计完成度 <b style="color:var(--blue)">' + totPct.toFixed(2) + '%</b>';
+      totNode.title = '实际销售 ' + fmt(baseSales) + ' ÷ 全月基础任务 ' + fmt(monthTaskAmt);
+      totNode.style.display = 'block';
+    } else {
+      totNode.style.display = 'none';
     }
   }
 
