@@ -10,6 +10,7 @@
 """
 import json
 import os
+import re
 import sys
 import datetime
 
@@ -53,10 +54,14 @@ def main():
           % (actual, expect, tag, lag, d.get('total_sales')))
 
     m, merr = load('monthly.json')
-    if m and dstr(m.get('date')) != raw:
-        print('::warning::monthly.json 日期 %s 与 daily.json %s 不一致' % (dstr(m.get('date')), raw))
     if merr:
         print('::warning::monthly.json %s' % merr)
+    elif m:
+        mtxt = (m.get('date') or '').strip()          # 形如 "2026年12月 (1-11日)"
+        if mtxt[:10] != raw:
+            mm = re.search(r'(\d+)\s*日\s*\)?\s*$', mtxt)
+            if not mm or int(mm.group(1)) != actual.day:
+                print('::warning::monthly.json 截止日与 daily.json 不一致：%s vs %s' % (mtxt, raw))
 
     if lag <= 0:
         print('OK 数据新鲜度通过（已到 %s）' % actual)
