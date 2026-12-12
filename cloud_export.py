@@ -129,16 +129,31 @@ def main():
     cur_end = yesterday
     if cur_end < cur:
         print('  当月暂无完整日期可补'); return
-    have = exported_dates()
-    need = [cur + datetime.timedelta(days=i) for i in range((cur_end - cur).days + 1)]
-    missing = [x for x in need if x not in have]
-    if not missing:
-        print('  当月已完整覆盖 %s ~ %s（%d 天）' % (cur, cur_end, len(need)))
+    # ERP 客单日结时间略有漂移：导完如果昨日还没出数，白天时段等一会儿再导一次。
+    WAIT = int(os.environ.get('EXPORT_RETRY_WAIT', '480'))
+    for attempt in range(2):
+        have = exported_dates()
+        need = [cur + datetime.timedelta(days=i) for i in range((cur_end - cur).days + 1)]
+        missing = [x for x in need if x not in have]
+        if not missing:
+            print('  当月已完整覆盖 %s ~ %s（%d 天），无需导出' % (cur, cur_end, len(need)))
+            return
+        print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
+              % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, cur_end))
+        if not export_span(cur, cur_end, '[当月整月]'):
+            sys.exit(1)
+        if cur_end in exported_dates():
+            print('  昨日 %s 已导出，本次导出完成' % cur_end)
+            return
+        bj_hour = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).hour
+        remain = BUDGET_SEC - (time.time() - t0)
+        if attempt == 0 and 8 <= bj_hour <= 20 and remain > WAIT + 900:
+            print('  ERP 客单尚未日结到 %s，等待 %ds 后重试一次（剩余预算 %ds）'
+                  % (cur_end, WAIT, int(remain)), flush=True)
+            time.sleep(WAIT)
+            continue
+        print('  昨日 %s 客单仍未日结；先发布已有数据，交给后续时段补跑' % cur_end)
         return
-    print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
-          % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, cur_end))
-    if not export_span(cur, cur_end, '[当月整月]'):
-        sys.exit(1)
 
 
 if __name__ == '__main__':
