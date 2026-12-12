@@ -1,38 +1,73 @@
 # -*- coding: utf-8 -*-
-"""数据新鲜度自检：docs/data/daily.json 的数据日期必须 >= 昨天（北京时间）。
-不达标时退出码 1，让 workflow 标红并发邮件告警，避免"看起来跑了其实没数据"。
+"""数据新鲜度自检（口径：截至昨日）
+
+判定规则：
+  - daily.json 日期 = 昨日            → 通过
+  - 落后 1 天 且 北京现在 < 18:00     → 警告（ERP 客单可能尚未日结，后续时段会补跑）
+  - 落后 1 天 且 北京现在 >= 18:00    → 失败（当天 4 个时段都没补上，需人工介入）
+  - 落后 >= 2 天                      → 失败
+  - monthly.json 日期与 daily 不一致  → 警告（聚合环节异常，但日数据可信）
 """
 import json
 import os
 import sys
 import datetime
 
+DATA_DIR = os.path.join('docs', 'data')
+
+
+def load(name):
+    p = os.path.join(DATA_DIR, name)
+    if not os.path.exists(p):
+        return None, '文件不存在: %s' % p
+    try:
+        return json.load(open(p, encoding='utf-8')), None
+    except Exception as e:
+        return None, '解析失败: %s' % e
+
+
+def dstr(v):
+    return (v or '').strip()[:10]
+
 
 def main():
-    p = os.path.join('docs', 'data', 'daily.json')
-    if not os.path.exists(p):
-        print('::error::daily.json 不存在: %s' % p)
-        return 1
-    try:
-        d = json.load(open(p, encoding='utf-8'))
-    except Exception as e:
-        print('::error::daily.json 解析失败: %s' % e)
-        return 1
-    raw = (d.get('date') or '').strip()
-    try:
-        actual = datetime.date.fromisoformat(raw[:10])
-    except Exception:
-        print('::error::无法解析数据日期: %r' % raw)
-        return 1
-    bj = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).date()
+    bj_now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+    bj = bj_now.date()
     expect = bj - datetime.timedelta(days=1)
-    print('数据日期 %s / 应 >= %s（北京今天 %s）' % (actual, expect, bj))
-    if actual < expect:
-        lag = (expect - actual).days
-        print('::error::数据落后 %d 天，导出或转换环节可能失败' % lag)
+    tag = '（北京 %s）' % bj_now.strftime('%m-%d %H:%M')
+
+    d, err = load('daily.json')
+    if err:
+        print('::error::daily.json %s' % err)
         return 1
-    print('OK 数据新鲜度通过')
-    return 0
+
+    raw = dstr(d.get('date'))
+    try:
+        actual = datetime.date.fromisoformat(raw)
+    except Exception:
+        print('::error::无法解析 daily.json 的 date: %r' % raw)
+        return 1
+
+    lag = (expect - actual).days
+    print('日数据 %s / 应到 %s%s / 落后 %d 天 / 销售额 %s'
+          % (actual, expect, tag, lag, d.get('total_sales')))
+
+    m, merr = load('monthly.json')
+    if m and dstr(m.get('date')) != raw:
+        print('::warning::monthly.json 日期 %s 与 daily.json %s 不一致' % (dstr(m.get('date')), raw))
+    if merr:
+        print('::warning::monthly.json %s' % merr)
+
+    if lag <= 0:
+        print('OK 数据新鲜度通过（已到 %s）' % actual)
+        return 0
+
+    if lag == 1 and bj_now.hour < 18:
+        print('::warning::数据落后 1 天（%s 尚未入库，ERP 客单可能未日结），交由后续时段补跑' % expect)
+        return 0
+
+    print('::error::数据落后 %d 天（应到 %s，实际停在 %s），导出或转换环节失败' % (lag, expect, actual))
+    return 1
 
 
 if __name__ == '__main__':
