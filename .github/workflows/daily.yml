@@ -1,11 +1,15 @@
 name: 济南看板每日数据自动更新
 
-# 每天北京时间 10:07 触发（UTC 02:07，错峰避免整点拥堵）
-# 也可在 Actions 页面手动 Run workflow
+# 口径：固定「截至昨日」。ERP 次日日结，看板只发布昨日及以前数据。
+# GitHub 免费仓库的 schedule 存在延迟/丢弃（实测延迟 8-16 小时，偶发整天不触发），
+# 因此一天排 4 个时段，脚本幂等：已完整覆盖到昨日就秒退，缺就补，多跑几次无副作用。
+# 北京 10:07 → UTC 02:07 / 13:07 → UTC 05:07 / 16:07 → UTC 08:07 / 19:07 → UTC 11:07
 on:
   schedule:
-    - cron: '7 2 * * *'   # 北京 10:07 主跑（出截至昨日的数据）
-    - cron: '7 3 * * *'   # 北京 11:07 兜底（主跑漏触发时补上）
+    - cron: '7 2 * * *'    # 北京 10:07 主跑
+    - cron: '7 5 * * *'    # 北京 13:07 兜底 1
+    - cron: '7 8 * * *'    # 北京 16:07 兜底 2
+    - cron: '7 11 * * *'   # 北京 19:07 兜底 3
   workflow_dispatch:
     inputs:
       full_start:
@@ -61,8 +65,9 @@ jobs:
       - name: 准备目录
         run: mkdir -p "$ZKN_DATA_DIR" "$ZKN_LOG_DIR"
 
-      - name: ERP 增量导出（当月补缺 + 补齐缺失历史月）
-        # cloud_export.py：并发拉取 + 时间预算保护；月缓存命中后日常只补当天增量
+      - name: ERP 增量导出（截至昨日；缺日则整月重导）
+        # cloud_export.py：幂等。已完整覆盖到昨日 → 秒退；缺日期 → 整月重导；
+        # 昨日客单尚未日结 → 等 8 分钟重试一次（仅白天时段）。
         env:
           ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
           ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
@@ -87,9 +92,18 @@ jobs:
       - name: 汇总
         if: always()
         run: |
+          echo "=== 数据日期 ==="
+          python - <<'PY'
+          import json,os
+          for f in ('daily.json','monthly.json'):
+              p=os.path.join('docs','data',f)
+              if os.path.exists(p):
+                  d=json.load(open(p,encoding='utf-8'))
+                  print(f, 'date=',d.get('date'), 'total=',d.get('total_sales'), 'cum=',d.get('month_completed'))
+          PY
           echo "=== 数据目录 ==="
           ls -lh "$ZKN_DATA_DIR" 2>/dev/null | tail -20 || true
           echo "=== 发布产物 ==="
-          ls -lh docs/ docs/data/ 2>/dev/null || true
+          ls -lh docs/data/ 2>/dev/null || true
           echo "=== 今日日志 ==="
           cat "$ZKN_LOG_DIR"/auto_*.log 2>/dev/null | tail -40 || true
