@@ -54,6 +54,7 @@ h3:first-of-type{margin-top:14px}
 
 /* KPI */
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
 .kpi{background:var(--g1);border-radius:10px;padding:14px 15px;border-left:3px solid var(--ink)}
 .kpi .k{font-size:11.5px;color:var(--sub);letter-spacing:.3px}
 .kpi .v{font-size:23px;font-weight:700;color:var(--ink);margin-top:4px;letter-spacing:-.5px}
@@ -122,7 +123,7 @@ svg.line{display:block;min-width:640px;width:100%;height:auto}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){
-  .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr}
+  .kpis,.kpis.k4{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr}
   header{padding:26px 20px 22px} header h1{font-size:21px}
   section{padding:18px 15px}
   .brow .lb{width:64px;font-size:11px} .brow .num{width:88px;font-size:11.5px}
@@ -154,12 +155,12 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line
 
 <nav>
   <a href="#p0">结论</a><a href="#p1">全年达成</a><a href="#p2">规模</a><a href="#p3">效率</a>
-  <a href="#p4">结构</a><a href="#p5">品类</a><a href="#p6">复盘</a><a href="#p7">收官</a><a href="#p8">2027目标</a><a href="#p9">口径</a>
+  <a href="#p4">结构</a><a href="#p5">品类</a><a href="#p6">复盘</a><a href="#p7">收官</a><a href="#p8">2027必达</a><a href="#p9">口径</a>
 </nav>
 
 <!-- ===== P0 结论 ===== -->
 <section id="p0">
-  <h2>一页结论<span>领导只记这三句</span></h2>
+  <h2>一页结论<span>领导只记三句 ＋ 一句表态</span></h2>
   <div class="kpis">
     <div class="kpi"><div class="k">全年实收（YTD 12/12）</div><div class="v">3,923.19<small>万</small></div><div class="s">年规 7,646.26 万 · 达成 51.31%</div></div>
     <div class="kpi g"><div class="k">门店规模</div><div class="v">6 → 32<small>家</small></div><div class="s">净增 26 家 · 年规 58 家，进度 55.17%</div></div>
@@ -170,11 +171,12 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line
   </div>
 
   <div class="verdict">
-    <b>三句话讲完这一年：</b>
+    <b>三句话讲完这一年 ＋ 一句明年的表态：</b>
     <ol>
       <li><b>规模是唯一确定增量</b>：门店 6→32 家，月实收从 76 万做到峰值 535 万，全年 YTD 3,923.19 万；但<b>门店数只完成年规的 55.17%</b>，达成率低是分母问题，不是经营崩了。</li>
       <li><b>9 月见顶，Q4 连续失速</b>：日均 178,471 → 158,726 → 150,323（-15.78%），核心是<b>单量跌 12.75%</b>，客单虽修复（15.63）但只补回 21.65 万、抵不过量跌 62.73 万。</li>
       <li><b>能力已从"开店"转向"养店"</b>：单店日均 4,616 元（12 月）vs 年规隐含 7,907 元，差 41.62%。明年主战场是<b>单店日均与客流</b>，不再是开店数量。</li>
+      <li><b>2027 年 10,817 万我按 100% 接，不打折</b>：存量 31 家 7,768.57 万（店日均 4,616 → <b>6,896</b>）、12 月待开 1 家 285.91 万、新店 28 家 2,763.00 万（不留爬坡期）。存量缺口 1,968.99 万 ＝ 月单量 30.92 → <b>38.08 万单</b>（贡献 1,342.93 万）＋ 客单价 15.63 → <b>17.00 元</b>（贡献 626.06 万），一分不差。</li>
     </ol>
   </div>
 
@@ -496,7 +498,7 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line
         <b>规模翻 5 倍，效率跌 27%，靠客单修复保住体面。</b><br><br>
         2026 年我做成了一件事：把济南从 6 家店做成 32 家店、月销从 76 万做到 500 万级。<br>
         没做成两件事：门店没开到 58 家；单店日均从 6,308 掉到 4,616。<br>
-        2027 年的题目不是继续开店，是<b>把 32 家店的单店日均从 4,616 拉回 5,500</b>。
+        2027 年的题目不是继续开店，是<b>把 32 家店的单店日均从 4,616 推到 6,896、月单量从 30.92 万单做到 38.08 万单</b>——这两个数到位，10,817 万的必达缺口才补得平。
       </div>
     </div>
   </div>
@@ -504,250 +506,377 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line
 
 <!-- ===== P8 明年 ===== -->
 <section id="p8">
-  <h2>2027 目标<span>战略会版 · 存量 8,054.48 万 + 新店 2,763.00 万 = 10,817.47 万</span></h2>
-  <p class="lead">来源：《济南_2027年销售目标_汇总及逐店月度明细_20261113》。存量按「历史系数 + 3 个百分点」核定；新店按固定日均 5,829 元/店日、28 家阶梯开业展开。</p>
+  <h2>2027 必达拆解<span>100% 完成 · 10,817.47 万 · 不设保底档</span></h2>
+  <p class="lead">这一版不留退路：10,817.47 万按 <b>100% 达成</b>倒排到门店、月份和两个操作变量（单量 × 客单）。下面每一个数都是<b>必达线</b>，不是「争取线」，可以直接变成月度考核表。</p>
 
-  <div class="kpis" style="margin-top:12px">
-    <div class="kpi"><div class="k">存量全年目标</div><div class="v">8,054.48<small>万</small></div><div class="s">32 家 · 店日均隐含 6,896 元</div></div>
-    <div class="kpi g"><div class="k">新店全年目标</div><div class="v">2,763.00<small>万</small></div><div class="s">28 家 · 日均参数 5,829 元</div></div>
-    <div class="kpi r"><div class="k">2027 总目标</div><div class="v">10,817.47<small>万</small></div><div class="s">= 2026 全年实际（估 4,203.86 万）的 2.57 倍</div></div>
+  <div class="kpis k4" style="margin-top:12px">
+    <div class="kpi"><div class="k">2027 必达</div><div class="v">10,817.47<small>万</small></div><div class="s">= 2026 实际 4,203.86 万的 2.57 倍</div></div>
+    <div class="kpi r"><div class="k">全盘日均必达</div><div class="v">296,369<small>元</small></div><div class="s">现在 147,722 元 · 需 2.01 倍</div></div>
+    <div class="kpi"><div class="k">存量店日均必达</div><div class="v">6,896<small>元</small></div><div class="s">现在 4,616 元 · 需 +49.39%</div></div>
+    <div class="kpi g"><div class="k">月单量必达</div><div class="v">38.08<small>万单</small></div><div class="s">现在 30.92 万单 · 需 +23.16%</div></div>
   </div>
 
-  <h3>月度目标 vs 2026 实际（万元）</h3>
+  <div class="verdict" style="margin-top:16px">
+    <b>一句话结论（述职开场就能用）：</b>10,817.47 万 ＝ 存量 8,054.48 万 ＋ 新店 2,763.00 万。存量这一块起点年化 5,799.58 万，缺口 <b>1,968.99 万</b>，而这个缺口<b>正好等于</b>「月单量 +23.16%（30.92 → 38.08 万单）」＋「客单价 +8.76%（15.63 → 17.00 元）」两笔增量之和（1,342.93 ＋ 626.06 ＝ 1,968.99）。所以必达不是一句口号，是两组可以按周追踪、按月考核的数字。
+  </div>
+
+  <h3>一、总量必达：三条线，少一条就完不成</h3>
   <div class="tw">
     <table>
-      <thead><tr><th>月份</th><th>存量目标</th><th>新店目标</th><th>合计目标</th><th>2026 实收</th><th>目标倍数</th></tr></thead>
+      <thead><tr><th>板块</th><th>家数</th><th>2027 必达（万）</th><th>起点年化（万）</th><th>必达缺口（万）</th><th>必须增幅</th></tr></thead>
       <tbody>
-        <tr><td>1月</td><td>698.27</td><td>11.90</td><td><b>710.17</b></td><td>76.21</td><td>9.32×</td></tr>
-        <tr><td>2月</td><td>665.83</td><td>42.32</td><td><b>708.16</b></td><td>159.32</td><td>4.44×</td></tr>
-        <tr><td>3月</td><td>642.98</td><td>59.49</td><td><b>702.47</b></td><td>206.40</td><td>3.40×</td></tr>
-        <tr><td>4月</td><td>657.88</td><td>99.35</td><td><b>757.24</b></td><td>270.18</td><td>2.80×</td></tr>
-        <tr><td>5月</td><td>673.22</td><td>149.22</td><td><b>822.44</b></td><td>312.88</td><td>2.63×</td></tr>
-        <tr><td>6月</td><td>665.01</td><td>205.93</td><td><b>870.94</b></td><td>325.02</td><td>2.68×</td></tr>
-        <tr><td>7月</td><td>723.05</td><td>275.12</td><td><b>998.17</b></td><td>430.18</td><td>2.32×</td></tr>
-        <tr><td>8月</td><td>730.27</td><td>328.15</td><td><b>1,058.43</b></td><td>487.30</td><td>2.17×</td></tr>
-        <tr><td>9月</td><td>692.25</td><td>366.89</td><td><b>1,059.14</b></td><td>535.41</td><td>1.98×</td></tr>
-        <tr><td>10月</td><td>636.00</td><td>363.13</td><td><b>999.13</b></td><td>492.05</td><td>2.03×</td></tr>
-        <tr><td>11月</td><td>609.43</td><td>391.72</td><td><b>1,001.15</b></td><td>450.97</td><td>2.22×</td></tr>
-        <tr><td>12月</td><td>660.26</td><td>469.77</td><td><b>1,130.04</b></td><td>—</td><td>—</td></tr>
-        <tr class="sum"><td>全年</td><td>8,054.48</td><td>2,763.00</td><td>10,817.47</td><td>4,203.86<sup>估</sup></td><td>2.57×</td></tr>
+        <tr><td style="text-align:left">存量在营门店</td><td>31</td><td><b>7,768.57</b></td><td>5,799.58</td><td>1,968.99</td><td class="up">+33.95%</td></tr>
+        <tr><td style="text-align:left">12 月待开门店（大辛庄）</td><td>1</td><td><b>285.91</b></td><td>—</td><td>285.91</td><td>新增</td></tr>
+        <tr><td style="text-align:left">2027 年新开（28 家）</td><td>28</td><td><b>2,763.00</b></td><td>—</td><td>2,763.00</td><td>新增</td></tr>
+        <tr class="sum"><td style="text-align:left">合计</td><td>60</td><td>10,817.47</td><td>5,799.58</td><td>5,017.90</td><td>+86.52%</td></tr>
       </tbody>
     </table>
   </div>
   <p style="font-size:11.5px;color:#64748B;margin-top:8px">
-    * 1-3 月倍数畸高（9.32×/4.44×/3.40×）是因为 2026 同期只有 6-13 家店，口径不可比，可比性从 5 月起看。<br>
-    * 2026 全年实收为预估值 ＝ YTD 3,923.19 万 ＋ 12 月剩余 19 天按当前日均 147,722 元推算。
+    ＊起点年化 ＝ 近 3 个月加权日均（9 月 20% ／ 10 月 35% ／ 11 月 45%）× 365，代表「2027 年初已经跑出来的能力」。不用 2026 全年实际 4,203.86 万作基数，因为全年含 1-9 月的爬坡期，会低估现有产能、把目标说得比实际更难——述职时反而容易被质疑。
   </p>
 
-  <h3>目标拆解：增量从哪来</h3>
+  <h3>二、存量 1,968.99 万缺口：数学解（量价序贯分解）</h3>
   <div class="tw">
-    <table class="wt">
-      <thead><tr><th style="width:20%">引擎</th><th style="width:24%">2026 基数</th><th style="width:20%">2027 目标</th><th>增幅 / 说明</th></tr></thead>
+    <table>
+      <thead><tr><th>口径</th><th>月单量</th><th>× 客单价</th><th>＝ 月实收</th><th>年化</th></tr></thead>
       <tbody>
-        <tr>
-          <td><b>① 存量满产</b></td>
-          <td>2026 实收 4,203.86 万（含爬坡期）<br>31 家 11 月店日均 4,849 元</td>
-          <td>8,054.48 万<br>店日均 6,896 元</td>
-          <td><span class="up">店日均需 +42.22%</span>（6,896 ÷ 4,849）。本质是把这批店从「爬坡中」推到「成熟满产」，不是靠客流自然增长能到的</td>
-        </tr>
-        <tr>
-          <td><b>② 新店扩张</b></td>
-          <td>2026 净增 26 家（6→32）<br>新开约 28 家（关 2 家）</td>
-          <td>28 家 · 2,763.00 万<br>年末门店 60 家</td>
-          <td>开店数量与 2026 持平，但要求<span class="warn">零爬坡折扣</span>（按 5,829 元/店日满产展开）</td>
-        </tr>
-        <tr>
-          <td><b>③ 门店数翻倍</b></td>
-          <td>31 家（年末 32，含大辛庄）</td>
-          <td>60 家</td>
-          <td>净增 29 家 ≈ 2026 净增 26 家的 1.12 倍，需要选址、人员、资金同步跟上</td>
-        </tr>
+        <tr><td style="text-align:left">起点（近 3 月加权）</td><td>30.92 万单</td><td>15.63 元</td><td>483.30 万</td><td>5,799.58 万</td></tr>
+        <tr><td style="text-align:left"><b>2027 必达</b></td><td><b>38.08 万单</b></td><td><b>17.00 元</b></td><td><b>647.38 万</b></td><td><b>7,768.57 万</b></td></tr>
+        <tr class="sum"><td style="text-align:left">增量</td><td>+7.16 万单（+23.16%）</td><td>+1.37 元（+8.76%）</td><td>+164.08 万</td><td>+1,968.99 万</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3>新店开业节奏（累计开业家数）</h3>
-  <div class="bars">
-    <div class="brow"><div class="lb">1月</div><div class="track"><div class="fill" style="width:3.6%">1</div></div><div class="num">累计 1</div></div>
-    <div class="brow"><div class="lb">2月</div><div class="track"><div class="fill" style="width:10.7%">3</div></div><div class="num">累计 3</div></div>
-    <div class="brow"><div class="lb">3月</div><div class="track"><div class="fill" style="width:14.3%">4</div></div><div class="num">累计 4</div></div>
-    <div class="brow"><div class="lb">4月</div><div class="track"><div class="fill" style="width:25%">7</div></div><div class="num">累计 7</div></div>
-    <div class="brow"><div class="lb">5月</div><div class="track"><div class="fill" style="width:32.1%">9</div></div><div class="num">累计 9</div></div>
-    <div class="brow"><div class="lb">6月</div><div class="track"><div class="fill" style="width:42.9%">12</div></div><div class="num">累计 12</div></div>
-    <div class="brow"><div class="lb">7月</div><div class="track"><div class="fill" style="width:53.6%">15</div></div><div class="num">累计 15</div></div>
-    <div class="brow"><div class="lb">8月</div><div class="track"><div class="fill" style="width:64.3%">18</div></div><div class="num">累计 18</div></div>
-    <div class="brow"><div class="lb">9月</div><div class="track"><div class="fill" style="width:75%">21</div></div><div class="num">累计 21</div></div>
-    <div class="brow"><div class="lb">10月</div><div class="track"><div class="fill" style="width:82.1%">23</div></div><div class="num">累计 23</div></div>
-    <div class="brow"><div class="lb">11月</div><div class="track"><div class="fill" style="width:89.3%">25</div></div><div class="num">累计 25</div></div>
-    <div class="brow"><div class="lb">12月</div><div class="track"><div class="fill red" style="width:100%">28</div></div><div class="num">累计 28</div></div>
-  </div>
-  <p style="font-size:11.5px;color:#64748B;margin-top:8px">7-9 月集中开 10 家、10-12 月再开 7 家，与 2026 年 8-9 月的开店节奏一致——2026 那两批里 6 家有 4 家至今仍在尾部 10 名，这个风险会在 2027 重演。</p>
-
-  <div class="verdict" style="margin-top:16px">
-    <b>我的判断（述职可讲的原话）：</b>
-    <ol style="margin-left:18px">
-      <li><b>总量 10,817.47 万，是 2026 实际的 2.57 倍；但它不是「销售增长目标」，是「开店 + 满产」的复合目标</b>——增量 6,613.61 万 = 存量加码 <b>3,850.62 万</b>（8,054.48 − 4,203.86）＋ 新店 <b>2,763.00 万</b>。</li>
-      <li><b>最硬的一关是存量店日均 4,849 → 6,896（+42.22%）</b>，而 2026 的趋势是往下走（9 月 5,757 → 11 月 4,849）。这一关不解决，新店开得再多也只是把总量托住、单店继续稀释。</li>
-      <li><b>第二关是 28 家新店</b>：2026 新开约 28 家已暴露爬坡弱（8-9 月 6 家里 4 家至今在尾部 10 名），2027 数量不减、但要求不留爬坡折扣，等于要求开店质量一次性达标。</li>
-      <li><b>月度高点是 7-12 月（998/1,058/1,059/999/1,001/1,130 万）</b>，是 2026 同期的 2.0-2.3 倍。12 月单月 1,130 万，比 2026 年 12 月预计 458 万高 2.47 倍。</li>
-    </ol>
-  </div>
-
-  <h3>我建议的承接口径：基础 / 冲刺两档</h3>
+  <p style="font-size:12.5px;margin-top:12px">缺口拆成两步走，谁都不含糊：</p>
   <div class="tw">
     <table class="wt">
-      <thead><tr><th style="width:16%">档位</th><th style="width:22%">存量假设</th><th style="width:22%">新店假设</th><th style="width:16%">合计</th><th>达成率</th></tr></thead>
+      <thead><tr><th style="width:16%">步骤</th><th style="width:30%">算法</th><th style="width:18%">贡献</th><th>占比 / 责任</th></tr></thead>
       <tbody>
-        <tr>
-          <td><b>基础（保底）</b></td>
-          <td>日均 5,500 元（+13.43%）<br>≈ 6,424 万</td>
-          <td>按参数 85% 实现<br>≈ 2,349 万</td>
-          <td><b>8,773 万</b></td>
-          <td>81.09%</td>
-        </tr>
-        <tr>
-          <td><b>冲刺</b></td>
-          <td>日均 6,100 元（+25.80%）<br>≈ 7,125 万</td>
-          <td>按参数 92% 实现<br>≈ 2,542 万</td>
-          <td><b>9,667 万</b></td>
-          <td>89.37%</td>
-        </tr>
-        <tr>
-          <td>目标值</td>
-          <td>日均 6,896 元</td>
-          <td>2,763 万（100%）</td>
-          <td>10,817 万</td>
-          <td>100%</td>
-        </tr>
+        <tr><td><b>第一步：单量</b></td><td>+7.16 万单 × 15.63 元 × 12 个月</td><td><b class="up">+1,342.93 万</b></td><td>68.20% ／ 靠客流与复购，店长主责</td></tr>
+        <tr><td><b>第二步：客单</b></td><td>+1.37 元 × 38.08 万单 × 12 个月</td><td><b class="up">+626.06 万</b></td><td>31.80% ／ 靠结构与连带，督导 + 品类主责</td></tr>
+        <tr class="sum"><td>合计</td><td colspan="2">与缺口严格对齐</td><td>1,968.99 万 ＝ 缺口 100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>客单与单量的互换关系（想少做单量，就得多做客单）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>客单价</th><th>需支持的月单量</th><th>相对起点（30.92 万单）</th><th style="text-align:left">判断</th></tr></thead>
+      <tbody>
+        <tr><td>16.00 元</td><td>40.46 万单</td><td class="down">+30.85%</td><td style="text-align:left">单量压力最大，不现实</td></tr>
+        <tr><td>16.50 元</td><td>39.24 万单</td><td class="down">+26.89%</td><td style="text-align:left">勉强，但仍高于现有人力承载</td></tr>
+        <tr><td><b>17.00 元</b></td><td><b>38.08 万单</b></td><td class="down">+23.16%</td><td style="text-align:left"><b class="badge b-g">建议锁定</b> 与 12 月已实现的 16.10 只差 0.90 元</td></tr>
+        <tr><td>17.50 元</td><td>36.99 万单</td><td class="down">+19.64%</td><td style="text-align:left">客单压力大，需礼盒 / 组合装支撑</td></tr>
+        <tr><td>18.00 元</td><td>35.97 万单</td><td class="down">+16.31%</td><td style="text-align:left">客单要到 18 元，短期不具条件</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">经验值：客单每上 0.5 元，可少做约 1.2 万单 / 月。所以必达的正确顺序是——<b>先把客单做到 17 元（酒水礼盒、组合装、加价购），再用 38 万单承接</b>，而不是单纯压店长冲客流。</p>
+
+  <h3>三、分区必达：一区最重，占缺口 38.47%</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>区域</th><th>家数</th><th>2027 必达（万）</th><th>起点年化（万）</th><th>缺口（万）</th><th>必须增幅</th><th>占存量目标</th></tr></thead>
+      <tbody>
+        <tr><td>一区</td><td>9</td><td><b>2,587.80</b></td><td>1,830.31</td><td>757.49</td><td class="up">+41.39%</td><td>33.31%</td></tr>
+        <tr><td>四区</td><td>7</td><td><b>1,832.19</b></td><td>1,362.58</td><td>469.61</td><td class="warn">+34.46%</td><td>23.58%</td></tr>
+        <tr><td>三区</td><td>7</td><td><b>1,776.21</b></td><td>1,410.48</td><td>365.72</td><td class="warn">+25.93%</td><td>22.86%</td></tr>
+        <tr><td>二区</td><td>8</td><td><b>1,572.37</b></td><td>1,196.21</td><td>376.16</td><td class="warn">+31.45%</td><td>20.24%</td></tr>
+        <tr class="sum"><td>合计</td><td>31</td><td>7,768.57</td><td>5,799.58</td><td>1,968.99</td><td class="up">+33.95%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">一区既要背 33.31% 的量，又要提 41.39% 的幅，是全年最硬的一块；三区增幅最低（25.93%）但店数少、没有新店分担，同样不能松。</p>
+
+  <h3>四、31 家逐店必达线（按缺口金额排序）</h3>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:24%">门店</th><th style="width:8%">区域</th><th style="width:14%">店龄</th><th>2027 必达（万）</th><th>目标日均（元）</th><th>当前日均（元）</th><th>需提升</th><th>缺口（万）</th></tr></thead>
+      <tbody>
+        <tr><td style="text-align:left">济南文庄新居店</td><td>一区</td><td>6个月以内</td><td><b>455.95</b></td><td>12,492</td><td>8,910</td><td class="up">+40.21%</td><td>130.75</td></tr>
+        <tr><td style="text-align:left">济南袁柳小区店</td><td>一区</td><td>6个月以内</td><td><b>407.64</b></td><td>11,168</td><td>7,735</td><td class="up">+44.39%</td><td>125.32</td></tr>
+        <tr><td style="text-align:left">济南香溢紫郡店</td><td>三区</td><td>6个月以内</td><td><b>334.67</b></td><td>9,169</td><td>6,108</td><td class="up">+50.11%</td><td>111.72</td></tr>
+        <tr><td style="text-align:left">济南白马南路店</td><td>一区</td><td>6-12个月</td><td><b>362.90</b></td><td>9,942</td><td>6,968</td><td class="up">+42.69%</td><td>108.56</td></tr>
+        <tr><td style="text-align:left">济南市南全福店</td><td>四区</td><td>6个月以内</td><td><b>300.14</b></td><td>8,223</td><td>5,269</td><td class="up">+56.06%</td><td>107.81</td></tr>
+        <tr><td style="text-align:left">济南阳光佳园店</td><td>一区</td><td>6个月以内</td><td><b>295.06</b></td><td>8,084</td><td>5,431</td><td class="up">+48.84%</td><td>96.82</td></tr>
+        <tr><td style="text-align:left">济南锦绣泉城店</td><td>四区</td><td>6个月以内</td><td><b>295.70</b></td><td>8,101</td><td>5,720</td><td class="up">+41.64%</td><td>86.94</td></tr>
+        <tr><td style="text-align:left">济南城投伴山居店</td><td>四区</td><td>6-12个月</td><td><b>294.27</b></td><td>8,062</td><td>5,732</td><td class="up">+40.65%</td><td>85.05</td></tr>
+        <tr><td style="text-align:left">济南泰悦赫府店</td><td>四区</td><td>6个月以内</td><td><b>258.24</b></td><td>7,075</td><td>4,907</td><td class="up">+44.19%</td><td>79.15</td></tr>
+        <tr><td style="text-align:left">济南绿地国际花都店</td><td>一区</td><td>6-12个月</td><td><b>258.89</b></td><td>7,093</td><td>5,194</td><td class="warn">+36.56%</td><td>69.31</td></tr>
+        <tr><td style="text-align:left">济南海信九麓府店</td><td>一区</td><td>6-12个月</td><td><b>239.77</b></td><td>6,569</td><td>4,678</td><td class="up">+40.43%</td><td>69.03</td></tr>
+        <tr><td style="text-align:left">济南春华居店</td><td>二区</td><td>6个月以内</td><td><b>234.75</b></td><td>6,432</td><td>4,563</td><td class="up">+40.94%</td><td>68.19</td></tr>
+        <tr><td style="text-align:left">济南鲁建小区店</td><td>一区</td><td>6-12个月</td><td><b>271.51</b></td><td>7,439</td><td>5,583</td><td class="warn">+33.24%</td><td>67.73</td></tr>
+        <tr><td style="text-align:left">济南狮子张店</td><td>二区</td><td>6个月以内</td><td><b>190.95</b></td><td>5,231</td><td>3,623</td><td class="up">+44.40%</td><td>58.71</td></tr>
+        <tr><td style="text-align:left">济南北徐花园店</td><td>二区</td><td>6-12个月</td><td><b>139.70</b></td><td>3,827</td><td>2,254</td><td class="up">+69.82%</td><td>57.44</td></tr>
+        <tr><td style="text-align:left">济南梁王新城</td><td>三区</td><td>6-12个月</td><td><b>310.31</b></td><td>8,502</td><td>6,970</td><td class="down">+21.98%</td><td>55.93</td></tr>
+        <tr><td style="text-align:left">济南香溢澜庭店</td><td>三区</td><td>6-12个月</td><td><b>248.74</b></td><td>6,815</td><td>5,323</td><td class="warn">+28.02%</td><td>54.44</td></tr>
+        <tr><td style="text-align:left">济南万科城店</td><td>四区</td><td>6-12个月</td><td><b>314.77</b></td><td>8,624</td><td>7,136</td><td class="down">+20.86%</td><td>54.32</td></tr>
+        <tr><td style="text-align:left">济南天鸿万卷府店</td><td>三区</td><td>6-12个月</td><td><b>282.22</b></td><td>7,732</td><td>6,311</td><td class="down">+22.53%</td><td>51.89</td></tr>
+        <tr><td style="text-align:left">济南仁华居店</td><td>二区</td><td>6-12个月</td><td><b>192.85</b></td><td>5,284</td><td>3,886</td><td class="warn">+35.97%</td><td>51.02</td></tr>
+        <tr><td style="text-align:left">济南御山首府店</td><td>二区</td><td>6-12个月</td><td><b>262.27</b></td><td>7,185</td><td>5,824</td><td class="down">+23.39%</td><td>49.71</td></tr>
+        <tr><td style="text-align:left">济南祝甸东方花园店</td><td>四区</td><td>6个月以内</td><td><b>193.47</b></td><td>5,301</td><td>4,012</td><td class="warn">+32.11%</td><td>47.03</td></tr>
+        <tr><td style="text-align:left">济南中建新悦城店</td><td>三区</td><td>6-12个月</td><td><b>214.13</b></td><td>5,867</td><td>4,616</td><td class="warn">+27.11%</td><td>45.66</td></tr>
+        <tr><td style="text-align:left">济南文贤居店</td><td>一区</td><td>6-12个月</td><td><b>159.46</b></td><td>4,369</td><td>3,132</td><td class="warn">+39.50%</td><td>45.15</td></tr>
+        <tr><td style="text-align:left">济南伟东新都店</td><td>一区</td><td>6个月以内</td><td><b>136.63</b></td><td>3,743</td><td>2,515</td><td class="up">+48.82%</td><td>44.82</td></tr>
+        <tr><td style="text-align:left">济南中海云著店</td><td>二区</td><td>6-12个月</td><td><b>168.28</b></td><td>4,610</td><td>3,453</td><td class="warn">+33.50%</td><td>42.23</td></tr>
+        <tr><td style="text-align:left">济南中海山湖壹号店</td><td>二区</td><td>6-12个月</td><td><b>238.94</b></td><td>6,546</td><td>5,590</td><td class="down">+17.10%</td><td>34.90</td></tr>
+        <tr><td style="text-align:left">济南天鸿万象东方店</td><td>三区</td><td>6-12个月</td><td><b>172.03</b></td><td>4,713</td><td>4,015</td><td class="down">+17.40%</td><td>25.50</td></tr>
+        <tr><td style="text-align:left">济南保利和塘悦色店</td><td>三区</td><td>6-12个月</td><td><b>214.10</b></td><td>5,866</td><td>5,301</td><td class="down">+10.64%</td><td>20.60</td></tr>
+        <tr><td style="text-align:left">济南御景台店</td><td>二区</td><td>6-12个月</td><td><b>144.63</b></td><td>3,962</td><td>3,580</td><td class="down">+10.69%</td><td>13.97</td></tr>
+        <tr><td style="text-align:left">济南祥泰城店</td><td>四区</td><td>6-12个月</td><td><b>175.60</b></td><td>4,811</td><td>4,556</td><td class="down">+5.61%</td><td>9.32</td></tr>
+        <tr><td style="text-align:left">济南大辛庄店（12月待开）</td><td>一区</td><td>12月开业</td><td><b>285.91</b></td><td>7,833</td><td>—</td><td>—</td><td>285.91</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">当前日均 ＝ 近 3 个月加权日均（9 月 20% ／ 10 月 35% ／ 11 月 45%）。</p>
+
+  <p style="font-size:12.5px;margin-top:12px">按提升难度分四档，管理动作完全不一样：</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>难度档</th><th>家数</th><th>必达合计（万）</th><th>缺口（万）</th><th>占缺口</th><th>打法</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-g">≤20% 顺推即可</span></td><td>5</td><td>945.29</td><td>104.28</td><td>5.30%</td><td>保持标准执行，月度红黄绿榜跟踪</td></tr>
+        <tr><td><span class="badge b-y">20-35% 要动作</span></td><td>9</td><td>2,265.71</td><td>468.93</td><td>23.81%</td><td>单店活动 + 陈列位调整，1 店 1 策</td></tr>
+        <tr><td><span class="badge b-r">35-50% 要攻坚</span></td><td>14</td><td>3,783.06</td><td>1,118.81</td><td>56.82%</td><td>店长重配 / 商圈重新定位 / 品类重构</td></tr>
+        <tr><td><span class="badge b-r">≥50% 要换打法</span></td><td>3</td><td>774.51</td><td>276.97</td><td>14.07%</td><td>单独成立攻坚组，双周复盘到人</td></tr>
       </tbody>
     </table>
   </div>
   <div class="tip">
-    <b>述职讲法</b>：不要说「目标太高完不成」，要说「目标我接，但要把条件和缺口摆清楚」。
-    <span class="q">"10,817 万我认。拆下来是存量店日均 4,849 要到 6,896，涨 42%；再加 28 家新店。存量这一块我 2027 能推到 5,500，对应 6,424 万；新店 28 家按 85% 兑现是 2,349 万。这两块加起来 8,773 万，是 81%。剩下的 2,044 万缺口，我需要三个条件：一是开业质量要做到 30 天 80%（2026 是 50% 左右）；二是 32 家存量店要给我 '一店一策' 的调改权限；三是 7-12 月的旺季资源（陈列位、爆品、人力）要提前给。"</span>
+    <b>述职讲法</b>：14 家店要提 35-50%、背了 56.82% 的缺口——这一档就是 2027 的胜负手。
+    <span class="q">"31 家店我按缺口排了序。真正决定成败的是中间这 14 家：它们要提 35-50%，合起来背 1,118.81 万，占存量缺口的 56.82%。这 14 家我会一店一策，每家配一个具体动作和一个月度目标，不做统一政策。"</span>
+  </div>
+
+  <h3>五、28 家新店必达 2,763.00 万：不留爬坡期</h3>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:22%">参数</th><th style="width:26%">必达设定</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>单店日均</b></td><td>5,829 元 / 店日</td><td>按满产参数计，<b>开业首月即达标</b>，不设 30 / 60 / 90 天爬坡折扣</td></tr>
+        <tr><td><b>开业节奏</b></td><td>全年 28 家，累计到 12 月 60 家</td><td>1/3/4/7/9/12/15/18/21/23/25/28（月末累计）</td></tr>
+        <tr><td><b>月度贡献</b></td><td>1 月 11.90 万 → 12 月 469.77 万</td><td>前 6 个月合计 568.21 万（20.57%），后 6 个月 2,194.78 万（79.43%）</td></tr>
+        <tr><td><b>最大风险</b></td><td>2026 新店 30 天达成率约 50%</td><td>2027 要求 100%，等于开店质量必须翻一倍</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="bars" style="margin-top:14px">
+    <div class="brow"><div class="lb">1月</div><div class="track"><div class="fill" style="width:3.6%">1</div></div><div class="num">累计 1 / 33 家</div></div>
+    <div class="brow"><div class="lb">2月</div><div class="track"><div class="fill" style="width:10.7%">3</div></div><div class="num">累计 3 / 35 家</div></div>
+    <div class="brow"><div class="lb">3月</div><div class="track"><div class="fill" style="width:14.3%">4</div></div><div class="num">累计 4 / 36 家</div></div>
+    <div class="brow"><div class="lb">4月</div><div class="track"><div class="fill" style="width:25%">7</div></div><div class="num">累计 7 / 39 家</div></div>
+    <div class="brow"><div class="lb">5月</div><div class="track"><div class="fill" style="width:32.1%">9</div></div><div class="num">累计 9 / 41 家</div></div>
+    <div class="brow"><div class="lb">6月</div><div class="track"><div class="fill" style="width:42.9%">12</div></div><div class="num">累计 12 / 44 家</div></div>
+    <div class="brow"><div class="lb">7月</div><div class="track"><div class="fill" style="width:53.6%">15</div></div><div class="num">累计 15 / 47 家</div></div>
+    <div class="brow"><div class="lb">8月</div><div class="track"><div class="fill" style="width:64.3%">18</div></div><div class="num">累计 18 / 50 家</div></div>
+    <div class="brow"><div class="lb">9月</div><div class="track"><div class="fill" style="width:75%">21</div></div><div class="num">累计 21 / 53 家</div></div>
+    <div class="brow"><div class="lb">10月</div><div class="track"><div class="fill" style="width:82.1%">23</div></div><div class="num">累计 23 / 55 家</div></div>
+    <div class="brow"><div class="lb">11月</div><div class="track"><div class="fill" style="width:89.3%">25</div></div><div class="num">累计 25 / 57 家</div></div>
+    <div class="brow"><div class="lb">12月</div><div class="track"><div class="fill red" style="width:100%">28</div></div><div class="num">累计 28 / 60 家</div></div>
+  </div>
+
+  <h3>六、12 个月必达线（含累计节点与店日均要求）</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>月份</th><th>存量（万）</th><th>新店（万）</th><th>当月必达（万）</th><th>累计必达（万）</th><th>累计占比</th><th>vs 时间进度</th><th>在营店数</th><th>全店日均（元）</th><th>存量店日均（元）</th></tr></thead>
+      <tbody>
+        <tr><td>1月</td><td>698.27</td><td>11.90</td><td><b>710.17</b></td><td>710.17</td><td>6.57%</td><td class="up">-1.76pp</td><td>33</td><td>6,940</td><td>7,039</td></tr>
+        <tr><td>2月</td><td>665.83</td><td>42.32</td><td><b>708.16</b></td><td>1,418.33</td><td>13.11%</td><td class="up">-3.56pp</td><td>35</td><td>7,226</td><td>7,431</td></tr>
+        <tr><td>3月</td><td>642.98</td><td>59.49</td><td><b>702.47</b></td><td>2,120.80</td><td>19.60%</td><td class="up">-5.40pp</td><td>36</td><td>6,296</td><td>6,482</td></tr>
+        <tr><td>4月</td><td>657.88</td><td>99.35</td><td><b>757.24</b></td><td>2,878.04</td><td>26.60%</td><td class="up">-6.73pp</td><td>39</td><td>6,472</td><td>6,853</td></tr>
+        <tr><td>5月</td><td>673.22</td><td>149.22</td><td><b>822.44</b></td><td>3,700.48</td><td>34.21%</td><td class="up">-7.46pp</td><td>41</td><td>6,469</td><td>6,786</td></tr>
+        <tr><td>6月</td><td>665.01</td><td>205.93</td><td><b>870.94</b></td><td>4,571.42</td><td>42.26%</td><td class="up">-7.74pp</td><td>44</td><td>6,598</td><td>6,927</td></tr>
+        <tr><td>7月</td><td>723.05</td><td>275.12</td><td><b>998.17</b></td><td>5,569.59</td><td>51.49%</td><td class="up">-6.84pp</td><td>47</td><td>6,851</td><td>7,289</td></tr>
+        <tr><td>8月</td><td>730.27</td><td>328.15</td><td><b>1,058.43</b></td><td>6,628.02</td><td>61.27%</td><td class="up">-5.40pp</td><td>50</td><td>6,829</td><td>7,362</td></tr>
+        <tr><td>9月</td><td>692.25</td><td>366.89</td><td><b>1,059.14</b></td><td>7,687.16</td><td>71.06%</td><td class="up">-3.94pp</td><td>53</td><td>6,662</td><td>7,211</td></tr>
+        <tr><td>10月</td><td>636.00</td><td>363.13</td><td><b>999.13</b></td><td>8,686.29</td><td><span class="badge b-g">80.30%</span></td><td>55</td><td>5,860</td><td>6,411</td></tr>
+        <tr><td>11月</td><td>609.43</td><td>391.72</td><td><b>1,001.15</b></td><td>9,687.44</td><td><span class="badge b-g">89.55%</span></td><td>57</td><td>5,854</td><td>6,348</td></tr>
+        <tr><td>12月</td><td>660.26</td><td>469.77</td><td><b>1,130.04</b></td><td><b>10,817.47</b></td><td>100%</td><td class="down">持平</td><td>60</td><td>6,075</td><td>6,656</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">
+    ＊上半年只占 42.26%，下半年要打 57.74%（6,246.05 万）。7 月起当月必达连续 6 个月过 999 万，这是全年最集中的一段，资源必须提前压到 7 月前。<br>
+    ＊存量店日均最低的月份是 11 月（6,348 元），但绝对值仍比现在高 37.52%——<b>没有一个月可以放松</b>。<br>
+    ＊「vs 时间进度」是这套目标的性格：<b>上半年天然跑输时间进度，到 6 月末差 7.74pp（约 558 万）最大，然后逐月收窄、12 月归零</b>。所以上半年不追「完成率」，只追「累计缺口不扩大」；真正的追平从 7 月开始，Q3+Q4 要打 6,246.05 万。
+  </p>
+
+  <div class="tw" style="margin-top:14px">
+    <table>
+      <thead><tr><th>季度</th><th>季度必达（万）</th><th>累计（万）</th><th>累计进度</th><th style="text-align:left">季度特征</th></tr></thead>
+      <tbody>
+        <tr><td>Q1</td><td><b>2,120.80</b></td><td>2,120.80</td><td>19.60%</td><td style="text-align:left">店少人稳，主要靠存量提幅（2 月日均要求全年最高 7,431 元）</td></tr>
+        <tr><td>Q2</td><td><b>2,450.62</b></td><td>4,571.42</td><td>42.26%</td><td style="text-align:left">新店开始上量（累计 12 家），存量守 6,786-6,927 元</td></tr>
+        <tr><td>Q3</td><td><b>3,115.74</b></td><td>7,687.16</td><td>71.06%</td><td style="text-align:left">旺季 + 新店最多（累计 21 家），全店日均要 6,662-6,851 元</td></tr>
+        <tr><td>Q4</td><td><b>3,130.32</b></td><td>10,817.47</td><td>100%</td><td style="text-align:left">淡季但新店补齐到 28 家，靠店数托住总量</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>七、必达的五个卡点与对冲（不谈「完不成」，只谈「怎么守住」）</h3>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:17%">卡点</th><th style="width:15%">失守的代价</th><th>必达动作（可考核）</th><th style="width:13%">检查频率</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 单量回补</b></td>
+          <td>≈1,342.93 万</td>
+          <td>月单量 30.92 → <b>38.08 万单</b>；单店日均客流 ≥ 350 人；社群日任务（每日 2 条 + 1 爆品）；周末外摆 / 异业每周 ≥1 场；储值绑复购，储值渗透率 ≥ 8%</td>
+          <td>日跟踪 / 周复盘</td>
+        </tr>
+        <tr>
+          <td><b>② 客单提升</b></td>
+          <td>≈626.06 万</td>
+          <td>客单 15.63 → <b>17.00 元</b>；酒水按季切白酒 / 啤酒 / 礼盒；冻品与洗化各上 2 组组合装；收银端加价购 100% 开口</td>
+          <td>周复盘</td>
+        </tr>
+        <tr>
+          <td><b>③ 新店零折扣</b></td>
+          <td>2,763.00 万</td>
+          <td>28 家全部按 5,829 元 / 店日开；开业 30 天达成率 <b>100%</b>；开业 SOP 前置 45 天；不合格店 7 天内启动一店一策</td>
+          <td>开业后 7 / 30 / 90 天</td>
+        </tr>
+        <tr>
+          <td><b>④ 人力前置</b></td>
+          <td>拖累 ③ 与 ①</td>
+          <td>28 家新店按开业前 30 天配齐店长 + 店员；储备店长常备 8 人（新店数 × 28%）；督导按 1 人 7 店配置，2027 需增至 9 人</td>
+          <td>月度</td>
+        </tr>
+        <tr>
+          <td><b>⑤ 淡季不失速</b></td>
+          <td>Q4 少收 300-400 万</td>
+          <td>10-11 月存量日均仍要 6,411 / 6,348 元：提前锁定火锅季 （10-12 月）、双 11 / 双 12 档期、年货节预售；淡季品类替换清单 9 月底前定稿</td>
+          <td>季度</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>八、2027 承接动作（全部按必达线设定，不打折）</h3>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:20%">抓手</th><th style="width:26%">必达目标（可量化）</th><th>关键动作</th><th style="width:9%;text-align:right">权重</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 存量日均修复</b></td>
+          <td>4,616 → <b>6,896 元</b>（年均）<br>旺季 8 月要到 7,362 元</td>
+          <td>31 家一店一策建档；14 家攻坚店单独配动作；日均 &lt;4,500 的店周度盯；月销 20 万+ 大店从 2 家扩到 8 家</td>
+          <td>35%</td>
+        </tr>
+        <tr>
+          <td><b>② 单量回补</b></td>
+          <td>月单量 <b>38.08 万单</b>（+23.16%）<br>单店日均客流 ≥350 人</td>
+          <td>社群日任务；周末外摆每周 ≥1 场；储值渗透率 ≥8%；引流品不砍、限购代替涨价</td>
+          <td>30%</td>
+        </tr>
+        <tr>
+          <td><b>③ 客单与结构</b></td>
+          <td>客单 <b>17.00 元</b>（+8.76%）；冻品回 8%、洗化回 7.5%；酒水淡季守 32%</td>
+          <td>组合装 / 加价购 / 礼盒三条线；冻品火锅季、烧烤季双档；洗化量贩装</td>
+          <td>20%</td>
+        </tr>
+        <tr>
+          <td><b>④ 开店即满产</b></td>
+          <td>28 家全部 5,829 元 / 店日；30 天达成率 100%</td>
+          <td>开业 SOP 前置 45 天；前 90 天单独核算；开店与养店两套考核；储备店长常备 8 人</td>
+          <td>15%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tip">
+    <b>述职讲法（建议原话，100% 承接版）</b>
+    <span class="q">"10,817 万我不打折，按 100% 接。拆开就三个必达数：存量 31 家要从 5,799.58 万做到 7,768.57 万，缺 1,968.99 万；12 月待开 1 家 285.91 万；新开 28 家 2,763 万、不留爬坡期。存量这 1,968.99 万，我拆成两组可考核的数：月单量 30.92 万单做到 38.08 万单，贡献 1,342.93 万；客单价 15.63 元做到 17.00 元，贡献 626.06 万。这两组数到位，缺口正好补齐，一分不差。"</span>
+    <span class="q" style="margin-top:8px">"我要的不是降目标，是三个前置条件：一是 28 家新店按开业前 30 天配齐人，储备店长常备 8 人；二是 14 家攻坚店给我一店一策的调改权限（陈列、品类、店长换人）；三是 7-12 月的旺季资源（陈列位、爆品配额、临时人力）在 6 月底前给到。这三条到位，我按 100% 交；哪条不到位，我提前一个月报风险，不等到年底算总账。"</span>
   </div>
 
   <details style="margin-top:14px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px 16px">
-    <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)">展开：32 家存量门店 2027 年目标明细（万元）</summary>
+    <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)">展开：32 家存量门店 2027 必达明细（万元）</summary>
     <div class="tw" style="margin-top:10px">
       <table class="wt">
-        <thead><tr><th style="width:38%">门店</th><th style="width:16%">2027 年初店龄</th><th>全年目标</th><th>月均</th><th>隐含日均(元)</th></tr></thead>
+        <thead><tr><th style="width:38%">门店</th><th style="width:16%">2027 年初店龄</th><th>全年必达</th><th>月均</th><th>隐含日均（元）</th></tr></thead>
         <tbody>
-        <tr><td>济南文庄新居店</td><td>6个月以内</td><td>455.95</td><td>38.00</td><td>12,492</td></tr>
-<tr><td>济南袁柳小区店</td><td>6个月以内</td><td>407.64</td><td>33.97</td><td>11,168</td></tr>
-<tr><td>济南白马南路店</td><td>6-12个月</td><td>362.90</td><td>30.24</td><td>9,942</td></tr>
-<tr><td>济南香溢紫郡店</td><td>6个月以内</td><td>334.67</td><td>27.89</td><td>9,169</td></tr>
-<tr><td>济南万科城店</td><td>6-12个月</td><td>314.77</td><td>26.23</td><td>8,624</td></tr>
-<tr><td>济南梁王新城</td><td>6-12个月</td><td>310.31</td><td>25.86</td><td>8,502</td></tr>
-<tr><td>济南市南全福店</td><td>6个月以内</td><td>300.14</td><td>25.01</td><td>8,223</td></tr>
-<tr><td>济南锦绣泉城店</td><td>6个月以内</td><td>295.70</td><td>24.64</td><td>8,101</td></tr>
-<tr><td>济南阳光佳园店</td><td>6个月以内</td><td>295.06</td><td>24.59</td><td>8,084</td></tr>
-<tr><td>济南城投伴山居店</td><td>6-12个月</td><td>294.27</td><td>24.52</td><td>8,062</td></tr>
-<tr><td>济南12月待开01（名称待补）</td><td>6个月以内</td><td>285.91</td><td>23.83</td><td>7,833</td></tr>
-<tr><td>济南天鸿万卷府店</td><td>6-12个月</td><td>282.22</td><td>23.52</td><td>7,732</td></tr>
-<tr><td>济南鲁建小区店</td><td>6-12个月</td><td>271.51</td><td>22.63</td><td>7,439</td></tr>
-<tr><td>济南御山首府店</td><td>6-12个月</td><td>262.27</td><td>21.86</td><td>7,185</td></tr>
-<tr><td>济南绿地国际花都店</td><td>6-12个月</td><td>258.89</td><td>21.57</td><td>7,093</td></tr>
-<tr><td>济南泰悦赫府店</td><td>6个月以内</td><td>258.24</td><td>21.52</td><td>7,075</td></tr>
-<tr><td>济南香溢澜庭店</td><td>6-12个月</td><td>248.74</td><td>20.73</td><td>6,815</td></tr>
-<tr><td>济南海信九麓府店</td><td>6-12个月</td><td>239.77</td><td>19.98</td><td>6,569</td></tr>
-<tr><td>济南中海山湖壹号店</td><td>6-12个月</td><td>238.94</td><td>19.91</td><td>6,546</td></tr>
-<tr><td>济南春华居店</td><td>6个月以内</td><td>234.75</td><td>19.56</td><td>6,432</td></tr>
-<tr><td>济南中建新悦城店</td><td>6-12个月</td><td>214.13</td><td>17.84</td><td>5,867</td></tr>
-<tr><td>济南保利和塘悦色店</td><td>6-12个月</td><td>214.10</td><td>17.84</td><td>5,866</td></tr>
-<tr><td>济南祝甸东方花园店</td><td>6个月以内</td><td>193.47</td><td>16.12</td><td>5,301</td></tr>
-<tr><td>济南仁华居店</td><td>6-12个月</td><td>192.85</td><td>16.07</td><td>5,284</td></tr>
-<tr><td>济南狮子张店</td><td>6个月以内</td><td>190.95</td><td>15.91</td><td>5,231</td></tr>
-<tr><td>济南祥泰城店</td><td>6-12个月</td><td>175.60</td><td>14.63</td><td>4,811</td></tr>
-<tr><td>济南天鸿万象东方店</td><td>6-12个月</td><td>172.03</td><td>14.34</td><td>4,713</td></tr>
-<tr><td>济南中海云著店</td><td>6-12个月</td><td>168.28</td><td>14.02</td><td>4,610</td></tr>
-<tr><td>济南文贤居店</td><td>6-12个月</td><td>159.46</td><td>13.29</td><td>4,369</td></tr>
-<tr><td>济南御景台店</td><td>6-12个月</td><td>144.63</td><td>12.05</td><td>3,962</td></tr>
-<tr><td>济南北徐花园店</td><td>6-12个月</td><td>139.70</td><td>11.64</td><td>3,827</td></tr>
-<tr><td>济南伟东新都店</td><td>6个月以内</td><td>136.63</td><td>11.39</td><td>3,743</td></tr>
+        <tr><td style="text-align:left">济南文庄新居店</td><td>6个月以内</td><td>455.95</td><td>38.00</td><td>12,492</td></tr>
+        <tr><td style="text-align:left">济南袁柳小区店</td><td>6个月以内</td><td>407.64</td><td>33.97</td><td>11,168</td></tr>
+        <tr><td style="text-align:left">济南白马南路店</td><td>6-12个月</td><td>362.90</td><td>30.24</td><td>9,942</td></tr>
+        <tr><td style="text-align:left">济南香溢紫郡店</td><td>6个月以内</td><td>334.67</td><td>27.89</td><td>9,169</td></tr>
+        <tr><td style="text-align:left">济南万科城店</td><td>6-12个月</td><td>314.77</td><td>26.23</td><td>8,624</td></tr>
+        <tr><td style="text-align:left">济南梁王新城</td><td>6-12个月</td><td>310.31</td><td>25.86</td><td>8,502</td></tr>
+        <tr><td style="text-align:left">济南市南全福店</td><td>6个月以内</td><td>300.14</td><td>25.01</td><td>8,223</td></tr>
+        <tr><td style="text-align:left">济南锦绣泉城店</td><td>6个月以内</td><td>295.70</td><td>24.64</td><td>8,101</td></tr>
+        <tr><td style="text-align:left">济南阳光佳园店</td><td>6个月以内</td><td>295.06</td><td>24.59</td><td>8,084</td></tr>
+        <tr><td style="text-align:left">济南城投伴山居店</td><td>6-12个月</td><td>294.27</td><td>24.52</td><td>8,062</td></tr>
+        <tr><td style="text-align:left">济南大辛庄店（12月待开）</td><td>6个月以内</td><td>285.91</td><td>23.83</td><td>7,833</td></tr>
+        <tr><td style="text-align:left">济南天鸿万卷府店</td><td>6-12个月</td><td>282.22</td><td>23.52</td><td>7,732</td></tr>
+        <tr><td style="text-align:left">济南鲁建小区店</td><td>6-12个月</td><td>271.51</td><td>22.63</td><td>7,439</td></tr>
+        <tr><td style="text-align:left">济南御山首府店</td><td>6-12个月</td><td>262.27</td><td>21.86</td><td>7,185</td></tr>
+        <tr><td style="text-align:left">济南绿地国际花都店</td><td>6-12个月</td><td>258.89</td><td>21.57</td><td>7,093</td></tr>
+        <tr><td style="text-align:left">济南泰悦赫府店</td><td>6个月以内</td><td>258.24</td><td>21.52</td><td>7,075</td></tr>
+        <tr><td style="text-align:left">济南香溢澜庭店</td><td>6-12个月</td><td>248.74</td><td>20.73</td><td>6,815</td></tr>
+        <tr><td style="text-align:left">济南海信九麓府店</td><td>6-12个月</td><td>239.77</td><td>19.98</td><td>6,569</td></tr>
+        <tr><td style="text-align:left">济南中海山湖壹号店</td><td>6-12个月</td><td>238.94</td><td>19.91</td><td>6,546</td></tr>
+        <tr><td style="text-align:left">济南春华居店</td><td>6个月以内</td><td>234.75</td><td>19.56</td><td>6,432</td></tr>
+        <tr><td style="text-align:left">济南中建新悦城店</td><td>6-12个月</td><td>214.13</td><td>17.84</td><td>5,867</td></tr>
+        <tr><td style="text-align:left">济南保利和塘悦色店</td><td>6-12个月</td><td>214.10</td><td>17.84</td><td>5,866</td></tr>
+        <tr><td style="text-align:left">济南祝甸东方花园店</td><td>6个月以内</td><td>193.47</td><td>16.12</td><td>5,301</td></tr>
+        <tr><td style="text-align:left">济南仁华居店</td><td>6-12个月</td><td>192.85</td><td>16.07</td><td>5,284</td></tr>
+        <tr><td style="text-align:left">济南狮子张店</td><td>6个月以内</td><td>190.95</td><td>15.91</td><td>5,231</td></tr>
+        <tr><td style="text-align:left">济南祥泰城店</td><td>6-12个月</td><td>175.60</td><td>14.63</td><td>4,811</td></tr>
+        <tr><td style="text-align:left">济南天鸿万象东方店</td><td>6-12个月</td><td>172.03</td><td>14.34</td><td>4,713</td></tr>
+        <tr><td style="text-align:left">济南中海云著店</td><td>6-12个月</td><td>168.28</td><td>14.02</td><td>4,610</td></tr>
+        <tr><td style="text-align:left">济南文贤居店</td><td>6-12个月</td><td>159.46</td><td>13.29</td><td>4,369</td></tr>
+        <tr><td style="text-align:left">济南御景台店</td><td>6-12个月</td><td>144.63</td><td>12.05</td><td>3,962</td></tr>
+        <tr><td style="text-align:left">济南北徐花园店</td><td>6-12个月</td><td>139.70</td><td>11.64</td><td>3,827</td></tr>
+        <tr><td style="text-align:left">济南伟东新都店</td><td>6个月以内</td><td>136.63</td><td>11.39</td><td>3,743</td></tr>
         </tbody>
       </table>
     </div>
   </details>
 
   <details style="margin-top:10px;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px 16px">
-    <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)">展开：28 家 2027 计划新店目标明细（万元）</summary>
+    <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)">展开：28 家 2027 计划新店必达明细（万元）</summary>
     <div class="tw" style="margin-top:10px">
       <table class="wt">
-        <thead><tr><th style="width:42%">计划门店批次</th><th style="width:16%">预计开业</th><th>全年目标</th><th>开业后日均(元)</th></tr></thead>
+        <thead><tr><th style="width:42%">计划门店批次</th><th style="width:16%">预计开业</th><th>全年必达</th><th>开业后日均（元）</th></tr></thead>
         <tbody>
-        <tr><td>济南-202701-批次009-001</td><td>2027-01</td><td>206.22</td><td>5,728</td></tr>
-<tr><td>济南-202702-批次238-001</td><td>2027-02</td><td>189.34</td><td>5,738</td></tr>
-<tr><td>济南-202702-批次238-002</td><td>2027-02</td><td>189.34</td><td>5,738</td></tr>
-<tr><td>济南-202703-批次239-001</td><td>2027-03</td><td>171.10</td><td>5,703</td></tr>
-<tr><td>济南-202704-批次240-001</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
-<tr><td>济南-202704-批次240-002</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
-<tr><td>济南-202704-批次240-003</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
-<tr><td>济南-202705-批次241-001</td><td>2027-05</td><td>137.63</td><td>5,734</td></tr>
-<tr><td>济南-202705-批次241-002</td><td>2027-05</td><td>137.63</td><td>5,734</td></tr>
-<tr><td>济南-202706-批次242-001</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
-<tr><td>济南-202706-批次242-002</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
-<tr><td>济南-202706-批次242-003</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
-<tr><td>济南-202707-批次243-001</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
-<tr><td>济南-202707-批次243-002</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
-<tr><td>济南-202707-批次243-003</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
-<tr><td>济南-202708-批次244-001</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
-<tr><td>济南-202708-批次244-002</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
-<tr><td>济南-202708-批次244-003</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
-<tr><td>济南-202709-批次245-001</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
-<tr><td>济南-202709-批次245-002</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
-<tr><td>济南-202709-批次245-003</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
-<tr><td>济南-202710-批次246-001</td><td>2027-10</td><td>44.05</td><td>4,894</td></tr>
-<tr><td>济南-202710-批次246-002</td><td>2027-10</td><td>44.05</td><td>4,894</td></tr>
-<tr><td>济南-202711-批次247-001</td><td>2027-11</td><td>28.17</td><td>4,695</td></tr>
-<tr><td>济南-202711-批次247-002</td><td>2027-11</td><td>28.17</td><td>4,695</td></tr>
-<tr><td>济南-202712-批次248-001</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
-<tr><td>济南-202712-批次248-002</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
-<tr><td>济南-202712-批次248-003</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
+        <tr><td style="text-align:left">济南-202701-批次009-001</td><td>2027-01</td><td>206.22</td><td>5,728</td></tr>
+        <tr><td style="text-align:left">济南-202702-批次238-001</td><td>2027-02</td><td>189.34</td><td>5,738</td></tr>
+        <tr><td style="text-align:left">济南-202702-批次238-002</td><td>2027-02</td><td>189.34</td><td>5,738</td></tr>
+        <tr><td style="text-align:left">济南-202703-批次239-001</td><td>2027-03</td><td>171.10</td><td>5,703</td></tr>
+        <tr><td style="text-align:left">济南-202704-批次240-001</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
+        <tr><td style="text-align:left">济南-202704-批次240-002</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
+        <tr><td style="text-align:left">济南-202704-批次240-003</td><td>2027-04</td><td>155.05</td><td>5,743</td></tr>
+        <tr><td style="text-align:left">济南-202705-批次241-001</td><td>2027-05</td><td>137.63</td><td>5,734</td></tr>
+        <tr><td style="text-align:left">济南-202705-批次241-002</td><td>2027-05</td><td>137.63</td><td>5,734</td></tr>
+        <tr><td style="text-align:left">济南-202706-批次242-001</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
+        <tr><td style="text-align:left">济南-202706-批次242-002</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
+        <tr><td style="text-align:left">济南-202706-批次242-003</td><td>2027-06</td><td>119.77</td><td>5,704</td></tr>
+        <tr><td style="text-align:left">济南-202707-批次243-001</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
+        <tr><td style="text-align:left">济南-202707-批次243-002</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
+        <tr><td style="text-align:left">济南-202707-批次243-003</td><td>2027-07</td><td>100.29</td><td>5,572</td></tr>
+        <tr><td style="text-align:left">济南-202708-批次244-001</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
+        <tr><td style="text-align:left">济南-202708-批次244-002</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
+        <tr><td style="text-align:left">济南-202708-批次244-003</td><td>2027-08</td><td>80.68</td><td>5,378</td></tr>
+        <tr><td style="text-align:left">济南-202709-批次245-001</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
+        <tr><td style="text-align:left">济南-202709-批次245-002</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
+        <tr><td style="text-align:left">济南-202709-批次245-003</td><td>2027-09</td><td>62.06</td><td>5,172</td></tr>
+        <tr><td style="text-align:left">济南-202710-批次246-001</td><td>2027-10</td><td>44.05</td><td>4,894</td></tr>
+        <tr><td style="text-align:left">济南-202710-批次246-002</td><td>2027-10</td><td>44.05</td><td>4,894</td></tr>
+        <tr><td style="text-align:left">济南-202711-批次247-001</td><td>2027-11</td><td>28.17</td><td>4,695</td></tr>
+        <tr><td style="text-align:left">济南-202711-批次247-002</td><td>2027-11</td><td>28.17</td><td>4,695</td></tr>
+        <tr><td style="text-align:left">济南-202712-批次248-001</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
+        <tr><td style="text-align:left">济南-202712-批次248-002</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
+        <tr><td style="text-align:left">济南-202712-批次248-003</td><td>2027-12</td><td>11.25</td><td>3,751</td></tr>
         </tbody>
       </table>
     </div>
   </details>
-
-  <h3 style="margin-top:24px">2027 承接动作（与目标对齐）</h3>
-  <div class="tw">
-    <table class="wt">
-      <thead><tr><th style="width:20%">抓手</th><th style="width:26%">目标（可量化）</th><th>关键动作</th><th style="width:9%;text-align:right">权重</th></tr></thead>
-      <tbody>
-        <tr>
-          <td><b>① 存量日均修复</b></td>
-          <td>4,849 → <b>5,500 元</b>（+13.43%）<br>→ 存量 6,424 万</td>
-          <td>32 家一店一策建档；日均 &lt;4,000 的 8 家专盯；周复盘红黄绿榜；20 万+ 大店扩到 8 家</td>
-          <td>35%</td>
-        </tr>
-        <tr>
-          <td><b>② 客流 / 单量回补</b></td>
-          <td>月订单 28.85 万（11月）→ <b>33 万</b>（+14.38%）<br>日均客流 ≥350 人/店</td>
-          <td>社群日任务（每日 2 条 + 1 爆品）；周末外摆 / 异业；储值绑复购；引流品不砍</td>
-          <td>25%</td>
-        </tr>
-        <tr>
-          <td><b>③ 品类结构补位</b></td>
-          <td>冻品回 <b>8%</b>（现 5.98%）；洗化回 <b>7.5%</b>（现 5.89%）；酒水淡季守 32%</td>
-          <td>冻品火锅季 / 烧烤季双档；洗化量贩装；酒水按季切白酒 / 啤酒 / 礼盒</td>
-          <td>25%</td>
-        </tr>
-        <tr>
-          <td><b>④ 开店与养店分离</b></td>
-          <td>新店 30 天达成率 <b>≥80%</b>；不合格店 100% 一店一策</td>
-          <td>开业 SOP 覆盖全部 28 家；前 90 天单独核算；开店目标与销售目标两套考核</td>
-          <td>15%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="tip">
-    <b>述职讲法</b>：承接动作只要三个数，领导才记得住——
-    <span class="q">"2027 年我只承诺三件事：存量店日均 5,500、月单量 33 万、冻品洗化回到 8% 和 7.5%。做到这三件，存量就能到 6,424 万，加上新店 2,349 万，全盘 8,773 万，是目标的 81%。"</span>
-  </div>
 </section>
 
-<!-- ===== P9 口径 ===== -->
+
+  <!-- ===== P9 口径 ===== -->
 <section id="p9">
   <h2>口径说明<span>数据可核</span></h2>
   <div class="tw">
@@ -762,7 +891,7 @@ footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line
         <tr><td style="text-align:left">门店数</td><td style="text-align:left">当月有销售的归一化门店数（不含停用/闭店）；12 月含大辛庄新店</td></tr>
         <tr><td style="text-align:left">数据截止</td><td style="text-align:left">2026-12-12（12 月为 12 天数据，跨月对比用 1-12 日同段）</td></tr>
         <tr><td style="text-align:left">单店日均</td><td style="text-align:left">当月实收 ÷ 当月天数 ÷ 在营门店数</td></tr>
-        <tr><td style="text-align:left">2027 目标</td><td style="text-align:left">《济南_2027年销售目标_汇总及逐店月度明细_20261113》济南_汇总页；存量＝历史系数＋3pp，新店＝固定日均 5,829 元；金额已按元换算为万元</td></tr>
+        <tr><td style="text-align:left">2027 必达</td><td style="text-align:left">《济南_2027年销售目标_汇总及逐店月度明细_20261113》济南_汇总页（存量＝历史系数＋3pp，新店＝固定日均 5,829 元），按 100% 完成倒排拆解</td></tr><tr><td style="text-align:left">起点年化</td><td style="text-align:left">9 月 20% ／ 10 月 35% ／ 11 月 45% 加权日均 × 365，代表 2027 年初既有产能，不含 12 月未结数据</td></tr><tr><td style="text-align:left">必达单量 / 客单</td><td style="text-align:left">必达年目标 ÷ 12 ÷ 客单价 ＝ 月单量；客单 15.63 元取 2026 年 9-11 月加权，必达客单 17.00 元为建议锁定值</td></tr>
       </tbody>
     </table>
   </div>
