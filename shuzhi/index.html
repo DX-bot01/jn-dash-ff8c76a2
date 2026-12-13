@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年度经营述职 · 济南区域</title>
+<style>
+:root{
+  --ink:#1F3864; --ink2:#2B4C7E; --line:#E2E8F0; --bg:#F5F7FA; --card:#FFFFFF;
+  --txt:#1E293B; --sub:#64748B; --up:#DC2626; --down:#16A34A; --warn:#D97706;
+  --g1:#EEF2F8; --g2:#DCE5F1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--txt);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 80px}
+
+/* 密码门 */
+#gate{position:fixed;inset:0;background:linear-gradient(160deg,#1F3864,#0F1F3A);z-index:9999;
+  display:flex;align-items:center;justify-content:center;padding:20px}
+#gate .box{background:#fff;border-radius:14px;padding:34px 28px;width:100%;max-width:340px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#gate h1{font-size:17px;color:var(--ink);letter-spacing:.5px}
+#gate p{font-size:12px;color:var(--sub);margin:8px 0 20px}
+#gate input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:16px;
+  text-align:center;letter-spacing:4px;outline:none}
+#gate input:focus{border-color:var(--ink2);box-shadow:0 0 0 3px rgba(43,76,126,.12)}
+#gate button{margin-top:14px;width:100%;padding:11px;background:var(--ink);color:#fff;border:0;border-radius:8px;
+  font-size:14px;font-weight:600;cursor:pointer;letter-spacing:2px}
+#gate .err{color:var(--up);font-size:12px;height:18px;margin-top:8px}
+
+/* 头部 */
+header{background:linear-gradient(140deg,#1F3864 0%,#2B4C7E 60%,#33517F 100%);color:#fff;
+  padding:34px 32px 28px;border-radius:0 0 18px 18px;margin-bottom:18px}
+header .tag{display:inline-block;font-size:11px;letter-spacing:2px;background:rgba(255,255,255,.16);
+  padding:3px 10px;border-radius:20px;margin-bottom:12px}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px}
+header .meta{font-size:12px;opacity:.82;margin-top:10px;line-height:1.9}
+header .meta b{font-weight:600;opacity:1}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;background:rgba(245,247,250,.96);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -16px 18px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav a{display:inline-block;font-size:12px;color:var(--sub);text-decoration:none;padding:4px 9px;border-radius:6px}
+nav a:hover{background:var(--g1);color:var(--ink)}
+
+/* 卡片 */
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px;margin-bottom:16px}
+h2{font-size:17px;color:var(--ink);margin-bottom:6px;padding-left:11px;border-left:4px solid var(--ink);line-height:1.3}
+h2 span{font-size:11px;color:var(--sub);font-weight:400;margin-left:8px;border:0}
+h3{font-size:14px;color:var(--ink2);margin:20px 0 10px;font-weight:600}
+h3:first-of-type{margin-top:14px}
+.lead{font-size:13px;color:var(--sub);margin-bottom:16px;padding-left:15px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.kpi{background:var(--g1);border-radius:10px;padding:14px 15px;border-left:3px solid var(--ink)}
+.kpi .k{font-size:11.5px;color:var(--sub);letter-spacing:.3px}
+.kpi .v{font-size:23px;font-weight:700;color:var(--ink);margin-top:4px;letter-spacing:-.5px}
+.kpi .v small{font-size:12px;font-weight:500;color:var(--sub);margin-left:2px}
+.kpi .s{font-size:11.5px;color:var(--sub);margin-top:3px}
+.kpi.r{border-left-color:var(--up)} .kpi.r .v{color:var(--up)}
+.kpi.g{border-left-color:var(--down)} .kpi.g .v{color:var(--down)}
+.kpi.y{border-left-color:var(--warn)} .kpi.y .v{color:var(--warn)}
+
+/* 表格 */
+.tw{overflow-x:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:640px}
+th{background:var(--g1);color:var(--ink);font-weight:600;padding:9px 8px;text-align:right;white-space:nowrap;
+  border-bottom:2px solid var(--g2);font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tbody tr:hover{background:#FAFCFF}
+tr.sum td{background:var(--g1);font-weight:700;color:var(--ink);border-top:2px solid var(--g2)}
+table.wt{min-width:0}
+table.wt th,table.wt td{white-space:normal;text-align:left;vertical-align:top;line-height:1.75}
+table.wt th{text-align:left}
+.up{color:var(--up);font-weight:600} .down{color:var(--down);font-weight:600}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;font-weight:600}
+.b-r{background:#FEE2E2;color:#B91C1C} .b-y{background:#FEF3C7;color:#B45309}
+.b-g{background:#DCFCE7;color:#15803D} .b-n{background:#F1F5F9;color:#64748B}
+
+/* 柱状 */
+.bars{margin-top:14px}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:12px}
+.brow .lb{width:96px;color:var(--sub);flex:none;text-align:right;font-size:11.5px}
+.brow .track{flex:1;background:var(--g1);border-radius:3px;height:20px;position:relative;overflow:hidden}
+.brow .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#2B4C7E,#4A6EA8);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:10.5px;font-weight:600}
+.brow .fill.red{background:linear-gradient(90deg,#B91C1C,#DC2626)}
+.brow .fill.green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.brow .fill.amber{background:linear-gradient(90deg,#B45309,#D97706)}
+.brow .num{width:104px;text-align:right;color:var(--ink);font-weight:600;flex:none;font-size:12px}
+
+/* 折线 */
+.chart{margin-top:12px;overflow-x:auto}
+svg.line{display:block;min-width:640px;width:100%;height:auto}
+
+/* 结论块 */
+.verdict{background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--ink);
+  border-radius:8px;padding:14px 16px;margin:14px 0;font-size:13px}
+.verdict b{color:var(--ink)}
+.verdict ol{margin:6px 0 0 18px} .verdict li{margin-bottom:5px}
+
+/* 讲法提示 */
+.tip{background:#FFFBF0;border:1px dashed #E8C77A;border-radius:8px;padding:12px 15px;font-size:12.5px;
+  color:#6B4E13;margin:14px 0;line-height:1.75}
+.tip b{color:#8A5A00}
+.tip .q{display:block;margin-top:6px;padding-left:14px;border-left:2px solid #E8C77A;color:#8A6414}
+
+/* 问题卡 */
+.issues{display:grid;gap:12px;margin-top:12px}
+.iss{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;position:relative}
+.iss .hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.iss .no{width:22px;height:22px;border-radius:6px;background:var(--ink);color:#fff;font-size:12px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.iss .tt{font-weight:700;color:var(--ink);font-size:13.5px}
+.iss .bd{font-size:12.5px;color:#334155;line-height:1.8}
+.iss .bd em{font-style:normal;color:var(--up);font-weight:600}
+.iss .fx{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:#0F5132}
+.iss .fx b{color:#0B3D26}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr}
+  header{padding:26px 20px 22px} header h1{font-size:21px}
+  section{padding:18px 15px}
+  .brow .lb{width:64px;font-size:11px} .brow .num{width:88px;font-size:11.5px}
+}
+footer{text-align:center;font-size:11.5px;color:var(--sub);padding:24px 0 0;line-height:1.9}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <h1>济南区域 · 年度述职</h1>
+    <p>2026 年终经营数据（内部，请勿外传）</p>
+    <input id="pw" type="password" inputmode="numeric" placeholder="请输入访问密码" autocomplete="off">
+    <button onclick="unlock()">进入</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<div class="wrap" id="main" style="display:none">
+<header>
+  <div class="tag">2026 ANNUAL REVIEW</div>
+  <h1>济南区域年度经营述职</h1>
+  <div class="meta">
+    汇报人：<b>L</b>　｜　区域：济南（31+1 家门店 · 四区）　｜　数据截至：<b>2026-12-08</b><br>
+    数据源：ERP 客单/类别/毛利报表 + 月度任务表（机构「小区乐济南」）　｜　口径：<b>实收金额</b>，不含毛利考核
+  </div>
+</header>
+
+<nav>
+  <a href="#p0">结论</a><a href="#p1">全年达成</a><a href="#p2">规模</a><a href="#p3">效率</a>
+  <a href="#p4">结构</a><a href="#p5">品类</a><a href="#p6">复盘</a><a href="#p7">收官</a><a href="#p8">明年</a><a href="#p9">口径</a>
+</nav>
+
+<!-- ===== P0 结论 ===== -->
+<section id="p0">
+  <h2>一页结论<span>领导只记这三句</span></h2>
+  <div class="kpis">
+    <div class="kpi"><div class="k">全年实收（YTD 12/8）</div><div class="v">3,863.60<small>万</small></div><div class="s">年规 7,646.26 万 · 达成 50.53%</div></div>
+    <div class="kpi g"><div class="k">门店规模</div><div class="v">6 → 32<small>家</small></div><div class="s">净增 26 家 · 年规 58 家，进度 55.17%</div></div>
+    <div class="kpi"><div class="k">月实收峰值</div><div class="v">535.41<small>万</small></div><div class="s">9 月 · 较 1 月 76.21 万 ×7.03</div></div>
+    <div class="kpi y"><div class="k">可比月任务完成度</div><div class="v">96.51<small>%</small></div><div class="s">8-11 月合计 1,965.74 / 2,036.82 万</div></div>
+    <div class="kpi r"><div class="k">11 月环比</div><div class="v">-8.35<small>%</small></div><div class="s">9 月见顶后连续两月下滑</div></div>
+    <div class="kpi g"><div class="k">客单价修复</div><div class="v">14.15 → 16.06</div><div class="s">8 月谷底 → 12 月 · +13.50%</div></div>
+  </div>
+
+  <div class="verdict">
+    <b>三句话讲完这一年：</b>
+    <ol>
+      <li><b>规模是唯一确定增量</b>：门店 6→32 家，月实收从 76 万做到峰值 535 万，全年 YTD 3,863.60 万；但<b>门店数只完成年规的 55.17%</b>，达成率低是分母问题，不是经营崩了。</li>
+      <li><b>9 月见顶，Q4 连续失速</b>：日均 178,471 → 158,726 → 150,323（-15.78%），核心是<b>单量跌 12.75%</b>，客单虽修复（15.63）但只补回 21.65 万、抵不过量跌 62.73 万。</li>
+      <li><b>能力已从"开店"转向"养店"</b>：单店日均 4,597 元（12 月）vs 年规隐含 7,907 元，差 41.87%。明年主战场是<b>单店日均与客流</b>，不再是开店数量。</li>
+    </ol>
+  </div>
+
+  <div class="tip">
+    <b>述职讲法</b>：开场别念数字，先给这三句，再用后面的表逐条举证。领导最容易追问的是"为什么达成率只有一半"——
+    <span class="q">标准答法：年规是按 12 月 58 家门店铺的，实际开到 32 家，分母差 26 家门店 ≈ 少铺 4,000 万年规；用可比的月任务口径，8-11 月完成 96.51%。</span>
+  </div>
+</section>
+
+<!-- ===== P1 全年达成 ===== -->
+<section id="p1">
+  <h2>全年月度达成<span>实收 vs 年规 vs 月任务</span></h2>
+  <p class="lead">两套目标必须分开讲：<b>年规</b>是年初按开店节奏铺的（越往后越重），<b>月任务</b>是每月按实际门店能力定的。达成率只能看后者。</p>
+  <div class="tw">
+  <table>
+    <thead><tr>
+      <th>月份</th><th>实收(元)</th><th>年规(元)</th><th>年规达成</th><th>月任务(元)</th><th>月达成</th>
+      <th>门店</th><th>店日均(元)</th><th>订单数</th><th>客单价</th><th>环比</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1月</td><td>762,056.71</td><td>762,056.71</td><td><span class="badge b-g">100.00%</span></td><td>—</td><td>—</td><td>6</td><td>4,097</td><td>33,945</td><td>22.45</td><td>—</td></tr>
+      <tr><td>2月</td><td>1,593,219.91</td><td>1,593,219.91</td><td><span class="badge b-g">100.00%</span></td><td>—</td><td>—</td><td>11</td><td>5,173</td><td>70,031</td><td>22.75</td><td class="up">+109.07%</td></tr>
+      <tr><td>3月</td><td>2,064,009.23</td><td>2,064,009.23</td><td><span class="badge b-g">100.00%</span></td><td>—</td><td>—</td><td>13</td><td>5,122</td><td>127,007</td><td>16.25</td><td class="up">+29.55%</td></tr>
+      <tr><td>4月</td><td>2,701,765.01</td><td>2,701,765.01</td><td><span class="badge b-g">100.00%</span></td><td>—</td><td>—</td><td>18</td><td>5,003</td><td>175,562</td><td>15.39</td><td class="up">+30.90%</td></tr>
+      <tr><td>5月</td><td>3,128,793.31</td><td>3,221,300.43</td><td><span class="badge b-y">97.13%</span></td><td>—</td><td>—</td><td>20</td><td>5,046</td><td>205,232</td><td>15.25</td><td class="up">+15.81%</td></tr>
+      <tr><td>6月</td><td>3,250,176.06</td><td>3,846,373.13</td><td><span class="badge b-r">84.50%</span></td><td>—</td><td>—</td><td>22</td><td>4,925</td><td>229,239</td><td>14.18</td><td class="up">+3.88%</td></tr>
+      <tr><td>7月</td><td>4,301,809.05</td><td>6,216,252.45</td><td><span class="badge b-r">69.20%</span></td><td>—</td><td>—</td><td>22</td><td>6,308</td><td>—</td><td>—</td><td class="up">+32.36%</td></tr>
+      <tr><td>8月</td><td>4,873,029.52</td><td>8,737,763.18</td><td><span class="badge b-r">55.77%</span></td><td>4,854,237.68</td><td><span class="badge b-g">100.39%</span></td><td>28</td><td>5,614</td><td>344,465</td><td>14.15</td><td class="up">+13.28%</td></tr>
+      <tr><td>9月</td><td><b>5,354,124.21</b></td><td>9,028,912.90</td><td><span class="badge b-r">59.30%</span></td><td>4,908,969.48</td><td><span class="badge b-g">109.07%</span></td><td>31</td><td><b>5,757</b></td><td><b>351,799</b></td><td>15.22</td><td class="up">+9.88%</td></tr>
+      <tr><td>10月</td><td>4,920,505.47</td><td>10,759,539.90</td><td><span class="badge b-r">45.73%</span></td><td>5,240,769.00</td><td><span class="badge b-y">93.89%</span></td><td>31</td><td>5,120</td><td>330,683</td><td>14.88</td><td class="down">-8.10%</td></tr>
+      <tr><td>11月</td><td>4,509,704.74</td><td>11,901,593.98</td><td><span class="badge b-r">37.89%</span></td><td>5,364,240.00</td><td><span class="badge b-r">84.07%</span></td><td>31</td><td>4,849</td><td>288,524</td><td>15.63</td><td class="down">-8.35%</td></tr>
+      <tr><td>12月<br><small style="color:#64748B">1-8日</small></td><td>1,176,768.88</td><td>15,629,818.67</td><td><span class="badge b-r">7.53%</span></td><td>5,248,241.00</td><td><span class="badge b-y">22.42%</span></td><td>32</td><td>4,597</td><td>73,272</td><td><b>16.06</b></td><td class="down">-4.26%<br><small style="color:#64748B">同比段</small></td></tr>
+      <tr class="sum"><td>合计</td><td>38,635,962.10</td><td>76,462,605.50</td><td>50.53%</td><td>—</td><td>—</td><td>32</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tip">
+    <b>述职讲法</b>：这张表只讲三个拐点——7 月日均跳到 6,308（新店集中开业）、9 月冲到峰值 535 万、10-11 月连续两月下滑。
+    <span class="q">"年规达成从 100% 掉到 37.89% 不是经营恶化，是年规每月按新增门店累加，而实际开店慢了 26 家。真正能衡量我的是月任务完成度：8 月 100.39%、9 月 109.07%、10 月 93.89%、11 月 84.07%。"</span>
+  </div>
+</section>
+
+<!-- ===== P2 规模 ===== -->
+<section id="p2">
+  <h2>主线一 · 规模<span>开店节奏 6 → 32 家</span></h2>
+  <p class="lead">全年净增 26 家，月均在营门店从 6 家到 32 家。开店集中在 7-9 月（新增 13 家），12 月首店大辛庄。</p>
+  <div class="grid2">
+    <div>
+      <h3>门店数：实际 vs 年规累计</h3>
+      <div class="bars">
+        <div class="brow"><div class="lb">1月</div><div class="track"><div class="fill" style="width:10.3%">6</div></div><div class="num">规 6</div></div>
+        <div class="brow"><div class="lb">2月</div><div class="track"><div class="fill" style="width:19%">11</div></div><div class="num">规 11</div></div>
+        <div class="brow"><div class="lb">3月</div><div class="track"><div class="fill" style="width:22.4%">13</div></div><div class="num">规 13</div></div>
+        <div class="brow"><div class="lb">4月</div><div class="track"><div class="fill" style="width:31%">18</div></div><div class="num">规 18</div></div>
+        <div class="brow"><div class="lb">5月</div><div class="track"><div class="fill" style="width:32.8%">20</div></div><div class="num">规 19</div></div>
+        <div class="brow"><div class="lb">6月</div><div class="track"><div class="fill" style="width:37.9%">22</div></div><div class="num">规 24</div></div>
+        <div class="brow"><div class="lb">7月</div><div class="track"><div class="fill" style="width:37.9%">22</div></div><div class="num">规 31</div></div>
+        <div class="brow"><div class="lb">8月</div><div class="track"><div class="fill" style="width:48.3%">28</div></div><div class="num">规 37</div></div>
+        <div class="brow"><div class="lb">9月</div><div class="track"><div class="fill" style="width:53.4%">31</div></div><div class="num">规 43</div></div>
+        <div class="brow"><div class="lb">10月</div><div class="track"><div class="fill" style="width:53.4%">31</div></div><div class="num">规 48</div></div>
+        <div class="brow"><div class="lb">11月</div><div class="track"><div class="fill" style="width:53.4%">31</div></div><div class="num">规 53</div></div>
+        <div class="brow"><div class="lb">12月</div><div class="track"><div class="fill red" style="width:55.2%">32</div></div><div class="num">规 58</div></div>
+      </div>
+      <p style="font-size:11.5px;color:#64748B;margin-top:10px">条形＝实际在营门店数（占年规 58 家的比例）；右侧＝年规累计门店数。</p>
+    </div>
+    <div>
+      <h3>规模结论</h3>
+      <div class="verdict" style="margin-top:8px">
+        <ol style="margin-left:16px">
+          <li><b>1-5 月节奏达标</b>：门店数与年规同步（5 月甚至多 1 家），月实收连续 5 个月环比正增长。</li>
+          <li><b>6 月起开始落后</b>：6 月实际 22 家 vs 年规 24 家，缺口从这时打开；7-11 月累计缺口扩大到 22 家。</li>
+          <li><b>12 月缺口 26 家</b>：年规 58 家 vs 实际 32 家，<em class="up">规模缺口是全年最大的未完成项</em>，也是年规达成率失真的根因。</li>
+          <li><b>新增店质量分化</b>：9 月开业 3 家（袁柳/泰悦/阳光佳园）中袁柳月销 20.87 万、阳光佳园 16.31 万，均进 TOP10；8 月 3 家中伟东新都仅 7.09 万，垫底。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P3 效率 ===== -->
+<section id="p3">
+  <h2>主线二 · 效率<span>单店日均与客单价</span></h2>
+  <p class="lead">规模上去了，效率没跟上。<b>单店日均 7 月见顶 6,308 元，之后连跌 5 个月到 4,597 元（-27.13%）</b>；客单价则在 8 月触底后修复。</p>
+
+  <h3>单店日均走势（元/店/天）</h3>
+  <div class="chart">
+    <svg class="line" viewBox="0 0 720 220" preserveAspectRatio="xMidYMid meet">
+      <g stroke="#E2E8F0" stroke-width="1">
+        <line x1="46" y1="30" x2="700" y2="30"/><line x1="46" y1="76" x2="700" y2="76"/>
+        <line x1="46" y1="122" x2="700" y2="122"/><line x1="46" y1="168" x2="700" y2="168"/>
+      </g>
+      <g fill="#94A3B8" font-size="10" text-anchor="end">
+        <text x="40" y="34">6,500</text><text x="40" y="80">5,500</text><text x="40" y="126">4,500</text><text x="40" y="172">3,500</text>
+      </g>
+      <polyline fill="none" stroke="#2B4C7E" stroke-width="2.4" stroke-linejoin="round"
+        points="46,163 114,78 182,80 241,89 300,85 359,93 418,44 477,68 536,57 595,84 654,98 713,103"/>
+      <g fill="#2B4C7E">
+        <circle cx="46" cy="163" r="3.2"/><circle cx="114" cy="78" r="3.2"/><circle cx="182" cy="80" r="3.2"/>
+        <circle cx="241" cy="89" r="3.2"/><circle cx="300" cy="85" r="3.2"/><circle cx="359" cy="93" r="3.2"/>
+        <circle cx="418" cy="44" r="4.2" fill="#DC2626"/><circle cx="477" cy="68" r="3.2"/>
+        <circle cx="536" cy="57" r="3.2"/><circle cx="595" cy="84" r="3.2"/><circle cx="654" cy="98" r="3.2"/>
+        <circle cx="706" cy="103" r="4.2" fill="#16A34A"/>
+      </g>
+      <g font-size="10.5" fill="#334155" text-anchor="middle">
+        <text x="46" y="182">4,097</text><text x="418" y="36" font-weight="700" fill="#DC2626">6,308</text>
+        <text x="708" y="120" font-weight="700" fill="#16A34A" text-anchor="end">4,597</text>
+      </g>
+      <g font-size="10" fill="#64748B" text-anchor="middle">
+        <text x="46" y="205">1月</text><text x="114" y="205">2月</text><text x="182" y="205">3月</text><text x="241" y="205">4月</text>
+        <text x="300" y="205">5月</text><text x="359" y="205">6月</text><text x="418" y="205">7月</text><text x="477" y="205">8月</text>
+        <text x="536" y="205">9月</text><text x="595" y="205">10月</text><text x="654" y="205">11月</text><text x="713" y="205">12月</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3>客单价：V 型修复</h3>
+      <div class="tw"><table style="min-width:auto">
+        <thead><tr><th>月份</th><th>客单价</th><th>订单数</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>1月</td><td>22.45</td><td>33,945</td><td><span class="badge b-n">基数期</span></td></tr>
+          <tr><td>6月</td><td>14.18</td><td>229,239</td><td><span class="badge b-r">谷底</span></td></tr>
+          <tr><td>8月</td><td>14.15</td><td>344,465</td><td><span class="badge b-r">全年最低</span></td></tr>
+          <tr><td>9月</td><td>15.22</td><td>351,799</td><td><span class="badge b-y">修复中</span></td></tr>
+          <tr><td>10月</td><td>14.88</td><td>330,683</td><td><span class="badge b-y">回落</span></td></tr>
+          <tr><td>11月</td><td>15.63</td><td>288,524</td><td><span class="badge b-y">回升</span></td></tr>
+          <tr><td>12月</td><td><b>16.06</b></td><td>73,272</td><td><span class="badge b-g">达标 16 元</span></td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:11.5px;color:#64748B;margin-top:8px">H2 客单目标 ≥16 元，12 月首次达成；但同期订单从 35.18 万跌到 28.85 万。</p>
+    </div>
+    <div>
+      <h3>11 月量价拆解（vs 10 月）</h3>
+      <div class="verdict" style="margin-top:8px">
+        <p style="margin-bottom:8px">11 月实收 <b>450.97 万</b> vs 10 月 492.05 万，<span class="down">-41.08 万（-8.34%）</span>：</p>
+        <table style="min-width:auto;margin-top:4px">
+          <tbody>
+            <tr><td style="text-align:left">客单价效应</td><td style="text-align:right">14.88 → 15.63</td><td style="text-align:right" class="up">+21.65 万</td></tr>
+            <tr><td style="text-align:left">单量效应</td><td style="text-align:right">330,683 → 288,524<br><small style="color:#64748B">-12.75%</small></td><td style="text-align:right" class="down">-62.73 万</td></tr>
+            <tr class="sum"><td style="text-align:left">合计</td><td></td><td style="text-align:right">-41.08 万</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:10px;font-size:12.5px"><b>结论：客单修复方向对，但量没保住。</b>客单每 +0.75 元只换回 21.65 万，抵不过少 4.22 万单的 62.73 万。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>述职讲法</b>：这一段是你最该主动认的账，别等领导问。
+    <span class="q">"9 月 5,757 元是我今年的天花板，但那是开业大促堆出来的。真实水平在 4,850-5,100 区间。11 月的下滑我拆过了：客单涨了 0.75 元，但单量掉了 4.2 万单，说明拉新和复购没跟上，客户是走掉的，不是不花钱。"</span>
+  </div>
+</section>
+
+<!-- ===== P4 结构 ===== -->
+<section id="p4">
+  <h2>主线三 · 结构<span>四区 / 直营加盟 / 头部集中度</span></h2>
+
+  <h3>11 月四区表现</h3>
+  <div class="tw"><table>
+    <thead><tr><th>区域</th><th>负责人</th><th>门店</th><th>11月实收(元)</th><th>占比</th><th>店均月销(元)</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>一区 · 西部</td><td>刘志远</td><td>9</td><td>1,417,739.10</td><td>31.44%</td><td>157,526</td><td><span class="badge b-g">规模最大</span></td></tr>
+      <tr><td>四区 · 历下</td><td>张韩</td><td>7</td><td>1,067,906.74</td><td>23.68%</td><td>152,558</td><td><span class="badge b-y">次席</span></td></tr>
+      <tr><td>二区 · 北圈</td><td>古子箴</td><td>8</td><td>919,137.95</td><td>20.38%</td><td>114,892</td><td><span class="badge b-r">店均最低</span></td></tr>
+      <tr><td>三区 · 新东站雪山</td><td>高硕</td><td>6</td><td>909,367.17</td><td>20.17%</td><td>151,561</td><td><span class="badge b-y">持平</span></td></tr>
+      <tr><td>其他（大辛庄等）</td><td>筹开</td><td>1</td><td>195,553.78</td><td>4.34%</td><td>195,554</td><td><span class="badge b-g">新店</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">注：梁王新城在 ERP 中无区域归属，11 月计入「其他」，12 月已按任务表划入三区。</p>
+
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3>直营 / 强加盟（11 月）</h3>
+      <div class="tw"><table style="min-width:auto">
+        <thead><tr><th>类型</th><th>门店</th><th>实收(元)</th><th>占比</th><th>店均月销</th></tr></thead>
+        <tbody>
+          <tr><td>直营</td><td>20</td><td>2,686,740.02</td><td>59.58%</td><td>134,337</td></tr>
+          <tr><td>强加盟</td><td>11</td><td>1,822,964.72</td><td>40.42%</td><td>165,724</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:11.5px;color:#64748B;margin-top:8px">强加盟店均比直营高 <b>23.36%</b>，直营店多但拖累平均——下半年「直营转加盟」方向有数据支撑。</p>
+    </div>
+    <div>
+      <h3>头部集中度</h3>
+      <div class="tw"><table style="min-width:auto">
+        <thead><tr><th>口径</th><th>H1（6月）</th><th>11月</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>TOP5 占比</td><td>40.72%</td><td>23.64%</td><td class="down">-17.08pp</td></tr>
+          <tr><td>TOP10 占比</td><td>71.82%</td><td>42.39%</td><td class="down">-29.43pp</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:11.5px;color:#64748B;margin-top:8px">门店从 22 家扩到 31 家，销售被摊薄，<b>没长出新的标杆大店</b>——最高单店 26.64 万（文庄新居），未出现 30 万+门店。</p>
+    </div>
+  </div>
+
+  <h3>11 月门店 TOP10 / 尾部 10 家</h3>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>TOP10 门店</th><th>实收(元)</th><th>客单价</th><th>尾部门店</th><th>实收(元)</th><th>客单价</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>文庄新居</td><td>266,432.80</td><td>16.95</td><td>北徐花园</td><td>57,927.40</td><td>16.47</td></tr>
+      <tr><td>2</td><td>袁柳小区</td><td>208,657.88</td><td>17.09</td><td>伟东新都</td><td>70,851.58</td><td>16.27</td></tr>
+      <tr><td>3</td><td>万科城</td><td>207,905.34</td><td>14.92</td><td>文贤居</td><td>88,876.35</td><td>15.89</td></tr>
+      <tr><td>4</td><td>梁王新城</td><td>195,553.78</td><td>15.89</td><td>中海云著</td><td>97,340.95</td><td>13.98</td></tr>
+      <tr><td>5</td><td>白马南路</td><td>187,487.54</td><td>15.77</td><td>狮子张</td><td>101,907.07</td><td>18.99</td></tr>
+      <tr><td>6</td><td>天鸿万卷府</td><td>181,209.64</td><td>14.76</td><td>御景台</td><td>109,063.86</td><td>13.71</td></tr>
+      <tr><td>7</td><td>香溢紫郡</td><td>171,558.97</td><td>16.82</td><td>仁华居</td><td>110,439.26</td><td>17.03</td></tr>
+      <tr><td>8</td><td>锦绣泉城</td><td>165,836.21</td><td>15.27</td><td>天鸿万象东方</td><td>114,685.40</td><td>12.53</td></tr>
+      <tr><td>9</td><td>保利和塘悦色</td><td>163,665.15</td><td>16.07</td><td>祝甸东方花园</td><td>118,049.78</td><td>14.85</td></tr>
+      <tr><td>10</td><td>阳光佳园</td><td>163,136.63</td><td>18.16</td><td>中建新悦城</td><td>126,124.80</td><td>17.66</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">头部 10 家合计 191.14 万（42.39%），尾部 10 家合计 99.53 万（22.07%），<b>头尾差 1.92 倍</b>；尾部多为 8-9 月新店，仍在爬坡。</p>
+
+  <div class="tip">
+    <b>述职讲法</b>：四区不是重点，<b>「直营店均低于加盟」和「没有标杆大店」才是你要主动摆出来的</b>，因为这两条直接指向明年的资源分配。
+    <span class="q">"我一共有 20 家直营、11 家加盟。加盟店均 16.57 万，直营 13.43 万，差 23%。不是加盟比我会做，是直营里新店占比高、又缺大店模板。明年直营要么转出去，要么先做出 3 家 30 万级的样板店。"</span>
+  </div>
+</section>
+
+<!-- ===== P5 品类 ===== -->
+<section id="p5">
+  <h2>品类结构<span>8 月 vs 11 月 · 占比迁移</span></h2>
+  <p class="lead">不经营生鲜，主战场是酒水饮料、休闲食品、乳品、冻品、洗化。<b>酒水饮料占比从 38.47% 降到 32.32%（-6.15pp）</b>，是全年结构最大的变化，也是单店日均下滑的直接原因之一。</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>二级类别</th><th>8月实收(元)</th><th>8月占比</th><th>11月实收(元)</th><th>11月占比</th><th>占比变化</th><th>金额变化</th></tr></thead>
+      <tbody>
+        <tr><td><b>酒水饮料</b></td><td>1,882,309</td><td>38.47%</td><td>1,457,481</td><td>32.32%</td><td class="down">-6.15pp</td><td class="down">-424,828</td></tr>
+        <tr><td>休闲食品</td><td>662,750</td><td>13.55%</td><td>678,881</td><td>15.05%</td><td class="up">+1.50pp</td><td class="up">+16,131</td></tr>
+        <tr><td>乳制品</td><td>554,177</td><td>11.33%</td><td>536,667</td><td>11.90%</td><td class="up">+0.57pp</td><td class="down">-17,510</td></tr>
+        <tr><td>冻品</td><td>403,563</td><td>8.25%</td><td>269,709</td><td>5.98%</td><td class="down">-2.27pp</td><td class="down">-133,854</td></tr>
+        <tr><td>洗化百货</td><td>380,300</td><td>7.77%</td><td>265,701</td><td>5.89%</td><td class="down">-1.88pp</td><td class="down">-114,599</td></tr>
+        <tr><td>调味干货</td><td>194,098</td><td>3.97%</td><td>269,667</td><td>5.98%</td><td class="up">+2.01pp</td><td class="up">+75,569</td></tr>
+        <tr><td>方便食品</td><td>247,283</td><td>5.05%</td><td>248,238</td><td>5.50%</td><td class="up">+0.45pp</td><td class="up">+955</td></tr>
+        <tr><td>米面粮油</td><td>157,024</td><td>3.21%</td><td>213,930</td><td>4.74%</td><td class="up">+1.53pp</td><td class="up">+56,906</td></tr>
+        <tr class="sum"><td>合计（16 类）</td><td>4,892,845<sup>*</sup></td><td>100%</td><td>4,509,705</td><td>100%</td><td>—</td><td class="down">-383,140</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:8px">＊8 月类别报表无门店维度，含 8/7 停用的梦世界店，合计比客单报表高 1.98 万；同口径全盘减量为 -36.33 万。</p>
+  <div class="verdict" style="margin-top:16px">
+    <b>结构判断：</b>
+    <ol style="margin-left:18px">
+      <li><b>夏季酒水退潮是季节性，但跌幅超预期</b>：酒水饮料减 42.48 万，而全盘同口径只减 36.33 万——光酒水一家的减量就<em>超过全盘减量的 116.9%</em>，等于说<b>除去酒水，其余 15 个品类合计是正增长 6.15 万</b>。</li>
+      <li><b>民生刚需类在补位</b>：调味干货 +2.01pp、米面粮油 +1.53pp、休闲食品 +1.50pp，说明门店在往「社区日常采购」转型，这是好事，但客单低、毛利薄。</li>
+      <li><b>冻品、洗化退得最快</b>：冻品 -2.27pp、洗化 -1.88pp，两项合计少 24.85 万。这两类是差异化和毛利担当，掉了就是竞争力下降。</li>
+    </ol>
+  </div>
+  <div class="tip">
+    <b>述职讲法</b>：品类是领导最容易被说服的一块——用「酒水一家的减量就超过了全盘减量」这个反证，把问题锁定到单一品类，再谈明年怎么补。
+    <span class="q">"11 月全盘比 8 月少了 36.3 万，酒水饮料一家少了 42.5 万。意思是除去酒水，其他 15 个品类其实是涨的。所以明年的动作很清楚：淡季酒水靠白酒/礼盒顶上，冻品和洗化必须回到 8 月的水平。"</span>
+  </div>
+</section>
+
+<!-- ===== P6 复盘 ===== -->
+<section id="p6">
+  <h2>复盘 · 三个真问题<span>只讲能改的</span></h2>
+  <div class="issues">
+    <div class="iss">
+      <div class="hd"><div class="no">1</div><div class="tt">规模没跟上，但在用 58 家门店的年规考核 32 家门店</div><span class="badge b-r">P0</span></div>
+      <div class="bd">
+        年规累计门店 58 家，实际在营 32 家，缺口 26 家（<em>完成 55.17%</em>）。年规按月铺，12 月单月年规 1,562.98 万，而实际能力约 470 万——<b>分母比分子大 3.3 倍</b>，全年达成率 50.53% 是被结构性稀释的。
+      </div>
+      <div class="fx"><b>明年改法：</b>年规分母改为「按实际在营门店数×单店能力」动态核定；开店目标与销售目标分离考核，不再用一张表两个口径。</div>
+    </div>
+    <div class="iss">
+      <div class="hd"><div class="no">2</div><div class="tt">单量流失是主因，不是客单价问题</div><span class="badge b-r">P0</span></div>
+      <div class="bd">
+        订单从 9 月峰值 351,799 跌到 11 月 288,524（<em>-17.99%，两个月少 6.33 万单</em>）。11 月量价拆解显示：量效应 -62.73 万，价效应 +21.65 万。客单价从 14.15 修到 16.06（+13.50%），但<b>是用「少卖便宜货」换来的，不是「多卖贵货」</b>。
+      </div>
+      <div class="fx"><b>明年改法：</b>把「日均客流/单量」提升为一级考核指标，与客单价并列；低客单引流品保留，用组合购把客单拉起来而不是砍掉引流品。</div>
+    </div>
+    <div class="iss">
+      <div class="hd"><div class="no">3</div><div class="tt">新店爬坡弱，开业质量没兜住</div><span class="badge b-y">P1</span></div>
+      <div class="bd">
+        8-9 月新开 6 家，11 月仍有 4 家落在尾部 10 名：北徐花园 5.79 万、伟东新都 7.09 万、狮子张 10.19 万、御景台 10.91 万。<b>9 月开业的袁柳/阳光佳园进了 TOP10，8 月开的伟东新都/狮子张没起来</b>——说明 9 月后调整过的开业 SOP 是有效的，但没覆盖到全部批次。
+      </div>
+      <div class="fx"><b>明年改法：</b>开业 30 天达成率 &lt;80% 强制一店一策；新店前 90 天单独核算，不进老店池子平均。</div>
+    </div>
+  </div>
+  <div class="tip">
+    <b>述职讲法</b>：三个问题按「口径问题 → 经营问题 → 执行问题」排序，先讲客观再讲主观，最后落在「我明年怎么改」。<b>千万别只讲成绩不讲问题</b>——年终述职领导最想看的是你有没有把问题想清楚。
+  </div>
+</section>
+
+<!-- ===== P7 收官 ===== -->
+<section id="p7">
+  <h2>12 月收官测算<span>剩 23 天，缺口 407.15 万</span></h2>
+  <div class="kpis" style="margin-top:10px">
+    <div class="kpi"><div class="k">12月任务</div><div class="v">524.82<small>万</small></div><div class="s">31 天 · 日均需 169,298</div></div>
+    <div class="kpi y"><div class="k">已完成（1-8日）</div><div class="v">117.68<small>万</small></div><div class="s">完成度 22.42%</div></div>
+    <div class="kpi r"><div class="k">剩余 23 天需日均</div><div class="v">177,021<small>元</small></div><div class="s">比当前日均高 20.34%</div></div>
+  </div>
+  <div class="verdict" style="margin-top:14px">
+    <b>测算结论：</b>
+    <ol style="margin-left:18px">
+      <li>按当前日均（147,096 元）自然收官，全月约 <b>456.00 万</b>，完成度 <b>86.89%</b>，缺口约 68.83 万。</li>
+      <li>要完成任务需日均 177,021 元，比当前高 <b>20.34%</b>——12 月是旺季（季节指数 1.15），冲一冲有可能，但需要明确动作。</li>
+      <li><b>建议目标：保 88-90%（461.8-472.3 万）</b>，把缺口控制在 55-63 万；硬冲 100% 会牺牲 1 月备货和陈列。</li>
+      <li>同期对比：12 月 1-8 日 117.68 万 vs 11 月 1-8 日 122.91 万，<span class="down">-4.26%</span>，开局偏弱，靠客单（16.06）撑住。</li>
+    </ol>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <h3>剩余 23 天三个必须打的动作</h3>
+      <div class="tw"><table style="min-width:auto">
+        <thead><tr><th>动作</th><th>目标增量</th><th>抓手</th></tr></thead>
+        <tbody>
+          <tr><td>元旦/圣诞双节礼盒</td><td>+12 万</td><td>白酒礼盒、坚果礼盒铺 15 家 A 类店</td></tr>
+          <tr><td>冻品/火锅季</td><td>+15 万</td><td>火锅料/丸类/羊肉卷，端架 + 社群预售</td></tr>
+          <tr><td>储值转化</td><td>+8 万</td><td>充 200 送 20，锁定 1 月复购</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>全年关键结论（一句话版）</h3>
+      <div class="verdict" style="margin-top:8px;font-size:13px">
+        <b>规模翻 5 倍，效率跌 27%，靠客单修复保住体面。</b><br><br>
+        2026 年我做成了一件事：把济南从 6 家店做成 32 家店、月销从 76 万做到 500 万级。<br>
+        没做成两件事：门店没开到 58 家；单店日均从 6,308 掉到 4,597。<br>
+        2027 年的题目不是继续开店，是<b>把 32 家店的单店日均从 4,597 拉回 5,500</b>。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P8 明年 ===== -->
+<section id="p8">
+  <h2>2027 年打法<span>三个抓手 + 可考核指标</span></h2>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:22%">抓手</th><th style="width:26%">目标（可量化）</th><th>关键动作</th><th style="width:9%;text-align:right">权重</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 单店日均修复</b></td>
+          <td>4,597 → <b>5,500 元</b>（+19.66%）<br>月销 ≥16.5 万/店</td>
+          <td>32 家一店一策建档；日均 &lt;4,000 的 8 家店专项盯；周复盘红黄绿榜；月销 20 万+ 大店扩到 8 家</td>
+          <td>35%</td>
+        </tr>
+        <tr>
+          <td><b>② 客流/单量回补</b></td>
+          <td>月订单 28.85 万 → <b>33 万</b>（+14.38%）<br>日均客流 ≥350 人/店</td>
+          <td>社群日任务（每店每日 2 条 + 1 个爆品）；周末外摆/异业；会员储值绑定复购；低客单引流品不砍</td>
+          <td>25%</td>
+        </tr>
+        <tr>
+          <td><b>③ 品类结构补位</b></td>
+          <td>冻品回到 <b>8%</b>（现 5.98%）；洗化回到 <b>7.5%</b>（现 5.89%）；酒水淡季靠礼盒守 32%</td>
+          <td>冻品火锅季/烧烤季双档期；洗化做量贩装 + 家庭装；酒水按季节切白酒/啤酒/礼盒三段</td>
+          <td>25%</td>
+        </tr>
+        <tr>
+          <td><b>④ 开店与养店分离</b></td>
+          <td>新店 30 天达成率 <b>≥80%</b>；不合格店 100% 一店一策</td>
+          <td>开业 SOP 覆盖全部批次；前 90 天单独核算；开店目标与销售目标两套考核</td>
+          <td>15%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip">
+    <b>述职讲法</b>：明年规划要「敢于只要三个数」。领导记不住 10 个指标，能记住的是——
+    <span class="q">"2027 年我只承诺三件事：单店日均 5,500、月单量 33 万、冻品洗化回到 8% 和 7.5%。做到这三件，全年实收自然到 6,600 万量级。"</span>
+  </div>
+</section>
+
+<!-- ===== P9 口径 ===== -->
+<section id="p9">
+  <h2>口径说明<span>数据可核</span></h2>
+  <div class="tw">
+    <table class="wt">
+      <thead><tr><th style="width:20%">项目</th><th>口径</th></tr></thead>
+      <tbody>
+        <tr><td style="text-align:left">销售金额</td><td style="text-align:left">ERP「实收金额」，不含税、不退单前口径；不含毛利考核</td></tr>
+        <tr><td style="text-align:left">1-7 月</td><td style="text-align:left">《1-7商品销售.xlsx》分月商品明细汇总；1-4 月年规=实收（按月下达即达成）</td></tr>
+        <tr><td style="text-align:left">8-12 月</td><td style="text-align:left">ERP 客单分析报表（机构「小区乐济南」），按日汇总，门店名归一化后剔除停用/闭店</td></tr>
+        <tr><td style="text-align:left">年规</td><td style="text-align:left">《济南26年规推演（最终版）》总年规列，全年 7,646.26 万，按 58 家门店节奏铺</td></tr>
+        <tr><td style="text-align:left">月任务</td><td style="text-align:left">月度任务表：8 月 485.42 万 / 9 月 490.90 万 / 10 月 524.08 万 / 11 月 536.42 万 / 12 月 524.82 万</td></tr>
+        <tr><td style="text-align:left">门店数</td><td style="text-align:left">当月有销售的归一化门店数（不含停用/闭店）；12 月含大辛庄新店</td></tr>
+        <tr><td style="text-align:left">数据截止</td><td style="text-align:left">2026-12-08（12 月为 8 天数据，跨月对比用 1-8 日同段）</td></tr>
+        <tr><td style="text-align:left">单店日均</td><td style="text-align:left">当月实收 ÷ 当月天数 ÷ 在营门店数</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11.5px;color:#64748B;margin-top:12px">
+    备注：1-4 月年规与实收完全一致系按月初下达口径锁定；5 月起年规按新店节奏上调，故年规达成率逐月走低属口径现象，非经营下滑。全年口径差异已在正文区分标注。
+  </p>
+</section>
+
+<footer>
+  济南区域 · 2026 年度经营述职　｜　数据截至 2026-12-08　｜　内部资料，请勿外传<br>
+  生成：阿龙 · 数据源 ERP + 月度任务表
+</footer>
+</div>
+
+<script>
+function unlock(){
+  var v=document.getElementById('pw').value.trim();
+  if(v==='000506'){
+    sessionStorage.setItem('yd_ok','1');
+    document.getElementById('gate').style.display='none';
+    document.getElementById('main').style.display='block';
+    document.getElementById('err').textContent='';
+  } else {
+    document.getElementById('err').textContent='密码错误，请重试';
+  }
+}
+document.getElementById('pw').addEventListener('keydown',function(e){ if(e.key==='Enter') unlock(); });
+if(sessionStorage.getItem('yd_ok')==='1'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('main').style.display='block';
+}
+</script>
+</body>
+</html>
