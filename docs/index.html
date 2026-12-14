@@ -1510,7 +1510,7 @@
 
 <!-- ═══════ SCRIPTS ═══════ -->
 <script>
-// 门店显示简称：去「济南」前缀与「店」后缀；「济南市南全福店」→「南全福」（L 2026-11-30 指正）
+// 门店显示简称：去「济南」前缀与「店」后缀；「济南南全福店」→「南全福」（L 2026-11-30 指正）
 function shortNm(nm){ var s=String(nm||'').replace('济南','').replace('店',''); return s.charAt(0)==='市' ? s.slice(1) : s; }
 var currentPeriod = 'day';
 var currentArea = 'all';
