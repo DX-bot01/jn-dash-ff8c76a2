@@ -138,7 +138,7 @@ def detail_bad_days(prefix):
     return bad
 
 
-def fix_detail_gaps(months, max_fix=4):
+def fix_detail_gaps(months, max_fix=14):
     """检测并自愈：单日重导明细 → 合并回月表（替换该日、按日期排序）。"""
     total = 0
     for m in months:
@@ -225,7 +225,7 @@ def main():
 
     # ③ 明细完整性自愈：防「并行拉取丢页/整天 0 行」导致累计虚低
     print('>>> 明细逐日校验（vs 客单实收）', flush=True)
-    fix_detail_gaps([p1, cur])
+    fix_detail_gaps([p2, p1, cur])
 
 
 if __name__ == '__main__':
