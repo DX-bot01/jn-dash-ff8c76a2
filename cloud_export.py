@@ -5,7 +5,7 @@
 策略：
   - 目标月份 = 上上月 / 上月 / 当月
   - 用 GitHub Actions cache 持久化 _runtime/data，历史月只补一次
-  - 每次 run：① 历史月整月缺失 → 最多补 1 个；② 当月缺任意日期 → 整月重导（覆盖写，单日增量会丢历史日期）
+  - 每次 run：① 若当月数据缺失日期 → 只补「缺的那几天」；② 若历史月整月缺失 → 最多补 1 个缺失月（控制单次时长）
   - 支持环境变量 FULL_START / FULL_END 强制拉指定区间（手动预热用）
 
 用法：
@@ -49,9 +49,9 @@ def month_complete(d):
     return all(os.path.exists(os.path.join(DATA, '%s_%s.csv' % (p, k))) for k in KINDS)
 
 
-def exported_dates():
-    """从客单表读已覆盖的日期集合（兼容 2026/12/1 与 2026-12-01，首行可能是大标题）"""
-    out = set()
+def max_exported_date():
+    """从客单表读已覆盖的最大日期（兼容 2026/12/1 与 2026-12-01 两种格式，首行可能是大标题）"""
+    mx = None
     for f in glob.glob(os.path.join(DATA, '*客单分析报表.csv')):
         try:
             raw = open(f, 'rb').read()
@@ -63,24 +63,107 @@ def exported_dates():
             else:
                 txt = raw.decode('utf-8', 'ignore')
             import csv, io
-            for r in csv.reader(io.StringIO(txt)):
+            rows = list(csv.reader(io.StringIO(txt)))
+            for r in rows:
                 if not r: continue
                 ds = (r[0] or '').strip().replace('/', '-')
                 if len(ds) < 8 or not ds[:4].isdigit():
                     continue
                 try:
                     parts = ds.split('-')
-                    out.add(datetime.date(int(parts[0]), int(parts[1]), int(parts[2])))
+                    d = datetime.date(int(parts[0]), int(parts[1]), int(parts[2]))
+                    mx = d if mx is None or d > mx else mx
                 except Exception:
                     pass
+        except Exception:
+            pass
+    return mx
+
+
+def _day_amounts(path, kind='实收金额'):
+    """按表头名定位，返回 {YYYY-MM-DD: 合计}。兼容首行大标题、GBK/UTF-8。"""
+    import csv, io
+    if not os.path.exists(path):
+        return {}
+    raw = open(path, 'rb').read()
+    for enc in ('utf-8-sig', 'gbk', 'gb18030'):
+        try:
+            txt = raw.decode(enc); break
+        except Exception:
+            continue
+    else:
+        txt = raw.decode('utf-8', 'ignore')
+    rows = list(csv.reader(io.StringIO(txt)))
+    hi = None
+    dcol = None
+    for i, r in enumerate(rows[:6]):
+        if not r or kind not in r:
+            continue
+        for cand in ('日期', '时间'):
+            if cand in r:
+                hi, dcol = i, r.index(cand); break
+        if hi is not None:
+            break
+    if hi is None:
+        return {}
+    ac = rows[hi].index(kind)
+    out = {}
+    for r in rows[hi + 1:]:
+        if not r or len(r) <= max(dcol, ac):
+            continue
+        s = (r[dcol] or '').strip().replace('/', '-')
+        try:
+            p = s.split('-')
+            d = datetime.date(int(p[0]), int(p[1]), int(p[2])).isoformat()
+        except Exception:
+            continue
+        try:
+            out[d] = out.get(d, 0.0) + float(r[ac] or 0)
         except Exception:
             pass
     return out
 
 
-def max_exported_date():
-    xs = exported_dates()
-    return max(xs) if xs else None
+def detail_bad_days(prefix):
+    """明细表（商品销售分析）与客单表逐日实收必须相等。
+    并行拉取偶发「网关 504 → 整天 0 行」或部分页丢失，会导致月末累计虚低，必须校验。"""
+    order = _day_amounts(os.path.join(DATA, '%s_客单分析报表.csv' % prefix))
+    sku = _day_amounts(os.path.join(DATA, '%s_商品销售分析.csv' % prefix))
+    bad = []
+    for d, amt in sorted(order.items()):
+        if amt <= 0:
+            continue
+        if abs(sku.get(d, 0.0) - amt) > max(1.0, amt * 0.005):
+            bad.append((d, amt, sku.get(d, 0.0)))
+    return bad
+
+
+def fix_detail_gaps(months, max_fix=4):
+    """检测并自愈：单日重导明细 → 合并回月表（替换该日、按日期排序）。"""
+    total = 0
+    for m in months:
+        prefix = ym_prefix(m)
+        bad = detail_bad_days(prefix)
+        if not bad:
+            print('  %s 明细逐日与客单一致 ✓' % prefix); continue
+        print('  ⚠ %s 明细不完整 %d 天：' % (prefix, len(bad)))
+        for d, a, b in bad:
+            print('     %s 客单 %.2f / 明细 %.2f（差 %.2f）' % (d, a, b, a - b))
+        for d, a, b in bad[:max_fix]:
+            tmpdir = os.path.join(DATA, '_fix_' + d.replace('-', ''))
+            print('  >>> 重导 %s 明细' % d, flush=True)
+            r = subprocess.run([PY, 'erp_export.py', '--start', d, '--end', d,
+                                '--only', '明细', '--out', tmpdir], cwd=HERE)
+            if r.returncode != 0:
+                print('  !! %s 重导失败，跳过' % d); continue
+            y, mo, dd = d.split('-')
+            r2 = subprocess.run([PY, 'patch_merge_day.py', '--day', '%s/%d/%d' % (y, int(mo), int(dd)),
+                                 '--src', tmpdir, '--data', DATA], cwd=HERE)
+            if r2.returncode == 0:
+                total += 1
+        left = detail_bad_days(prefix)
+        print('  %s 自愈后剩余不一致 %d 天' % (prefix, len(left)))
+    return total
 
 
 def export_span(start, end, label=''):
@@ -123,37 +206,26 @@ def main():
         if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
             sys.exit(1)
 
-    # ② 当月：erp_export.py 是「覆盖写」当月文件，单日增量会把 1 号起的旧日期冲掉，
-    #    所以只要发现缺日期，就整月重导 cur ~ 昨天，保证当月文件始终完整。
-    #    口径固定「截至昨天」：ERP 次日日结，看板只发布昨日及以前数据。
-    cur_end = yesterday
-    if cur_end < cur:
-        print('  当月暂无完整日期可补'); return
-    # ERP 客单日结时间略有漂移：导完如果昨日还没出数，白天时段等一会儿再导一次。
-    WAIT = int(os.environ.get('EXPORT_RETRY_WAIT', '480'))
-    for attempt in range(2):
-        have = exported_dates()
-        need = [cur + datetime.timedelta(days=i) for i in range((cur_end - cur).days + 1)]
-        missing = [x for x in need if x not in have]
-        if not missing:
-            print('  当月已完整覆盖 %s ~ %s（%d 天），无需导出' % (cur, cur_end, len(need)))
-            return
-        print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
-              % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, cur_end))
-        if not export_span(cur, cur_end, '[当月整月]'):
-            sys.exit(1)
-        if cur_end in exported_dates():
-            print('  昨日 %s 已导出，本次导出完成' % cur_end)
-            return
-        bj_hour = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).hour
-        remain = BUDGET_SEC - (time.time() - t0)
-        if attempt == 0 and 8 <= bj_hour <= 20 and remain > WAIT + 900:
-            print('  ERP 客单尚未日结到 %s，等待 %ds 后重试一次（剩余预算 %ds）'
-                  % (cur_end, WAIT, int(remain)), flush=True)
-            time.sleep(WAIT)
-            continue
-        print('  昨日 %s 客单仍未日结；先发布已有数据，交给后续时段补跑' % cur_end)
-        return
+    # ② 当月增量：从「已导出最大日期+1」到昨天
+    mx = max_exported_date()
+    if mx is None:
+        start = cur
+    elif mx < yesterday:
+        start = mx + datetime.timedelta(days=1)
+    else:
+        print('  当月数据已是最新（max=%s），无需增量' % mx); start = None
+    if start is not None:
+        if start < cur:
+            start = cur
+        if start <= yesterday:
+            if not export_span(start, yesterday, '[当月增量]'):
+                sys.exit(1)
+        else:
+            print('  当月暂无新日期可补')
+
+    # ③ 明细完整性自愈：防「并行拉取丢页/整天 0 行」导致累计虚低
+    print('>>> 明细逐日校验（vs 客单实收）', flush=True)
+    fix_detail_gaps([p1, cur])
 
 
 if __name__ == '__main__':
