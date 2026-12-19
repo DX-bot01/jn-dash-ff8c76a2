@@ -8,7 +8,7 @@
      会导致所有图表空白、「时段对比」看起来消失。改为同源 vendor/ 路径，
      发布时由 deploy.py 一并复制到 docs/vendor/ 与 cs-site/vendor/。
      单文件版（build_singlefile.py）会再把这份 JS 内联进去。 -->
-<script src="vendor/echarts.min.js"></script>
+<script defer src="vendor/echarts.min.js"></script>
 <style>
   /* ══════════ 未来感深色主题（默认） ══════════ */
   :root {
@@ -1538,8 +1538,22 @@ var _ECHARTS_THEMES = {
   },
   jnLight: {}   /* 浅色保持 ECharts 默认，与改造前完全一致 */
 };
-echarts.registerTheme('jnDark',  _ECHARTS_THEMES.jnDark);
-echarts.registerTheme('jnLight', _ECHARTS_THEMES.jnLight);
+// echarts 改为 defer 加载（不再阻塞首屏解析），主题注册推迟到脚本就绪后
+var _echartsReady = (function(){
+  function reg(){
+    if (window.echarts && !window.__jnThemeReg) {
+      echarts.registerTheme('jnDark',  _ECHARTS_THEMES.jnDark);
+      echarts.registerTheme('jnLight', _ECHARTS_THEMES.jnLight);
+      window.__jnThemeReg = true;
+    }
+  }
+  if (window.echarts) { reg(); return Promise.resolve(); }
+  return new Promise(function(resolve){
+    function done(){ reg(); resolve(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', done, {once:true});
+    else setTimeout(done, 100);
+  });
+})();
 
 function currentTheme() {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -4304,7 +4318,13 @@ function renderAll() {
   })();
 }
 
-function switchPeriod(period) {
+async function switchPeriod(period) {
+  if (period !== 'day' && !_periodLoaded[period]) {
+    var _rl = document.getElementById('dataRange');
+    if (_rl) _rl.textContent = '数据加载中…';
+    try { await loadPeriod(period); } catch(e){}
+    updateTabDates();
+  }
   currentPeriod = period;
   // Reset store detail sort to default when switching periods
   storeSortMetric = 'sales';
@@ -4397,60 +4417,98 @@ function updateAreaFilterBtns() {
   });
 }
 
-async function loadData() {
-  document.getElementById('loadingState').style.display = 'block';
-  document.getElementById('errorState').style.display = 'none';
-  document.getElementById('dashboard').style.display = 'none';
+// 数据按周期分开加载：首屏只要 daily.json(≈150KB)，周报(≈1.4MB)/月报(≈0.6MB) 后台并行补
+var _periodLoaded = { day:false, week:false, month:false };
+var _periodLoading = { day:null, week:null, month:null };
+
+function loadPeriod(period, force) {
+  if (_periodLoaded[period] && !force) return Promise.resolve();
+  if (_periodLoading[period] && !force) return _periodLoading[period];
+  var file = (period === 'day') ? 'daily' : (period === 'week' ? 'weekly' : 'monthly');
+  var p = fetch('data/' + file + '.json?t=' + Date.now()).then(function(resp){
+    if (!resp.ok) throw new Error(file + '.json 加载失败 (' + resp.status + ')');
+    return resp.json();
+  }).then(function(j){
+    if (period === 'day') {
+      allData.day = j || {};
+    } else if (period === 'week') {
+      var wj = j || {};
+      if (wj.pairs && wj.pair_options && wj.pair_options.length) {
+        allData.weekPairs   = wj.pairs;
+        allData.weekOptions = wj.pair_options;
+        currentWeekPair = (currentWeekPair && wj.pairs[currentWeekPair]) ? currentWeekPair : (wj.default_pair || wj.pair_options[0].key);
+        allData.week = wj.pairs[currentWeekPair] || wj;
+      } else {
+        allData.weekPairs = null; allData.weekOptions = [];
+        currentWeekPair = '';
+        allData.week = wj;
+      }
+    } else {
+      // 月报：顶层挂着多套对比（pairs），allData.month 指向当前选中的那一套
+      var mj = j || {};
+      allData.monthRoot = mj;
+      if (mj.pairs && mj.pair_options && mj.pair_options.length) {
+        allData.monthPairs   = mj.pairs;
+        allData.monthOptions = mj.pair_options;
+        currentMonthPair = (currentMonthPair && mj.pairs[currentMonthPair]) ? currentMonthPair : (mj.default_pair || mj.pair_options[0].key);
+        allData.month = mj.pairs[currentMonthPair] || mj;
+      } else {
+        allData.monthPairs = null; allData.monthOptions = [];
+        currentMonthPair = '';
+        allData.month = mj;
+      }
+    }
+    _periodLoaded[period] = true;
+    _periodLoading[period] = null;
+    return true;
+  }).catch(function(err){
+    _periodLoading[period] = null;
+    throw err;
+  });
+  _periodLoading[period] = p;
+  return p;
+}
+
+async function loadData(force) {
+  var loadingEl = document.getElementById('loadingState');
+  var errEl = document.getElementById('errorState');
+  var dashEl = document.getElementById('dashboard');
+  if (!allData.day) {          // 仅首屏转圈，后续刷新不闪屏
+    loadingEl.style.display = 'block';
+    errEl.style.display = 'none';
+    dashEl.style.display = 'none';
+  }
 
   try {
-    var files = ['daily','weekly','monthly'];
-    var keys  = ['day','week','month'];
-    var success = false;
-    for (var i=0; i<files.length; i++) {
-      try {
-        var resp = await fetch('data/'+files[i]+'.json?t='+Date.now());
-        if (resp.ok) { allData[keys[i]] = await resp.json(); success = true; }
-      } catch(e){}
-    }
-    if (!success) throw new Error('无法加载数据文件，请确认 data/ 文件夹中有 daily.json、weekly.json、monthly.json');
-
-    // 月报：顶层挂着多套对比（pairs），allData.month 指向当前选中的那一套
-    var mj = allData.month || {};
-    allData.monthRoot = mj;
-    if (mj.pairs && mj.pair_options && mj.pair_options.length) {
-      allData.monthPairs   = mj.pairs;
-      allData.monthOptions = mj.pair_options;
-      currentMonthPair = mj.default_pair || mj.pair_options[0].key;
-      allData.month = mj.pairs[currentMonthPair] || mj;
-    } else {
-      allData.monthPairs = null; allData.monthOptions = [];
-      currentMonthPair = '';
-    }
-    // 周报：多周回顾
-    var wj = allData.week || {};
-    if (wj.pairs && wj.pair_options && wj.pair_options.length) {
-      allData.weekPairs   = wj.pairs;
-      allData.weekOptions = wj.pair_options;
-      currentWeekPair = wj.default_pair || wj.pair_options[0].key;
-      allData.week = wj.pairs[currentWeekPair] || wj;
-    } else {
-      allData.weekPairs = null; allData.weekOptions = [];
-      currentWeekPair = '';
-    }
-
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-
-    updateRangeLabel();
-    updateTabDates();
-    updateAreaFilterBtns();
-    renderAll();
-    updateTime();
+    await loadPeriod('day', !!force);
   } catch(e) {
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('errorState').style.display = 'block';
-    document.getElementById('errorState').textContent = '❌ 加载失败: '+e.message+'\n\n请先运行: 双击 start-server.bat 启动本地服务';
+    loadingEl.style.display = 'none';
+    errEl.style.display = 'block';
+    errEl.textContent = '❌ 加载失败: '+e.message+'\n\n请先运行: 双击 start-server.bat 启动本地服务';
+    return;
   }
+
+  // 图表库(echarts 1MB)是 defer 加载，等它就绪再渲染，避免 echarts.init 报错
+  if (!window.echarts) {
+    try { await _echartsReady; } catch(e){}
+  }
+  loadingEl.style.display = 'none';
+  errEl.style.display = 'none';
+  dashEl.style.display = 'block';
+
+  updateRangeLabel();
+  updateTabDates();
+  updateAreaFilterBtns();
+  renderAll();
+  updateTime();
+
+  // 周报/月报不阻塞首屏：后台并行补加载，到了自动刷新标签/当前视图
+  ['month','week'].forEach(function(k){
+    loadPeriod(k, !!force).then(function(){
+      updateTabDates();
+      if (currentPeriod === k) { updateRangeLabel(); renderAll(); }
+    }).catch(function(){});
+  });
 }
 
 // ── 密码访问门 ──
@@ -4479,7 +4537,7 @@ function unlockApp(){
   if (_appStarted) return;
   _appStarted = true;
   loadData();
-  setInterval(function(){ loadData(); }, 300000);
+  setInterval(function(){ loadData(true); }, 300000);
 }
 
 /** 手动锁定（header 的 🔒 按钮调用） */
