@@ -1510,7 +1510,7 @@
 
 <!-- ═══════ SCRIPTS ═══════ -->
 <script>
-// 门店显示简称：去「济南」前缀与「店」后缀；「济南南全福店」→「南全福」（L 2026-11-30 指正）
+// 门店显示简称：去「济南」前缀与「店」后缀；「济南市南全福店」→「南全福」（L 2026-11-30 指正）
 function shortNm(nm){ var s=String(nm||'').replace('济南','').replace('店',''); return s.charAt(0)==='市' ? s.slice(1) : s; }
 var currentPeriod = 'day';
 var currentArea = 'all';
@@ -1667,15 +1667,6 @@ function sumAreaTargets(d, areaNames, key) {
     return areaNames.indexOf(a.name) >= 0 ? sum + (a[key] || 0) : sum;
   }, 0);
 }
-// 全盘总任务（2026-12-19 L 指定）：仅月报模式用 targets.month_target（5,071,701）作为总任务，
-// 分区/门店任务不变；日/周报仍按分区合计（各周期缩放后的任务额）
-function totalMonthTarget(d, key) {
-  if (currentPeriod === 'month' && d) {
-    if (key === 'target' && d.month_target) return d.month_target;
-    if (key === 'sprint_target' && d.month_sprint_target) return d.month_sprint_target;
-  }
-  return null;
-}
 
 // ── KPI Rendering ──
 function renderKpi(d) {
@@ -1730,13 +1721,13 @@ function renderKpi(d) {
     var trackedAreas = ['一区','二区','三区','四区','新增门店'];
     baseSales   = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
     sprintSales = (d.stores || []).reduce(function(sum, s){ return sum + (s.sales || 0); }, 0);
-    monthTaskAmt = totalMonthTarget(d, 'target') || sumAreaTargets(d, trackedAreas, 'target');
+    monthTaskAmt = sumAreaTargets(d, trackedAreas, 'target');
     if (currentPeriod === 'month' && _dtRoot.total && _dtRoot.total.cum_target != null) {
       targetAmt = _dtRoot.total.cum_target;
       sprintAmt = targetAmt * 1.03;
     } else {
-      targetAmt = totalMonthTarget(d, 'target') || sumAreaTargets(d, trackedAreas, 'target');
-      sprintAmt = totalMonthTarget(d, 'sprint_target') || sumAreaTargets(d, trackedAreas, 'sprint_target');
+      targetAmt = sumAreaTargets(d, trackedAreas, 'target');
+      sprintAmt = sumAreaTargets(d, trackedAreas, 'sprint_target');
     }
   } else if (d.areas) {
     var areaObj = d.areas.find(function(a){ return a.name === currentArea; });
@@ -1932,9 +1923,9 @@ function renderGap(d) {
   var baseNote = '';
   var sprintNote = '';
   if (currentArea === 'all') {
-    baseTarget = totalMonthTarget(d, 'target') || sumAreaTargets(d, trackedAreas, 'target');
+    baseTarget = sumAreaTargets(d, trackedAreas, 'target');
     // 冲刺目标同样取全盘合计（区域 sprint_target 已由 convert.py 按周期缩放，避免用 /31 硬编码天数）
-    sprintTarget = totalMonthTarget(d, 'sprint_target') || sumAreaTargets(d, trackedAreas, 'sprint_target');
+    sprintTarget = sumAreaTargets(d, trackedAreas, 'sprint_target');
     // 口径标注：全盘含筹开新店；括注在营门店数，便于汇报时说明未开业店未摊应达
     var _allN = (d.areas || []).filter(function(a){ return trackedAreas.indexOf(a.name) >= 0; })
       .reduce(function(sum, a){ return sum + (a.stores || 0); }, 0);
