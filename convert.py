@@ -1258,16 +1258,17 @@ def build_daily_track(store_rows, cur_range, targets, month_label=None):
             'gap': round(cum - cum_tgt, 2),
         })
 
-    # ---------- 整体 ----------
+    # 整体（2026-12-19 L 指定：全盘总任务优先 targets.month_target，分区/门店任务不变）
     tot_mt = sum(x['month_target'] for x in stores_out)
     tot_ser = [round(sum(x['daily'][i] for x in stores_out), 2) for i in range(len(dates))]
     tot_elapsed = sum(1 for v in tot_ser if v > 0)
     tot_cum = round(sum(tot_ser), 2)
     # 应达按各店实际在营天数加权（未开业门店 elapsed=0 不计入），否则新店会虚增分母、压低头部完成度
     tot_cum_tgt = round(sum(x['cum_target'] for x in stores_out), 2)
+    _tot_mt_task = float(targets.get('month_target') or 0) or tot_mt
     total = {
-        'month_target': round(tot_mt, 2),
-        'day_target': round(tot_mt / month_days, 2),
+        'month_target': round(_tot_mt_task, 2),
+        'day_target': round(_tot_mt_task / month_days, 2),
         'daily': tot_ser,
         'elapsed': tot_elapsed,
         'cum': tot_cum,
@@ -1750,8 +1751,9 @@ def build_period(yesterday, targets, store_cur, store_prev,
     full_month_target = 0
     full_month_sprint = 0
     if is_month:
-        full_month_target = sum(t.get('target', 0) for t in targets.get('stores', {}).values())
-        full_month_sprint = sum(t.get('sprint', 0) for t in targets.get('stores', {}).values())
+        # 2026-12-19 L 指定：全盘总任务以 targets.month_target 为准（分区/门店 task 不变）
+        full_month_target = float(targets.get('month_target') or 0) or sum(t.get('target', 0) for t in targets.get('stores', {}).values())
+        full_month_sprint = float(targets.get('month_sprint_target') or 0) or sum(t.get('sprint', 0) for t in targets.get('stores', {}).values())
         if full_month_target > 0:
             target_amount = round(full_month_target, 2)
         if full_month_sprint > 0:

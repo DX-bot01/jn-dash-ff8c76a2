@@ -27,8 +27,8 @@ MONTH = TRACK.get('month') or M.get('date', '')[:7]
 DAYS = int(TRACK.get('month_days') or 30)
 LABELS = TRACK.get('labels') or []
 ELAPSED = int(TRACK.get('elapsed_days') or len(LABELS))
-STORE_TARGET = float(TGT_JSON['month_target'])       # 门店合计任务
-STORE_SPRINT = float(TGT_JSON['month_sprint_target'])
+STORE_TARGET = sum(float(v.get('target') or 0) for v in TGT_JSON.get('stores', {}).values())   # 门店合计任务（各店 target 之和，不受全盘总任务覆盖影响）
+STORE_SPRINT = sum(float(v.get('sprint') or 0) for v in TGT_JSON.get('stores', {}).values())
 
 # 逐日合计
 DAILY = []

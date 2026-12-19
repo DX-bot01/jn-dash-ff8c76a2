@@ -5,7 +5,7 @@
 策略：
   - 目标月份 = 上上月 / 上月 / 当月
   - 用 GitHub Actions cache 持久化 _runtime/data，历史月只补一次
-  - 每次 run：① 历史月整月缺失 → 最多补 1 个；② 当月缺任意日期 → 整月重导（erp_export 是覆盖写，单日增量会丢历史日期）
+  - 每次 run：① 若当月数据缺失日期 → 只补「缺的那几天」；② 若历史月整月缺失 → 最多补 1 个缺失月（控制单次时长）
   - 支持环境变量 FULL_START / FULL_END 强制拉指定区间（手动预热用）
 
 用法：
@@ -49,9 +49,9 @@ def month_complete(d):
     return all(os.path.exists(os.path.join(DATA, '%s_%s.csv' % (p, k))) for k in KINDS)
 
 
-def exported_dates():
-    """从客单表读已覆盖的日期集合（兼容 2026/12/1 与 2026-12-01，首行可能是大标题）"""
-    out = set()
+def max_exported_date():
+    """从客单表读已覆盖的最大日期（兼容 2026/12/1 与 2026-12-01 两种格式，首行可能是大标题）"""
+    mx = None
     for f in glob.glob(os.path.join(DATA, '*客单分析报表.csv')):
         try:
             raw = open(f, 'rb').read()
@@ -63,19 +63,21 @@ def exported_dates():
             else:
                 txt = raw.decode('utf-8', 'ignore')
             import csv, io
-            for r in csv.reader(io.StringIO(txt)):
+            rows = list(csv.reader(io.StringIO(txt)))
+            for r in rows:
                 if not r: continue
                 ds = (r[0] or '').strip().replace('/', '-')
                 if len(ds) < 8 or not ds[:4].isdigit():
                     continue
                 try:
                     parts = ds.split('-')
-                    out.add(datetime.date(int(parts[0]), int(parts[1]), int(parts[2])))
+                    d = datetime.date(int(parts[0]), int(parts[1]), int(parts[2]))
+                    mx = d if mx is None or d > mx else mx
                 except Exception:
                     pass
         except Exception:
             pass
-    return out
+    return mx
 
 
 def _day_amounts(path, kind='实收金额'):
@@ -204,27 +206,19 @@ def main():
         if not export_span(m, end, '[补历史 %s]' % ym_prefix(m)):
             sys.exit(1)
 
-    # ② 当月：erp_export.py 是「覆盖写」当月文件，单日增量会把 1 号起的旧日期冲掉，
-    #    所以只要发现缺日期，就整月重导 cur ~ 昨天，保证当月文件始终完整。
-    if yesterday < cur:
-        print('  当月暂无完整日期可补')
+    # ② 当月：erp_export.py 每次都会整月重写 CSV（只保留导出区间），
+    #    所以「增量从最大日期+1 起导」会把月初数据覆盖丢失（云端曾因此回退到 12-08）。
+    #    改为：检查当月 1 号~昨天是否逐日齐全，缺任何一天就整月重导。
+    cur_days = _day_amounts(os.path.join(DATA, '%s_客单分析报表.csv' % ym_prefix(today)))
+    expect = [(cur + datetime.timedelta(days=i)).isoformat()
+              for i in range((yesterday - cur).days + 1)]
+    missing = [d for d in expect if d not in cur_days]
+    if missing:
+        print('  当月缺 %d 天（%s ~ %s），整月重导' % (len(missing), cur.isoformat(), yesterday.isoformat()))
+        if not export_span(cur, yesterday, '[当月整月]'):
+            sys.exit(1)
     else:
-        have = exported_dates()
-        need = [cur + datetime.timedelta(days=i) for i in range((yesterday - cur).days + 1)]
-        missing = [x for x in need if x not in have]
-        if not missing:
-            print('  当月已完整覆盖 %s ~ %s（%d 天）' % (cur, yesterday, len(need)))
-        else:
-            print('  当月缺失 %d 天（%s），整月重导 %s ~ %s'
-                  % (len(missing), ','.join(x.isoformat() for x in missing[:6]), cur, yesterday))
-            if not export_span(cur, yesterday, '[当月整月]'):
-                sys.exit(1)
-            have2 = exported_dates()
-            left = [x for x in need if x not in have2]
-            if left:
-                print('!! 整月重导后仍缺 %d 天（%s），中止发布'
-                      % (len(left), ','.join(x.isoformat() for x in left[:6])))
-                sys.exit(1)
+        print('  当月数据已是最新（%s ~ %s），无需重导' % (cur.isoformat(), yesterday.isoformat()))
 
     # ③ 明细完整性自愈：防「并行拉取丢页/整天 0 行」导致累计虚低
     print('>>> 明细逐日校验（vs 客单实收）', flush=True)

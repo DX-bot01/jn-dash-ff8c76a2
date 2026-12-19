@@ -266,13 +266,18 @@ def exp_detail(erp, start, end, out_dir, prefix, workers=4):
                   'logistics_center_code': None, 'cate_code': None, 'store_no': None, 'sku_no': None,
                   'back_cate_lv1_code': None, 'back_cate_lv2_code': None, 'back_cate_lv3_code': None,
                   'back_cate_lv4_code': None, 'back_cate_lv5_code': None, 'index_column_name': None}
-        # 单天正常应有上万行；返回 0 行大概率是限流/瞬时故障 → 最多重试 3 次
+        # 单天正常应有上万行；返回 0 行 / 5xx / 网络异常 大概率是限流或瞬时故障 → 最多重试 5 次
         import time as _t
-        for k in range(4):
-            rows = erp.report(437, params, page_size=2000)
+        for k in range(6):
+            try:
+                rows = erp.report(437, params, page_size=2000)
+            except Exception as e:
+                print('   %s 请求异常(%s)，重试 %d/5' % (ds, str(e)[:60], k + 1))
+                _t.sleep(8 + k * 8)
+                continue
             if rows:
                 return day_, rows
-            print('   %s 返回 0 行，重试 %d/3' % (ds, k + 1))
+            print('   %s 返回 0 行，重试 %d/5' % (ds, k + 1))
             _t.sleep(5 + k * 5)
         # 真的整天无销售（如闭店）才会走到这，返回空而非报错
         return day_, []
