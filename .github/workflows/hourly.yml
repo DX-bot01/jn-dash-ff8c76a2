@@ -82,9 +82,12 @@ jobs:
             git push
           fi
 
-      - name: 推送到手机（PushPlus）
+      - name: 推送到手机（WxPusher/企业微信，免实名）
         env:
-          PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          PUSH_CHANNEL: ${{ secrets.PUSH_CHANNEL }}
+          WX_APP_TOKEN: ${{ secrets.WX_APP_TOKEN }}
+          WX_UID: ${{ secrets.WX_UID }}
+          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
         run: |
           python cloud_notify.py "门店实时跟进 $(date '+%H:%M' -d '+8 hours')" \
             "每小时实时跟进看板已更新，详见下方图片。"
