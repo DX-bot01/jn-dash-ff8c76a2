@@ -1,0 +1,68 @@
+name: 门店实时跟进·每小时云跑
+
+# 北京时间 08:05 ~ 22:05 每小时（UTC 0~14 点），本机关机也能跑
+# 产物发布到 GitHub Pages：docs/intraday/门店实时跟进_最新.html
+on:
+  schedule:
+    - cron: '5 0-14 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jinan-intraday-hourly
+  cancel-in-progress: false
+
+env:
+  ZKN_CLOUD: '1'
+  ZKN_CONF_PATH: ${{ github.workspace }}/_runtime/nonexistent_conf.json
+  ZKN_INTRA_DIR: ${{ github.workspace }}/docs/intraday
+  PYTHONIOENCODING: 'utf-8'
+  TZ: 'Asia/Shanghai'
+
+jobs:
+  intraday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 门店 22 点后 / 8 点前跳过（workflow_dispatch 除外）
+        if: github.event_name == 'schedule'
+        run: |
+          H=$(date +%H)
+          if [ "$H" -lt 8 ] || [ "$H" -gt 22 ]; then
+            echo "当前 ${H} 点，非盘中时段，跳过"
+            exit 1
+          fi
+
+      - name: 生成实时跟进页面
+        env:
+          ERP_TENANT_ID: ${{ secrets.ERP_TENANT_ID }}
+          ERP_ACCOUNT_MOBILE: ${{ secrets.ERP_ACCOUNT_MOBILE }}
+          ERP_PASSWORD_MD5: ${{ secrets.ERP_PASSWORD_MD5 }}
+        run: python intraday_followup.py
+
+      - name: 提交并发布（触发 Pages 重新部署）
+        run: |
+          git config user.name "intraday-bot"
+          git config user.email "intraday-bot@users.noreply.github.com"
+          git add docs/intraday/
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "intraday update $(date '+%F %H:%M' -d '+8 hours') [skip ci]"
+            git push
+          fi
+
+      - name: 摘要
+        if: always()
+        run: |
+          ls -lh docs/intraday/ 2>/dev/null || true
