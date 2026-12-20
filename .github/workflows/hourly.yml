@@ -52,6 +52,7 @@ jobs:
 
       - name: 提交并发布（触发 Pages 重新部署）
         run: |
+          cp "docs/intraday/门店实时跟进_最新.html" docs/intraday/latest.html
           git config user.name "intraday-bot"
           git config user.email "intraday-bot@users.noreply.github.com"
           git add docs/intraday/
