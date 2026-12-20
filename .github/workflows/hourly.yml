@@ -63,35 +63,6 @@ jobs:
             git push
           fi
 
-      - name: 云端截图（playwright，固定 1200x5800）
-        run: |
-          pip install playwright --quiet
-          python -m playwright install chromium
-          pip install -q pillow
-          python cloud_shot.py
-
-      - name: 提交图片（jsDelivr CDN 供微信内打开）
-        run: |
-          git config user.name "intraday-bot"
-          git config user.email "intraday-bot@users.noreply.github.com"
-          git add docs/intraday/latest.jpg
-          if git diff --cached --quiet; then
-            echo "图片无变化"
-          else
-            git commit -m "intraday shot $(date '+%F %H:%M' -d '+8 hours') [skip ci]"
-            git push
-          fi
-
-      - name: 推送到手机（WxPusher/企业微信，免实名）
-        env:
-          PUSH_CHANNEL: ${{ secrets.PUSH_CHANNEL }}
-          WX_APP_TOKEN: ${{ secrets.WX_APP_TOKEN }}
-          WX_UID: ${{ secrets.WX_UID }}
-          WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
-        run: |
-          python cloud_notify.py "门店实时跟进 $(date '+%H:%M' -d '+8 hours')" \
-            "每小时实时跟进看板已更新，详见下方图片。"
-
       - name: 摘要
         if: always()
         run: |
